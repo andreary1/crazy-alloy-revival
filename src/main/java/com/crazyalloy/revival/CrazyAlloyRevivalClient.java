@@ -93,8 +93,13 @@ public final class CrazyAlloyRevivalClient {
         event.registerLayerDefinition(ModModelLayers.TROLL, com.crazyalloy.revival.client.model.TrollModel::createBodyLayer);
         event.registerLayerDefinition(ModModelLayers.FAIRY, com.crazyalloy.revival.client.model.FairyModel::createBodyLayer);
         event.registerLayerDefinition(ModModelLayers.ENT, com.crazyalloy.revival.client.model.EntModel::createBodyLayer);
+        event.registerLayerDefinition(ModModelLayers.WIZARD, com.crazyalloy.revival.client.model.WizardModel::createBodyLayer);
+        event.registerLayerDefinition(ModModelLayers.DWARF, com.crazyalloy.revival.client.model.DwarfModel::createBodyLayer);
         event.registerLayerDefinition(ModModelLayers.SHADOW_EYE, com.crazyalloy.revival.client.model.ShadowEyeModel::createBodyLayer);
         event.registerLayerDefinition(ModModelLayers.SHADOW_WANDERER, com.crazyalloy.revival.client.model.ShadowWandererModel::createBodyLayer);
+        event.registerLayerDefinition(ModModelLayers.MUSHROOM_MAN, com.crazyalloy.revival.client.model.MushroomManModel::createBodyLayer);
+        event.registerLayerDefinition(ModModelLayers.MUSHROOM_CYCLOPS, com.crazyalloy.revival.client.model.MushroomCyclopsModel::createBodyLayer);
+        event.registerLayerDefinition(ModModelLayers.MUSHROOMCOPTER, com.crazyalloy.revival.client.model.MushroomcopterModel::createBodyLayer);
     }
 
     @SubscribeEvent
@@ -168,10 +173,27 @@ public final class CrazyAlloyRevivalClient {
                 new com.crazyalloy.revival.client.model.FairyModel(c.bakeLayer(ModModelLayers.FAIRY)), 0.4F, "evil_fairy", 0.6F));
         event.registerEntityRenderer(ModEntities.ENT.get(), c -> new RevivalMobRenderer<>(c,
                 new com.crazyalloy.revival.client.model.EntModel(c.bakeLayer(ModModelLayers.ENT)), 0.7F, "ent", 1.4F));
+        event.registerEntityRenderer(ModEntities.WIZARD.get(), c -> new RevivalMobRenderer<>(c,
+                new com.crazyalloy.revival.client.model.WizardModel(c.bakeLayer(ModModelLayers.WIZARD)), 0.5F, "wizard", 1.0F));
+        event.registerEntityRenderer(ModEntities.DWARF.get(), c -> new RevivalMobRenderer<>(c,
+                new com.crazyalloy.revival.client.model.DwarfModel(c.bakeLayer(ModModelLayers.DWARF)), 0.45F, "dwarf", 1.0F));
         event.registerEntityRenderer(ModEntities.SHADOW_EYE.get(), c -> new RevivalMobRenderer<>(c,
                 new com.crazyalloy.revival.client.model.ShadowEyeModel(c.bakeLayer(ModModelLayers.SHADOW_EYE)), 0.5F, "shadow_eye", 1.0F));
         event.registerEntityRenderer(ModEntities.SHADOW_WANDERER.get(), c -> new RevivalMobRenderer<>(c,
                 new com.crazyalloy.revival.client.model.ShadowWandererModel(c.bakeLayer(ModModelLayers.SHADOW_WANDERER)), 0.5F, "shadow_wanderer", 1.0F));
+        registerMushroomDepths(event);
+    }
+
+    /** 0.8.0 creatures of the Mushroom Depths; all three have glowing eyes. */
+    private static void registerMushroomDepths(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerEntityRenderer(ModEntities.MUSHROOM_MAN.get(), c -> RevivalMobRenderer.withGlowingEyes(new RevivalMobRenderer<>(c,
+                new com.crazyalloy.revival.client.model.MushroomManModel(c.bakeLayer(ModModelLayers.MUSHROOM_MAN)), 0.5F, "mushroom_man", 1.0F), "mushroom_man"));
+        event.registerEntityRenderer(ModEntities.MUSHROOM_CYCLOPS.get(), c -> RevivalMobRenderer.withGlowingEyes(new RevivalMobRenderer<>(c,
+                new com.crazyalloy.revival.client.model.MushroomCyclopsModel(c.bakeLayer(ModModelLayers.MUSHROOM_CYCLOPS)), 0.6F, "mushroom_cyclops", 1.1F), "mushroom_cyclops"));
+        event.registerEntityRenderer(ModEntities.MUSHROOMCOPTER.get(), c -> RevivalMobRenderer.withGlowingEyes(new RevivalMobRenderer<>(c,
+                new com.crazyalloy.revival.client.model.MushroomcopterModel(c.bakeLayer(ModModelLayers.MUSHROOMCOPTER)), 0.4F, "mushroomcopter", 1.0F), "mushroomcopter"));
+        event.registerEntityRenderer(ModEntities.SPORE_SHOT.get(), c -> new ThrownItemRenderer<>(c, 0.75F, false));
+        event.registerEntityRenderer(ModEntities.SPELL_BOLT.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
     }
 
     @SubscribeEvent
@@ -219,6 +241,20 @@ public final class CrazyAlloyRevivalClient {
         event.register(ModMenus.CHOCOLATE_FACTORY.get(), ChocolateFactoryScreen::new);
         event.register(ModMenus.ICE_CREAM_MACHINE.get(), IceCreamMachineScreen::new);
         event.register(ModMenus.MINERAL_CONVERTER.get(), com.crazyalloy.revival.client.screen.MineralConverterScreen::new);
+        event.register(ModMenus.WIZARD_TRADING.get(), com.crazyalloy.revival.client.screen.WizardTradingScreen::new);
+        event.register(ModMenus.WIZARD_STAFF.get(), com.crazyalloy.revival.client.screen.StaffScreen::new);
+        event.register(ModMenus.ALLOY_TABLE.get(), com.crazyalloy.revival.client.screen.AlloyTableScreen::new);
+    }
+
+    /** The Alloy Table recipes sent by the server (requested in CommonEvents), for the screen's recipe guide. */
+    @SubscribeEvent
+    static void onRecipesReceived(net.neoforged.neoforge.client.event.RecipesReceivedEvent event) {
+        com.crazyalloy.revival.client.AlloyTableRecipes.received(event.getRecipeMap());
+    }
+
+    @SubscribeEvent
+    static void onLoggingOut(net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent.LoggingOut event) {
+        com.crazyalloy.revival.client.AlloyTableRecipes.clear();
     }
 
     /**

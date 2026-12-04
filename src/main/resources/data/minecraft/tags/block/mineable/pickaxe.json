@@ -16,6 +16,15 @@
     "crazyalloy_revival:sugar_crystal",
     "crazyalloy_revival:ice_cream_machine",
     "crazyalloy_revival:ice_cream_dragon_egg",
-    "crazyalloy_revival:mineral_converter"
+    "crazyalloy_revival:mineral_converter",
+    "crazyalloy_revival:cobalt_ore",
+    "crazyalloy_revival:deepslate_cobalt_ore",
+    "crazyalloy_revival:chromite_ore",
+    "crazyalloy_revival:deepslate_chromite_ore",
+    "crazyalloy_revival:lead_ore",
+    "crazyalloy_revival:deepslate_lead_ore",
+    "crazyalloy_revival:jade_ore",
+    "crazyalloy_revival:deepslate_jade_ore",
+    "crazyalloy_revival:alloy_table"
   ]
 }

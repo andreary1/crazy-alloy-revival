@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": "crazyalloy_revival:cobalt_ingot",
+    "A": "minecraft:amethyst_shard",
+    "L": "crazyalloy_revival:lead_ingot",
+    "X": "crazyalloy_revival:chromite",
+    "B": "minecraft:polished_blackstone"
+  },
+  "pattern": [
+    "CAL",
+    "BXB",
+    "B B"
+  ],
+  "result": {
+    "id": "crazyalloy_revival:alloy_table",
+    "count": 1
+  }
+}

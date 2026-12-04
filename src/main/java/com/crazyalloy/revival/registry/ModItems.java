@@ -177,6 +177,23 @@ public final class ModItems {
     public static final DeferredItem<SpawnEggItem> SEGWAY_SPAWN_EGG = overworld(ITEMS.registerItem("segway_spawn_egg",
             p -> new SpawnEggItem(p.spawnEgg(ModEntities.SEGWAY.get()))));
 
+    // --- Overworld tab: the Alloy System (0.8.0) --------------------------------------------------
+    public static final DeferredItem<?> ALLOY_TABLE = overworld(ITEMS.registerSimpleBlockItem(ModBlocks.ALLOY_TABLE, p -> p.rarity(Rarity.UNCOMMON)));
+    /** Made only at the Alloy Table; the one pickaxe that mines Jade and Tourmaline. */
+    public static final DeferredItem<Item> ALLOY_PICKER = overworld(ITEMS.registerItem("alloy_picker",
+            Item::new, p -> p.pickaxe(ModMaterials.ALLOY_TOOL, 1.0F, -2.8F).rarity(Rarity.RARE)));
+    public static final DeferredItem<?> COBALT_ORE = overworld(ITEMS.registerSimpleBlockItem(ModBlocks.COBALT_ORE));
+    public static final DeferredItem<?> DEEPSLATE_COBALT_ORE = overworld(ITEMS.registerSimpleBlockItem(ModBlocks.DEEPSLATE_COBALT_ORE));
+    public static final DeferredItem<Item> RAW_COBALT = overworld(ITEMS.registerSimpleItem("raw_cobalt"));
+    public static final DeferredItem<Item> COBALT_INGOT = overworld(ITEMS.registerSimpleItem("cobalt_ingot"));
+    public static final DeferredItem<?> CHROMITE_ORE = overworld(ITEMS.registerSimpleBlockItem(ModBlocks.CHROMITE_ORE));
+    public static final DeferredItem<?> DEEPSLATE_CHROMITE_ORE = overworld(ITEMS.registerSimpleBlockItem(ModBlocks.DEEPSLATE_CHROMITE_ORE));
+    public static final DeferredItem<Item> CHROMITE = overworld(ITEMS.registerSimpleItem("chromite"));
+    public static final DeferredItem<?> LEAD_ORE = overworld(ITEMS.registerSimpleBlockItem(ModBlocks.LEAD_ORE));
+    public static final DeferredItem<?> DEEPSLATE_LEAD_ORE = overworld(ITEMS.registerSimpleBlockItem(ModBlocks.DEEPSLATE_LEAD_ORE));
+    public static final DeferredItem<Item> RAW_LEAD = overworld(ITEMS.registerSimpleItem("raw_lead"));
+    public static final DeferredItem<Item> LEAD_INGOT = overworld(ITEMS.registerSimpleItem("lead_ingot"));
+
     // --- Enchanted tab: the Mystic Grove and its creatures (stage 8) ----------------------------
     public static final DeferredItem<?> MYSTIC_GRASS_BLOCK = enchanted(ITEMS.registerSimpleBlockItem(ModBlocks.MYSTIC_GRASS_BLOCK));
     public static final DeferredItem<?> MYSTIC_DIRT = enchanted(ITEMS.registerSimpleBlockItem(ModBlocks.MYSTIC_DIRT));
@@ -184,6 +201,8 @@ public final class ModItems {
     public static final DeferredItem<?> MYSTIC_PLANKS = enchanted(ITEMS.registerSimpleBlockItem(ModBlocks.MYSTIC_PLANKS));
     public static final DeferredItem<?> MYSTIC_LEAVES = enchanted(ITEMS.registerSimpleBlockItem(ModBlocks.MYSTIC_LEAVES));
     public static final DeferredItem<?> MYSTIC_SAPLING = enchanted(ITEMS.registerSimpleBlockItem(ModBlocks.MYSTIC_SAPLING));
+    public static final DeferredItem<?> PURPLE_MUSHROOM = enchanted(ITEMS.registerSimpleBlockItem(ModBlocks.PURPLE_MUSHROOM));
+    public static final DeferredItem<?> BLUE_MUSHROOM = enchanted(ITEMS.registerSimpleBlockItem(ModBlocks.BLUE_MUSHROOM));
     public static final DeferredItem<?> MYSTIC_STAIRS = enchanted(ITEMS.registerSimpleBlockItem(ModBlocks.MYSTIC_STAIRS));
     public static final DeferredItem<?> MYSTIC_SLAB = enchanted(ITEMS.registerSimpleBlockItem(ModBlocks.MYSTIC_SLAB));
     public static final DeferredItem<?> MYSTIC_FENCE = enchanted(ITEMS.registerSimpleBlockItem(ModBlocks.MYSTIC_FENCE));
@@ -207,10 +226,62 @@ public final class ModItems {
             p -> new SpawnEggItem(p.spawnEgg(ModEntities.EVIL_FAIRY.get()))));
     public static final DeferredItem<SpawnEggItem> ENT_SPAWN_EGG = enchanted(ITEMS.registerItem("ent_spawn_egg",
             p -> new SpawnEggItem(p.spawnEgg(ModEntities.ENT.get()))));
+    public static final DeferredItem<SpawnEggItem> WIZARD_SPAWN_EGG = enchanted(ITEMS.registerItem("wizard_spawn_egg",
+            p -> new SpawnEggItem(p.spawnEgg(ModEntities.WIZARD.get()))));
+    public static final DeferredItem<SpawnEggItem> DWARF_SPAWN_EGG = enchanted(ITEMS.registerItem("dwarf_spawn_egg",
+            p -> new SpawnEggItem(p.spawnEgg(ModEntities.DWARF.get()))));
     public static final DeferredItem<SpawnEggItem> SHADOW_EYE_SPAWN_EGG = enchanted(ITEMS.registerItem("shadow_eye_spawn_egg",
             p -> new SpawnEggItem(p.spawnEgg(ModEntities.SHADOW_EYE.get()))));
     public static final DeferredItem<SpawnEggItem> SHADOW_WANDERER_SPAWN_EGG = enchanted(ITEMS.registerItem("shadow_wanderer_spawn_egg",
             p -> new SpawnEggItem(p.spawnEgg(ModEntities.SHADOW_WANDERER.get()))));
+
+    // --- Enchanted tab: the Mushroom Depths (0.8.0) ---------------------------------------------
+    /** Spore fired by the Mushroomcopter; also its drop. */
+    public static final DeferredItem<Item> MUSHROOM_SPORE = enchanted(ITEMS.registerSimpleItem("mushroom_spore"));
+    public static final DeferredItem<com.crazyalloy.revival.item.MushroomSwordItem> MUSHROOM_SWORD = enchanted(ITEMS.registerItem("mushroom_sword",
+            com.crazyalloy.revival.item.MushroomSwordItem::new, p -> p.sword(ModMaterials.MUSHROOM_TOOL, 3.0F, -2.4F).rarity(Rarity.UNCOMMON)));
+    /** A shield like the vanilla one (same blocking), 400 uses, repaired with mushrooms; no banner patterns. */
+    public static final DeferredItem<net.minecraft.world.item.ShieldItem> MUSHROOM_SHIELD = enchanted(ITEMS.registerItem("mushroom_shield",
+            net.minecraft.world.item.ShieldItem::new, p -> p.durability(400).rarity(Rarity.UNCOMMON)
+                    .repairable(ModTags.Items.MUSHROOM_REPAIR)
+                    .equippableUnswappable(net.minecraft.world.entity.EquipmentSlot.OFFHAND)
+                    .delayedComponent(DataComponents.BLOCKS_ATTACKS, context -> new net.minecraft.world.item.component.BlocksAttacks(
+                            0.25F, 1.0F, List.of(new net.minecraft.world.item.component.BlocksAttacks.DamageReduction(90.0F, java.util.Optional.empty(), 0.0F, 1.0F)),
+                            new net.minecraft.world.item.component.BlocksAttacks.ItemDamageFunction(3.0F, 1.0F, 1.0F),
+                            java.util.Optional.of(context.getOrThrow(net.minecraft.tags.DamageTypeTags.BYPASSES_SHIELD)),
+                            java.util.Optional.of(net.minecraft.sounds.SoundEvents.SHIELD_BLOCK), java.util.Optional.of(net.minecraft.sounds.SoundEvents.SHIELD_BREAK)))
+                    .component(DataComponents.BREAK_SOUND, net.minecraft.sounds.SoundEvents.SHIELD_BREAK)));
+    public static final DeferredItem<com.crazyalloy.revival.item.ElementalBookItem> FIRE_BOOK = book(com.crazyalloy.revival.item.ElementalBookItem.Element.FIRE);
+    public static final DeferredItem<com.crazyalloy.revival.item.ElementalBookItem> WATER_BOOK = book(com.crazyalloy.revival.item.ElementalBookItem.Element.WATER);
+    public static final DeferredItem<com.crazyalloy.revival.item.ElementalBookItem> POISON_BOOK = book(com.crazyalloy.revival.item.ElementalBookItem.Element.POISON);
+    public static final DeferredItem<com.crazyalloy.revival.item.ElementalBookItem> AIR_BOOK = book(com.crazyalloy.revival.item.ElementalBookItem.Element.AIR);
+    public static final DeferredItem<com.crazyalloy.revival.item.ElementalBookItem> LIGHTNING_BOOK = book(com.crazyalloy.revival.item.ElementalBookItem.Element.LIGHTNING);
+    public static final DeferredItem<com.crazyalloy.revival.item.ElementalBookItem> EARTH_BOOK = book(com.crazyalloy.revival.item.ElementalBookItem.Element.EARTH);
+    public static final DeferredItem<SpawnEggItem> MUSHROOM_MAN_SPAWN_EGG = enchanted(ITEMS.registerItem("mushroom_man_spawn_egg",
+            p -> new SpawnEggItem(p.spawnEgg(ModEntities.MUSHROOM_MAN.get()))));
+    public static final DeferredItem<SpawnEggItem> MUSHROOM_CYCLOPS_SPAWN_EGG = enchanted(ITEMS.registerItem("mushroom_cyclops_spawn_egg",
+            p -> new SpawnEggItem(p.spawnEgg(ModEntities.MUSHROOM_CYCLOPS.get()))));
+    public static final DeferredItem<SpawnEggItem> MUSHROOMCOPTER_SPAWN_EGG = enchanted(ITEMS.registerItem("mushroomcopter_spawn_egg",
+            p -> new SpawnEggItem(p.spawnEgg(ModEntities.MUSHROOMCOPTER.get()))));
+
+    /** Jade: the special material of the Mushroom Depths, mined with the Alloy Picker. */
+    public static final DeferredItem<?> JADE_ORE = enchanted(ITEMS.registerSimpleBlockItem(ModBlocks.JADE_ORE));
+    public static final DeferredItem<?> DEEPSLATE_JADE_ORE = enchanted(ITEMS.registerSimpleBlockItem(ModBlocks.DEEPSLATE_JADE_ORE));
+    public static final DeferredItem<Item> JADE = enchanted(ITEMS.registerSimpleItem("jade"));
+
+    // --- Enchanted tab: the Wizard's magic (0.8.0) -------------------------------------------------
+    /** Dropped by the Shadow Eye and the Shadow Wanderer; the Wizard asks 64 for his staff. */
+    public static final DeferredItem<Item> SHADOW_FRAGMENT = enchanted(ITEMS.registerSimpleItem("shadow_fragment", p -> p.rarity(Rarity.UNCOMMON)));
+    /** Dropped by the Ent; the Wizard asks 32 for his staff. */
+    public static final DeferredItem<Item> ENT_HEART = enchanted(ITEMS.registerSimpleItem("ent_heart", p -> p.rarity(Rarity.UNCOMMON)));
+    /** Casts the elemental powers learned from the books; Shift + right click picks the power. */
+    public static final DeferredItem<com.crazyalloy.revival.item.WizardStaffItem> WIZARD_STAFF = enchanted(ITEMS.registerItem("wizard_staff",
+            com.crazyalloy.revival.item.WizardStaffItem::new, p -> p.stacksTo(1).rarity(Rarity.EPIC)));
+
+    private static DeferredItem<com.crazyalloy.revival.item.ElementalBookItem> book(com.crazyalloy.revival.item.ElementalBookItem.Element element) {
+        return enchanted(ITEMS.registerItem(element.id() + "_book", p -> new com.crazyalloy.revival.item.ElementalBookItem(element, p),
+                p -> p.stacksTo(16).rarity(Rarity.RARE)));
+    }
 
     private static <I extends Item> DeferredItem<I> enchanted(DeferredItem<I> item) {
         ENCHANTED_TAB_ORDER.add(item);

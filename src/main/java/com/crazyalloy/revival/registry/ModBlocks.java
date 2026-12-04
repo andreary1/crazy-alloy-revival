@@ -162,6 +162,28 @@ public final class ModBlocks {
     public static final DeferredBlock<Block> TOURMALINE_BLOCK = BLOCKS.registerSimpleBlock("tourmaline_block",
             p -> p.mapColor(MapColor.COLOR_MAGENTA).instrument(NoteBlockInstrument.BELL).requiresCorrectToolForDrops().strength(5.0F, 6.0F).sound(SoundType.AMETHYST));
 
+    // --- Alloy System (0.8.0): the ores and the Alloy Table ---------------------------------
+    // Cobalt, Chromite and Lead: the conventional metals (stone-tier like iron). Jade: a special material that, like
+    // Tourmaline, only the Alloy Picker can mine (block tag crazyalloy_revival:needs_alloy_tool).
+    public static final DeferredBlock<DropExperienceBlock> COBALT_ORE = ore("cobalt_ore", 0, 0, false);
+    public static final DeferredBlock<DropExperienceBlock> DEEPSLATE_COBALT_ORE = ore("deepslate_cobalt_ore", 0, 0, true);
+    public static final DeferredBlock<DropExperienceBlock> CHROMITE_ORE = ore("chromite_ore", 1, 3, false);
+    public static final DeferredBlock<DropExperienceBlock> DEEPSLATE_CHROMITE_ORE = ore("deepslate_chromite_ore", 1, 3, true);
+    public static final DeferredBlock<DropExperienceBlock> LEAD_ORE = ore("lead_ore", 0, 0, false);
+    public static final DeferredBlock<DropExperienceBlock> DEEPSLATE_LEAD_ORE = ore("deepslate_lead_ore", 0, 0, true);
+    public static final DeferredBlock<DropExperienceBlock> JADE_ORE = ore("jade_ore", 3, 7, false);
+    public static final DeferredBlock<DropExperienceBlock> DEEPSLATE_JADE_ORE = ore("deepslate_jade_ore", 3, 7, true);
+    /** The Alloy Table: a dark square top on four legs; opens the 7x7 alloy crafting grid. */
+    public static final DeferredBlock<com.crazyalloy.revival.block.AlloyTableBlock> ALLOY_TABLE = BLOCKS.registerBlock("alloy_table",
+            com.crazyalloy.revival.block.AlloyTableBlock::new,
+            p -> p.mapColor(MapColor.COLOR_BLACK).instrument(NoteBlockInstrument.BASEDRUM).strength(3.0F, 6.0F).sound(SoundType.DEEPSLATE_TILES).noOcclusion());
+
+    private static DeferredBlock<DropExperienceBlock> ore(String name, int minXp, int maxXp, boolean deepslate) {
+        return BLOCKS.registerBlock(name, p -> new DropExperienceBlock(UniformInt.of(minXp, maxXp), p), p -> deepslate
+                ? p.mapColor(MapColor.DEEPSLATE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(4.5F, 3.0F).sound(SoundType.DEEPSLATE)
+                : p.mapColor(MapColor.STONE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(3.0F, 3.0F));
+    }
+
     // --- Machines ------------------------------------------------------------------------
     public static final DeferredBlock<ChocolateFactoryBlock> CHOCOLATE_FACTORY = BLOCKS.registerBlock("chocolate_factory",
             ChocolateFactoryBlock::new,
@@ -223,6 +245,14 @@ public final class ModBlocks {
     public static final DeferredBlock<SaplingBlock> MYSTIC_SAPLING = BLOCKS.registerBlock("mystic_sapling",
             p -> new SaplingBlock(ModTreeGrowers.MYSTIC, p),
             p -> p.mapColor(MapColor.COLOR_CYAN).noCollision().randomTicks().instabreak().sound(SoundType.GRASS).pushReaction(PushReaction.DESTROY));
+
+    /** Small mushrooms of the Mystic Grove floor (see MysticMushroomBlock). */
+    public static final DeferredBlock<com.crazyalloy.revival.block.MysticMushroomBlock> PURPLE_MUSHROOM = BLOCKS.registerBlock("purple_mushroom",
+            com.crazyalloy.revival.block.MysticMushroomBlock::new,
+            p -> p.mapColor(MapColor.COLOR_PURPLE).noCollision().instabreak().sound(SoundType.GRASS).pushReaction(PushReaction.DESTROY).offsetType(BlockBehaviour.OffsetType.XZ));
+    public static final DeferredBlock<com.crazyalloy.revival.block.MysticMushroomBlock> BLUE_MUSHROOM = BLOCKS.registerBlock("blue_mushroom",
+            com.crazyalloy.revival.block.MysticMushroomBlock::new,
+            p -> p.mapColor(MapColor.COLOR_BLUE).noCollision().instabreak().sound(SoundType.GRASS).pushReaction(PushReaction.DESTROY).offsetType(BlockBehaviour.OffsetType.XZ));
 
     private static BlockBehaviour.Properties mysticWood(BlockBehaviour.Properties p) {
         return p.mapColor(MapColor.TERRACOTTA_CYAN).instrument(NoteBlockInstrument.BASS).strength(2.0F, 3.0F).sound(SoundType.WOOD).ignitedByLava();

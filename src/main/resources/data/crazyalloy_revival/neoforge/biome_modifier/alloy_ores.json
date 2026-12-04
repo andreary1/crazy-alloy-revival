@@ -1,0 +1,40 @@
+{
+  "type": "crazyalloy_revival:alloy_ores",
+  "ores": [
+    {
+      "ore": "cobalt",
+      "features": [
+        "crazyalloy_revival:ore_cobalt_stone",
+        "crazyalloy_revival:ore_cobalt_deepslate"
+      ]
+    },
+    {
+      "ore": "chromite",
+      "features": [
+        "crazyalloy_revival:ore_chromite_stone",
+        "crazyalloy_revival:ore_chromite_deepslate"
+      ]
+    },
+    {
+      "ore": "lead",
+      "features": [
+        "crazyalloy_revival:ore_lead_stone",
+        "crazyalloy_revival:ore_lead_deepslate"
+      ]
+    },
+    {
+      "ore": "tourmaline",
+      "features": [
+        "crazyalloy_revival:ore_tourmaline_stone",
+        "crazyalloy_revival:ore_tourmaline_deepslate"
+      ]
+    },
+    {
+      "ore": "jade",
+      "features": [
+        "crazyalloy_revival:ore_jade_stone",
+        "crazyalloy_revival:ore_jade_deepslate"
+      ]
+    }
+  ]
+}

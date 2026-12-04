@@ -1,0 +1,13 @@
+{
+  "feature": "crazyalloy_revival:ore_lead_stone",
+  "placement": [
+    {
+      "type": "crazyalloy_revival:alloy_ore",
+      "ore": "lead",
+      "variant": "stone"
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

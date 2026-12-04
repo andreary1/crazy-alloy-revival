@@ -16,7 +16,7 @@ errors = []
 def ids(file, pattern):
     return set(re.findall(pattern, open(os.path.join(JAVA, file), encoding="utf-8").read()))
 
-blocks = ids("ModBlocks.java", r'register(?:Simple)?Block\("([a-z_]+)"')
+blocks = ids("ModBlocks.java", r'(?:register(?:Simple)?Block|\bore)\("([a-z_]+)"')
 items_simple = ids("ModItems.java", r'(?:simple|food|armor|registerItem|registerSimpleItem)\("([a-z_]+)"')
 items_simple |= {f"{e}_spawn_egg" for e in ids("ModItems.java", r'egg\("([a-z_]+)"')}
 # Blocks without an item form (liquids are placed with buckets).

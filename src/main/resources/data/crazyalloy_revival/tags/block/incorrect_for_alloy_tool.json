@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:needs_diamond_tool",
+    "#neoforge:needs_netherite_tool"
+  ]
+}

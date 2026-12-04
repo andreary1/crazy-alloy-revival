@@ -133,6 +133,31 @@ public final class RevivalGameTests {
         TESTS.put("shadow_wanderer_claws_players", RevivalGameTests::wandererClaws);
         TESTS.put("shadow_creatures_spawn_only_at_night", RevivalGameTests::shadowNightSpawns);
         TESTS.put("shadow_creatures_registry", RevivalGameTests::shadowRegistry);
+        TESTS.put("mystic_dwellers_tick_without_crashing", RevivalGameTests::dwellersTick);
+        TESTS.put("wizard_trades", RevivalGameTests::wizardTrades);
+        TESTS.put("dwarf_trades", RevivalGameTests::dwarfTrades);
+        TESTS.put("mystic_mushrooms_need_soil", RevivalGameTests::mysticMushroomSoil);
+        TESTS.put("dwarf_hut_template_has_dwarf_and_chest", RevivalGameTests::dwarfHutTemplate);
+        TESTS.put("wizard_tower_template_has_wizard_and_lab", RevivalGameTests::wizardTowerTemplate);
+        TESTS.put("wizard_and_dwarf_registry_and_worldgen", RevivalGameTests::dwellerRegistry);
+        TESTS.put("mushroom_depths_mobs_tick_without_crashing", RevivalGameTests::depthsMobsTick);
+        TESTS.put("mushroomcopter_shoots_poison_spores", RevivalGameTests::copterShoots);
+        TESTS.put("mushroomcopter_attacks_on_its_own", RevivalGameTests::copterAttacks);
+        TESTS.put("mushroom_cyclops_slam_hits_in_front", RevivalGameTests::cyclopsSlam);
+        TESTS.put("mushroom_man_attacks_players", RevivalGameTests::mushroomManAttacks);
+        TESTS.put("elemental_books_teach_their_element_once", RevivalGameTests::booksCast);
+        TESTS.put("fire_power_sets_target_on_fire", RevivalGameTests::fireBookHits);
+        TESTS.put("wizard_staff_selects_and_casts_learned_powers", RevivalGameTests::staffSelectsAndCasts);
+        TESTS.put("wizard_trading_staff_and_elixir", RevivalGameTests::wizardTrading);
+        TESTS.put("ent_and_shadow_creatures_drop_staff_materials", RevivalGameTests::magicDrops);
+        TESTS.put("mushroom_outpost_template_spawners_and_chests", RevivalGameTests::outpostTemplate);
+        TESTS.put("mushroom_base_template_spawners_and_chests", RevivalGameTests::baseTemplate);
+        TESTS.put("mushroom_depths_registry_and_worldgen", RevivalGameTests::depthsRegistry);
+        TESTS.put("alloy_table_crafts_alloy_picker", RevivalGameTests::alloyTableCrafts);
+        TESTS.put("alloy_table_rejects_wrong_pattern", RevivalGameTests::alloyTableRejects);
+        TESTS.put("alloy_picker_mines_jade_and_tourmaline", RevivalGameTests::alloyPickerMines);
+        TESTS.put("alloy_ores_in_their_biomes", RevivalGameTests::alloyOresBiomes);
+        TESTS.put("alloy_system_registry_and_recipes", RevivalGameTests::alloyRegistry);
     }
 
     private RevivalGameTests() {}
@@ -1414,6 +1439,661 @@ public final class RevivalGameTests {
         var enchanted = ModItems.ENCHANTED_TAB_ORDER.stream().map(d -> (net.minecraft.world.item.Item) d.get()).toList();
         helper.assertTrue(enchanted.contains(ModItems.SHADOW_EYE_SPAWN_EGG.get()) && enchanted.contains(ModItems.SHADOW_WANDERER_SPAWN_EGG.get()),
                 "shadow spawn eggs missing from the Enchanted tab");
+        helper.succeed();
+    }
+
+    // ------------------------------------------------------------------ wizard, dwarf, mushrooms
+
+    private static void dwellersTick(GameTestHelper helper) {
+        helper.getLevel().getServer().setDifficulty(Difficulty.NORMAL, true);
+        List<Mob> mobs = List.of(helper.spawn(ModEntities.WIZARD.get(), 2, 1, 2), helper.spawn(ModEntities.DWARF.get(), 6, 1, 6));
+        helper.runAfterDelay(100, () -> {
+            for (Mob mob : mobs) {
+                helper.assertTrue(mob.isAlive(), mob.getType().toShortString() + " died or was removed while ticking");
+                helper.assertTrue(mob.getMaxHealth() == 20.0F, mob.getType().toShortString() + " should have 20 health");
+                helper.assertFalse(mob.removeWhenFarAway(1000.0), mob.getType().toShortString() + " should never despawn");
+            }
+            helper.succeed();
+        });
+    }
+
+    private static void wizardTrades(GameTestHelper helper) {
+        var wizard = helper.spawn(ModEntities.WIZARD.get(), 4, 1, 4);
+        wizard.setNoAi(true);
+        var offers = wizard.getOffers();
+        helper.assertTrue(offers.size() == 6, "expected 6 wizard emerald offers, got " + offers.size());
+        helper.assertTrue(offers.stream().anyMatch(o -> o.getCostA().is(ModItems.PURPLE_MUSHROOM.get()) && o.getResult().is(Items.EMERALD)), "does not buy purple mushrooms");
+        helper.assertTrue(offers.stream().anyMatch(o -> o.getCostA().is(ModItems.BLUE_MUSHROOM.get()) && o.getResult().is(Items.EMERALD)), "does not buy blue mushrooms");
+        // A completed trade uses the offer up once and drops experience.
+        var jar = offers.stream().filter(o -> o.getResult().is(ModItems.JAR.get())).findFirst().orElseThrow();
+        wizard.notifyTrade(jar);
+        helper.assertTrue(jar.getUses() == 1, "the trade was not counted");
+        helper.runAfterDelay(1, () -> {
+            var box = wizard.getBoundingBox().inflate(3.0);
+            helper.assertFalse(helper.getLevel().getEntitiesOfClass(net.minecraft.world.entity.ExperienceOrb.class, box).isEmpty(), "trading gave no experience");
+            helper.succeed();
+        });
+    }
+
+    private static void dwarfTrades(GameTestHelper helper) {
+        var dwarf = helper.spawn(ModEntities.DWARF.get(), 4, 1, 4);
+        dwarf.setNoAi(true);
+        var offers = dwarf.getOffers();
+        helper.assertTrue(offers.size() == 7, "expected 7 dwarf offers, got " + offers.size());
+        helper.assertTrue(offers.stream().anyMatch(o -> o.getCostA().is(Items.RAW_IRON) && o.getResult().is(Items.EMERALD)), "does not buy raw iron");
+        helper.assertTrue(offers.stream().anyMatch(o -> o.getCostA().is(Items.EMERALD) && o.getResult().is(Items.IRON_PICKAXE)), "does not sell an iron pickaxe");
+        helper.assertTrue(offers.stream().anyMatch(o -> o.getResult().is(ModItems.TOURMALINE.get())), "does not sell tourmaline");
+        helper.succeed();
+    }
+
+    /** The mushrooms stand on mystic grass and dirt but not on stone, and break when their soil turns to stone. */
+    private static void mysticMushroomSoil(GameTestHelper helper) {
+        var level = helper.getLevel();
+        for (var block : List.of(ModBlocks.PURPLE_MUSHROOM.get(), ModBlocks.BLUE_MUSHROOM.get())) {
+            int z = block == ModBlocks.PURPLE_MUSHROOM.get() ? 2 : 6;
+            helper.setBlock(new BlockPos(2, 0, z), ModBlocks.MYSTIC_GRASS_BLOCK.get());
+            helper.setBlock(new BlockPos(6, 0, z), net.minecraft.world.level.block.Blocks.STONE);
+            BlockState state = block.defaultBlockState();
+            helper.assertTrue(state.canSurvive(level, helper.absolutePos(new BlockPos(2, 1, z))), block + " cannot stand on mystic grass");
+            helper.assertFalse(state.canSurvive(level, helper.absolutePos(new BlockPos(6, 1, z))), block + " can stand on stone");
+            helper.setBlock(new BlockPos(2, 1, z), block);
+            helper.setBlock(new BlockPos(2, 0, z), net.minecraft.world.level.block.Blocks.STONE);
+        }
+        helper.runAfterDelay(2, () -> {
+            helper.assertBlockNotPresent(ModBlocks.PURPLE_MUSHROOM.get(), new BlockPos(2, 1, 2));
+            helper.assertBlockNotPresent(ModBlocks.BLUE_MUSHROOM.get(), new BlockPos(2, 1, 6));
+            helper.succeed();
+        });
+    }
+
+    private static void dwarfHutTemplate(GameTestHelper helper) {
+        BlockPos where = helper.absolutePos(new BlockPos(0, 60, 0));
+        placeTemplate(helper, "dwarf_hut", where);
+        helper.runAfterDelay(5, () -> {
+            var level = helper.getLevel();
+            var box = new net.minecraft.world.phys.AABB(where.getX(), where.getY(), where.getZ(), where.getX() + 11, where.getY() + 9, where.getZ() + 9);
+            var dwarves = level.getEntitiesOfClass(com.crazyalloy.revival.entity.Dwarf.class, box);
+            helper.assertTrue(dwarves.size() == 1, "expected 1 dwarf in the hut, found " + dwarves.size());
+            var dwarf = dwarves.get(0);
+            helper.assertTrue(dwarf.isFromStructure() && dwarf.hasHome(), "the hut dwarf should be tied to his hut");
+            helper.assertTrue(level.getBlockEntity(where.offset(7, 1, 4)) instanceof net.minecraft.world.level.block.entity.ChestBlockEntity, "no chest at the back of the hut");
+            helper.assertTrue(level.getBlockState(where.offset(7, 1, 1)).isAir() && level.getBlockState(where.offset(7, 2, 1)).isAir(), "the doorway should be open");
+            helper.assertTrue(level.getBlockState(where.offset(1, 1, 3)).is(net.minecraft.world.level.block.Blocks.IRON_ORE), "no ore block in the yard");
+            BlockState corner = level.getBlockState(where.offset(0, 1, 1));
+            helper.assertTrue(corner.getValue(net.minecraft.world.level.block.CrossCollisionBlock.EAST) && corner.getValue(net.minecraft.world.level.block.CrossCollisionBlock.SOUTH),
+                    "the yard fence corner is not joined");
+            helper.succeed();
+        });
+    }
+
+    private static void wizardTowerTemplate(GameTestHelper helper) {
+        BlockPos where = helper.absolutePos(new BlockPos(0, 100, 0));
+        placeTemplate(helper, "wizard_tower", where);
+        helper.runAfterDelay(5, () -> {
+            var level = helper.getLevel();
+            var box = new net.minecraft.world.phys.AABB(where.getX(), where.getY(), where.getZ(), where.getX() + 33, where.getY() + 30, where.getZ() + 11);
+            var wizards = level.getEntitiesOfClass(com.crazyalloy.revival.entity.Wizard.class, box);
+            helper.assertTrue(wizards.size() == 1, "expected 1 wizard in the tower, found " + wizards.size());
+            var wizard = wizards.get(0);
+            helper.assertTrue(wizard.isFromStructure() && wizard.hasHome(), "the tower wizard should be tied to his tower");
+            helper.assertTrue(wizard.getY() >= where.getY() + 14.5, "the wizard should live on the glass top floor, he is at y " + (wizard.getY() - where.getY()));
+            helper.assertTrue(level.getBlockState(where.offset(16, 16, 8)).is(net.minecraft.world.level.block.Blocks.BREWING_STAND), "no brewing stand in the lab");
+            helper.assertTrue(level.getBlockEntity(where.offset(13, 15, 3)) instanceof net.minecraft.world.level.block.entity.ChestBlockEntity
+                    && level.getBlockEntity(where.offset(13, 15, 4)) instanceof net.minecraft.world.level.block.entity.ChestBlockEntity, "no double chest in the lab");
+            // The two halves must really form one double chest, and the study windows must join the walls beside them.
+            BlockState half = level.getBlockState(where.offset(13, 15, 3));
+            helper.assertTrue(half.getValue(net.minecraft.world.level.block.ChestBlock.TYPE) != net.minecraft.world.level.block.state.properties.ChestType.SINGLE
+                    && where.offset(13, 15, 3).relative(net.minecraft.world.level.block.ChestBlock.getConnectedDirection(half)).equals(where.offset(13, 15, 4)),
+                    "the lab chests do not join into a double chest");
+            BlockState pane = level.getBlockState(where.offset(12, 9, 3));
+            helper.assertTrue(pane.getValue(net.minecraft.world.level.block.CrossCollisionBlock.NORTH) && pane.getValue(net.minecraft.world.level.block.CrossCollisionBlock.SOUTH),
+                    "the study window pane is not joined to the wall");
+            int lecterns = 0, glass = 0;
+            for (BlockPos p : BlockPos.betweenClosed(where, where.offset(32, 29, 10))) {
+                BlockState st = level.getBlockState(p);
+                if (st.is(net.minecraft.world.level.block.Blocks.LECTERN)) {
+                    lecterns++;
+                } else if (st.is(net.minecraft.tags.BlockTags.IMPERMEABLE)) {
+                    glass++;
+                }
+            }
+            helper.assertTrue(lecterns >= 2, "the study needs two lecterns, found " + lecterns);
+            helper.assertTrue(glass > 40, "the top floor should be glass, found only " + glass + " glass blocks");
+            helper.succeed();
+        });
+    }
+
+    private static void dwellerRegistry(GameTestHelper helper) {
+        var access = helper.getLevel().registryAccess();
+        for (String id : List.of("wizard_tower", "dwarf_hut")) {
+            helper.assertTrue(access.lookupOrThrow(Registries.STRUCTURE).containsKey(CrazyAlloyRevival.id(id)), "no " + id + " structure");
+            var tag = net.minecraft.tags.TagKey.create(Registries.BIOME, CrazyAlloyRevival.id("has_structure/" + id));
+            helper.assertTrue(access.lookupOrThrow(Registries.BIOME).getOrThrow(com.crazyalloy.revival.worldgen.ModWorldgen.MYSTIC_GROVE).is(tag), id + " should generate in the mystic grove");
+        }
+        var grove = access.lookupOrThrow(Registries.BIOME).getOrThrow(com.crazyalloy.revival.worldgen.ModWorldgen.MYSTIC_GROVE);
+        var features = grove.value().getGenerationSettings().features().stream().flatMap(h -> h.stream())
+                .map(h -> h.unwrapKey().map(k -> k.identifier().getPath()).orElse("")).toList();
+        helper.assertTrue(features.contains("purple_mushroom_patch") && features.contains("blue_mushroom_patch"), "mushroom patches missing from the mystic grove: " + features);
+        var recipes = helper.getLevel().getServer().getRecipeManager();
+        for (String id : List.of("purple_dye_from_purple_mushroom", "blue_dye_from_blue_mushroom")) {
+            helper.assertTrue(recipes.byKey(net.minecraft.resources.ResourceKey.create(Registries.RECIPE, CrazyAlloyRevival.id(id))).isPresent(), "missing recipe " + id);
+        }
+        var enchanted = ModItems.ENCHANTED_TAB_ORDER.stream().map(d -> (net.minecraft.world.item.Item) d.get()).toList();
+        for (var item : List.of(ModItems.PURPLE_MUSHROOM.get(), ModItems.BLUE_MUSHROOM.get(), ModItems.WIZARD_SPAWN_EGG.get(), ModItems.DWARF_SPAWN_EGG.get())) {
+            helper.assertTrue(enchanted.contains(item), item + " is missing from the Enchanted tab");
+        }
+        helper.succeed();
+    }
+
+    // ============================================================== 0.8.0: Mushroom Depths
+    private static void depthsMobsTick(GameTestHelper helper) {
+        helper.getLevel().getServer().setDifficulty(Difficulty.NORMAL, true);
+        List<Mob> mobs = List.of(helper.spawn(ModEntities.MUSHROOM_MAN.get(), 2, 1, 2), helper.spawn(ModEntities.MUSHROOM_CYCLOPS.get(), 6, 1, 6),
+                helper.spawn(ModEntities.MUSHROOMCOPTER.get(), 2, 2, 6));
+        helper.runAfterDelay(100, () -> {
+            for (Mob mob : mobs) {
+                helper.assertTrue(mob.isAlive(), mob.getType().toShortString() + " died or was removed while ticking");
+            }
+            helper.assertTrue(mobs.get(0).getMaxHealth() == 20.0F && mobs.get(0).getAttributeValue(Attributes.ATTACK_DAMAGE) == 4.0, "mushroom man should have 20 health and 4 damage");
+            helper.assertTrue(mobs.get(1).getMaxHealth() == 40.0F && mobs.get(1).getAttributeValue(Attributes.ATTACK_DAMAGE) == 7.0, "mushroom cyclops should have 40 health and 7 damage");
+            helper.assertTrue(mobs.get(2).getMaxHealth() == 14.0F, "mushroomcopter should have 14 health");
+            helper.assertTrue(mobs.stream().allMatch(m -> m instanceof net.minecraft.world.entity.monster.Enemy), "all three should be hostile monsters");
+            helper.succeed();
+        });
+    }
+
+    private static void copterShoots(GameTestHelper helper) {
+        var copter = helper.spawn(ModEntities.MUSHROOMCOPTER.get(), 2, 2, 4);
+        copter.setNoAi(true);
+        var pig = helper.spawn(EntityType.PIG, 6, 1, 4);
+        pig.setNoAi(true);
+        var shot = copter.shoot(pig);
+        helper.assertTrue(shot != null && shot.isAlive(), "the mushroomcopter did not fire a spore");
+        helper.succeedWhen(() -> helper.assertTrue(pig.getHealth() < pig.getMaxHealth() && pig.hasEffect(MobEffects.POISON),
+                "the spore did not hurt and poison the pig"));
+    }
+
+    private static void copterAttacks(GameTestHelper helper) {
+        helper.getLevel().getServer().setDifficulty(Difficulty.NORMAL, true);
+        var copter = helper.spawn(ModEntities.MUSHROOMCOPTER.get(), 1, 3, 4);
+        ServerPlayer player = survivalMockPlayer(helper);
+        player.snapTo(helper.absoluteVec(new Vec3(7.5, 1, 4.5)));
+        helper.succeedWhen(() -> {
+            copter.setTarget(player);
+            helper.assertTrue(!helper.getLevel().getEntitiesOfClass(com.crazyalloy.revival.entity.projectile.SporeShot.class, copter.getBoundingBox().inflate(20)).isEmpty()
+                    || player.getHealth() < player.getMaxHealth(), "the mushroomcopter never shot at the player");
+            player.discard();
+        });
+    }
+
+    private static void cyclopsSlam(GameTestHelper helper) {
+        helper.getLevel().getServer().setDifficulty(Difficulty.NORMAL, true);
+        var cyclops = helper.spawn(ModEntities.MUSHROOM_CYCLOPS.get(), 4, 1, 2);
+        cyclops.setNoAi(true);
+        cyclops.setYRot(0.0F);   // facing south (+z)
+        cyclops.setYBodyRot(0.0F);
+        ServerPlayer front = survivalMockPlayer(helper);
+        front.snapTo(helper.absoluteVec(new Vec3(4.5, 1, 4.6)));
+        ServerPlayer behind = survivalMockPlayer(helper);
+        behind.snapTo(helper.absoluteVec(new Vec3(4.5, 1, 0.2)));
+        int hits = cyclops.slam(helper.getLevel());
+        helper.assertTrue(hits == 1, "the slam should hit only the player in front, hit " + hits);
+        helper.assertTrue(front.getHealth() < front.getMaxHealth() && behind.getHealth() == behind.getMaxHealth(), "the slam hit the wrong player");
+        front.discard();
+        behind.discard();
+        helper.succeed();
+    }
+
+    private static void mushroomManAttacks(GameTestHelper helper) {
+        helper.getLevel().getServer().setDifficulty(Difficulty.NORMAL, true);
+        helper.spawn(ModEntities.MUSHROOM_MAN.get(), 2, 1, 4);
+        ServerPlayer player = survivalMockPlayer(helper);
+        player.snapTo(helper.absoluteVec(new Vec3(6.5, 1, 4.5)));
+        helper.succeedWhen(() -> {
+            helper.assertTrue(player.getHealth() < player.getMaxHealth(), "the mushroom man did not attack the player");
+            player.discard();
+        });
+    }
+
+    /** Every book teaches its element once: used up the first time, kept (and refused) when already known. */
+    private static void booksCast(GameTestHelper helper) {
+        var level = helper.getLevel();
+        ServerPlayer player = survivalMockPlayer(helper);
+        var books = List.of(ModItems.FIRE_BOOK.get(), ModItems.WATER_BOOK.get(), ModItems.POISON_BOOK.get(), ModItems.AIR_BOOK.get(),
+                ModItems.LIGHTNING_BOOK.get(), ModItems.EARTH_BOOK.get());
+        helper.assertTrue(com.crazyalloy.revival.item.ElementalBookItem.learnedMask(player) == 0, "a new player should know no element");
+        for (var book : books) {
+            ItemStack stack = new ItemStack(book, 2);
+            player.setItemInHand(InteractionHand.MAIN_HAND, stack);
+            book.use(level, player, InteractionHand.MAIN_HAND);
+            helper.assertTrue(stack.getCount() == 1, book + " should be used up when it teaches its element");
+            helper.assertTrue(com.crazyalloy.revival.item.ElementalBookItem.hasLearned(player, book.element()), book + " did not teach " + book.element());
+            var result = book.use(level, player, InteractionHand.MAIN_HAND);
+            helper.assertTrue(stack.getCount() == 1 && result == net.minecraft.world.InteractionResult.FAIL, book + " was used again although its element is known");
+            var adv = level.getServer().getAdvancements().get(CrazyAlloyRevival.id("learn_" + book.element().id()));
+            helper.assertTrue(adv != null && player.getAdvancements().getOrStartProgress(adv).isDone(), "no advancement for learning " + book.element());
+        }
+        helper.assertTrue(com.crazyalloy.revival.item.ElementalBookItem.learnedMask(player) == 0b111111, "all six elements should be known");
+        player.discard();
+        helper.succeed();
+    }
+
+    /** The staff needs a selected, learned element; Shift + right click opens the power menu, whose buttons select. */
+    private static void staffSelectsAndCasts(GameTestHelper helper) {
+        var level = helper.getLevel();
+        ServerPlayer player = survivalMockPlayer(helper);
+        Vec3 eye = helper.absoluteVec(new Vec3(4.5, 1, 4.5));
+        player.snapTo(eye.x, eye.y, eye.z, 0.0F, -60.0F);
+        ItemStack staff = new ItemStack(ModItems.WIZARD_STAFF.get());
+        player.setItemInHand(InteractionHand.MAIN_HAND, staff);
+        var staffItem = ModItems.WIZARD_STAFF.get();
+        helper.assertTrue(staffItem.use(level, player, InteractionHand.MAIN_HAND) == net.minecraft.world.InteractionResult.FAIL, "the staff cast with no power selected");
+        // Shift + right click opens the power menu.
+        player.setShiftKeyDown(true);
+        staffItem.use(level, player, InteractionHand.MAIN_HAND);
+        player.setShiftKeyDown(false);
+        helper.assertTrue(player.containerMenu instanceof com.crazyalloy.revival.menu.StaffMenu, "Shift + right click did not open the power menu, open: " + player.containerMenu);
+        var menu = player.containerMenu;
+        int fire = com.crazyalloy.revival.item.ElementalBookItem.Element.FIRE.ordinal();
+        helper.assertTrue(!menu.clickMenuButton(player, fire), "a locked element could be selected");
+        helper.assertTrue(com.crazyalloy.revival.item.WizardStaffItem.selected(staff) == null, "a locked element was selected");
+        com.crazyalloy.revival.item.ElementalBookItem.learn(player, com.crazyalloy.revival.item.ElementalBookItem.Element.FIRE);
+        helper.assertTrue(menu.clickMenuButton(player, fire), "a learned element could not be selected");
+        helper.assertTrue(com.crazyalloy.revival.item.WizardStaffItem.selected(staff) == com.crazyalloy.revival.item.ElementalBookItem.Element.FIRE, "fire was not selected");
+        var cmd = staff.get(net.minecraft.core.component.DataComponents.CUSTOM_MODEL_DATA);
+        helper.assertTrue(cmd != null && "fire".equals(cmd.getString(0)), "the staff model data does not show the fire glow");
+        player.closeContainer();
+        helper.assertTrue(staffItem.use(level, player, InteractionHand.MAIN_HAND) == net.minecraft.world.InteractionResult.SUCCESS, "the staff did not cast fire");
+        helper.assertTrue(player.getCooldowns().isOnCooldown(staff), "the staff should go on cooldown after a cast");
+        var bolts = level.getEntitiesOfClass(com.crazyalloy.revival.entity.projectile.SpellBolt.class, player.getBoundingBox().inflate(8));
+        helper.assertTrue(bolts.size() == 1 && bolts.get(0).element() == com.crazyalloy.revival.item.ElementalBookItem.Element.FIRE, "expected one fire bolt, found " + bolts.size());
+        // Each element casts its own bolt.
+        for (var e : com.crazyalloy.revival.item.ElementalBookItem.Element.values()) {
+            helper.assertTrue(com.crazyalloy.revival.item.WizardStaffItem.cast(level, player, e).element() == e, "wrong bolt for " + e);
+        }
+        player.discard();
+        helper.succeed();
+    }
+
+    private static void fireBookHits(GameTestHelper helper) {
+        ServerPlayer player = survivalMockPlayer(helper);
+        var pig = helper.spawn(EntityType.PIG, 2, 1, 7);
+        pig.setNoAi(true);
+        Vec3 eye = helper.absoluteVec(new Vec3(2.5, 1, 2.5));
+        player.snapTo(eye.x, eye.y, eye.z, 0.0F, 12.0F);
+        ItemStack staff = new ItemStack(ModItems.WIZARD_STAFF.get());
+        player.setItemInHand(InteractionHand.MAIN_HAND, staff);
+        com.crazyalloy.revival.item.ElementalBookItem.learn(player, com.crazyalloy.revival.item.ElementalBookItem.Element.FIRE);
+        com.crazyalloy.revival.item.WizardStaffItem.select(staff, com.crazyalloy.revival.item.ElementalBookItem.Element.FIRE);
+        ModItems.WIZARD_STAFF.get().use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
+        helper.succeedWhen(() -> {
+            helper.assertTrue(pig.getHealth() < pig.getMaxHealth() && pig.getRemainingFireTicks() > 0, "the fire bolt did not burn the pig");
+            player.discard();
+        });
+    }
+
+    /** Talking to the Wizard opens Wizard Trading; the staff and elixir recipes take exactly their materials. */
+    private static void wizardTrading(GameTestHelper helper) {
+        var level = helper.getLevel();
+        ServerPlayer player = survivalMockPlayer(helper);
+        player.snapTo(helper.absoluteVec(new Vec3(4.5, 1, 3.5)));
+        var wizard = helper.spawn(ModEntities.WIZARD.get(), 4, 1, 5);
+        wizard.setNoAi(true);
+        player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+        wizard.mobInteract(player, InteractionHand.MAIN_HAND);
+        helper.assertTrue(player.containerMenu instanceof com.crazyalloy.revival.menu.WizardTradingMenu, "talking to the wizard did not open Wizard Trading: " + player.containerMenu);
+        var menu = player.containerMenu;
+        // Not enough materials: nothing changes.
+        player.getInventory().add(new ItemStack(ModItems.SHADOW_FRAGMENT.get(), 64));
+        player.getInventory().add(new ItemStack(ModItems.ENT_HEART.get(), 31));
+        helper.assertTrue(!menu.clickMenuButton(player, 0), "the staff was traded with only 31 ent hearts");
+        helper.assertTrue(com.crazyalloy.revival.menu.WizardTradingMenu.carried(player, ModItems.SHADOW_FRAGMENT.get()) == 64, "a failed trade took materials");
+        player.getInventory().add(new ItemStack(ModItems.ENT_HEART.get(), 3));
+        helper.assertTrue(menu.clickMenuButton(player, 0), "the staff trade failed with enough materials");
+        helper.assertTrue(player.getInventory().countItem(ModItems.WIZARD_STAFF.get()) == 1, "no staff after the trade");
+        helper.assertTrue(com.crazyalloy.revival.menu.WizardTradingMenu.carried(player, ModItems.SHADOW_FRAGMENT.get()) == 0
+                && com.crazyalloy.revival.menu.WizardTradingMenu.carried(player, ModItems.ENT_HEART.get()) == 2, "the staff trade took the wrong amounts");
+        // The elixir: 64 blue mushrooms, split over two stacks.
+        player.getInventory().add(new ItemStack(ModItems.BLUE_MUSHROOM.get(), 40));
+        player.getInventory().add(new ItemStack(ModItems.BLUE_MUSHROOM.get(), 30));
+        helper.assertTrue(menu.clickMenuButton(player, 1), "the elixir trade failed");
+        helper.assertTrue(player.getInventory().countItem(ModItems.ELIXIR_OF_LIFE.get()) == 1
+                && com.crazyalloy.revival.menu.WizardTradingMenu.carried(player, ModItems.BLUE_MUSHROOM.get().asItem()) == 6, "the elixir trade took the wrong amounts");
+        helper.assertTrue(!menu.clickMenuButton(player, 1), "a second elixir was traded with 6 mushrooms");
+        // "Other trades" opens the vanilla merchant window with the emerald trades.
+        menu.clickMenuButton(player, com.crazyalloy.revival.menu.WizardTradingMenu.BUTTON_OTHER_TRADES);
+        helper.assertTrue(player.containerMenu instanceof net.minecraft.world.inventory.MerchantMenu, "other trades did not open the merchant window");
+        helper.assertTrue(wizard.getOffers().stream().noneMatch(o -> o.getResult().is(ModItems.ELIXIR_OF_LIFE.get())), "the elixir should no longer be sold for emeralds");
+        player.closeContainer();
+        player.discard();
+        helper.succeed();
+    }
+
+    private static void magicDrops(GameTestHelper helper) {
+        var tables = helper.getLevel().getServer().reloadableRegistries();
+        for (var pair : List.of(java.util.Map.entry("ent", ModItems.ENT_HEART.get()), java.util.Map.entry("shadow_eye", ModItems.SHADOW_FRAGMENT.get()),
+                java.util.Map.entry("shadow_wanderer", ModItems.SHADOW_FRAGMENT.get()))) {
+            var key = net.minecraft.resources.ResourceKey.create(Registries.LOOT_TABLE, CrazyAlloyRevival.id("entities/" + pair.getKey()));
+            var table = tables.getLootTable(key);
+            boolean found = false;
+            var pig = helper.spawn(EntityType.PIG, 1, 1, 1);
+            for (int i = 0; i < 20 && !found; i++) {
+                var ctx = new net.minecraft.world.level.storage.loot.LootParams.Builder(helper.getLevel())
+                        .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.THIS_ENTITY, pig)
+                        .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.ORIGIN, helper.absoluteVec(new Vec3(1, 1, 1)))
+                        .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.DAMAGE_SOURCE, helper.getLevel().damageSources().generic())
+                        .create(net.minecraft.world.level.storage.loot.parameters.LootContextParamSets.ENTITY);
+                found = table.getRandomItems(ctx).stream().anyMatch(st -> st.is(pair.getValue()));
+            }
+            helper.assertTrue(found, pair.getKey() + " never dropped " + pair.getValue());
+        }
+        var enchanted = ModItems.ENCHANTED_TAB_ORDER.stream().map(d -> (net.minecraft.world.item.Item) d.get()).toList();
+        for (var item : List.of(ModItems.WIZARD_STAFF.get(), ModItems.SHADOW_FRAGMENT.get(), ModItems.ENT_HEART.get())) {
+            helper.assertTrue(enchanted.contains(item), item + " is missing from the Enchanted tab");
+        }
+        helper.succeed();
+    }
+
+    private static void outpostTemplate(GameTestHelper helper) {
+        BlockPos where = helper.absolutePos(new BlockPos(0, 100, 0));
+        placeTemplate(helper, "mushroom_outpost", where);
+        checkMushroomTemplate(helper, "mushroom_outpost", where, new net.minecraft.core.Vec3i(14, 13, 13),
+                Map.of("mushroom_man", 2, "mushroomcopter", 2), Map.of("mushroom_outpost", 2), 0);
+        helper.succeed();
+    }
+
+    private static void baseTemplate(GameTestHelper helper) {
+        BlockPos where = helper.absolutePos(new BlockPos(0, 100, 0));
+        placeTemplate(helper, "mushroom_base", where);
+        checkMushroomTemplate(helper, "mushroom_base", where, new net.minecraft.core.Vec3i(24, 19, 25),
+                Map.of("mushroom_man", 2, "mushroomcopter", 2, "mushroom_cyclops", 1), Map.of("mushroom_outpost", 4, "mushroom_base", 1), 1);
+        helper.succeed();
+    }
+
+    /**
+     * Checks a Mushroom Depths template's size, its spawners (by creature) and its chests (by loot table). When
+     * {@code best} is 1, the single mushroom_base chest must be the highest chest and the cyclops spawner the highest spawner.
+     */
+    private static int checkMushroomTemplate(GameTestHelper helper, String name, BlockPos where, net.minecraft.core.Vec3i size,
+                                             Map<String, Integer> spawners, Map<String, Integer> chests, int best) {
+        var level = helper.getLevel();
+        var template = level.getStructureManager().get(CrazyAlloyRevival.id(name)).orElseThrow();
+        helper.assertTrue(template.getSize().equals(size), "template size should be " + size + ", is " + template.getSize());
+        var foundSpawners = new java.util.HashMap<String, Integer>();
+        var foundChests = new java.util.HashMap<String, Integer>();
+        int topChest = -1, topSpawner = -1, baseChestY = -1;
+        String topSpawnerType = "";
+        for (BlockPos p : BlockPos.betweenClosed(where, where.offset(size.getX() - 1, size.getY() - 1, size.getZ() - 1))) {
+            var be = level.getBlockEntity(p);
+            if (be instanceof net.minecraft.world.level.block.entity.SpawnerBlockEntity spawner) {
+                var shown = spawner.getSpawner().getOrCreateDisplayEntity(level, p.immutable());
+                String type = shown == null ? "none" : EntityType.getKey(shown.getType()).getPath();
+                foundSpawners.merge(type, 1, Integer::sum);
+                if (p.getY() > topSpawner) {
+                    topSpawner = p.getY();
+                    topSpawnerType = type;
+                }
+            } else if (be instanceof net.minecraft.world.level.block.entity.ChestBlockEntity chest) {
+                var table = chest.getLootTable();
+                String id = table == null ? "none" : table.identifier().getPath().replace("chests/", "");
+                foundChests.merge(id, 1, Integer::sum);
+                topChest = Math.max(topChest, p.getY());
+                if (id.equals("mushroom_base")) {
+                    baseChestY = p.getY();
+                }
+            }
+        }
+        helper.assertTrue(foundSpawners.equals(spawners), "spawners should be " + spawners + ", found " + foundSpawners);
+        helper.assertTrue(foundChests.equals(chests), "chests should be " + chests + ", found " + foundChests);
+        if (best == 1) {
+            helper.assertTrue(baseChestY == topChest, "the mushroom_base chest should be the highest chest");
+            helper.assertTrue(topSpawnerType.equals("mushroom_cyclops"), "the cyclops spawner should be at the top, the top one is " + topSpawnerType);
+        }
+        return topChest;
+    }
+
+    private static void depthsRegistry(GameTestHelper helper) {
+        var access = helper.getLevel().registryAccess();
+        var biomes = access.lookupOrThrow(Registries.BIOME);
+        var depths = biomes.getOrThrow(com.crazyalloy.revival.worldgen.ModWorldgen.MUSHROOM_DEPTHS);
+        for (String id : List.of("mushroom_outpost", "mushroom_base")) {
+            helper.assertTrue(access.lookupOrThrow(Registries.STRUCTURE).containsKey(CrazyAlloyRevival.id(id)), "no " + id + " structure");
+            var tag = net.minecraft.tags.TagKey.create(Registries.BIOME, CrazyAlloyRevival.id("has_structure/" + id));
+            helper.assertTrue(depths.is(tag), id + " should generate in the mushroom depths");
+            var loot = net.minecraft.resources.ResourceKey.create(Registries.LOOT_TABLE, CrazyAlloyRevival.id("chests/" + id));
+            helper.assertTrue(helper.getLevel().getServer().reloadableRegistries().lookup().lookup(Registries.LOOT_TABLE).flatMap(l -> l.get(loot)).isPresent(), "no loot table " + loot);
+        }
+        var features = depths.value().getGenerationSettings().features().stream().flatMap(h -> h.stream())
+                .map(h -> h.unwrapKey().map(k -> k.identifier().getPath()).orElse("")).toList();
+        for (String f : List.of("wall_mushrooms", "red_mushroom_floor_patches", "depths_pillars", "depths_stalactites")) {
+            helper.assertTrue(features.contains(f), f + " missing from the mushroom depths: " + features);
+        }
+        helper.assertTrue(features.contains("ore_diamond") || features.contains("ore_diamond_medium"), "no diamond ore in the mushroom depths");
+        helper.assertTrue(features.contains("monster_room") || features.contains("monster_room_deep"), "no monster rooms in the mushroom depths");
+        var spawns = depths.value().getMobSettings().getMobs(net.minecraft.world.entity.MobCategory.MONSTER).unwrap().stream().map(d -> d.value().type()).toList();
+        for (var type : List.of(ModEntities.MUSHROOM_MAN.get(), ModEntities.MUSHROOM_CYCLOPS.get(), ModEntities.MUSHROOMCOPTER.get(),
+                EntityType.ZOMBIE, EntityType.SKELETON, EntityType.WITCH)) {
+            helper.assertTrue(spawns.contains(type), type.toShortString() + " should spawn in the mushroom depths");
+        }
+        var enchanted = ModItems.ENCHANTED_TAB_ORDER.stream().map(d -> (net.minecraft.world.item.Item) d.get()).toList();
+        for (var item : List.of(ModItems.MUSHROOM_SWORD.get(), ModItems.MUSHROOM_SHIELD.get(), ModItems.MUSHROOM_SPORE.get(), ModItems.FIRE_BOOK.get(),
+                ModItems.EARTH_BOOK.get(), ModItems.MUSHROOM_MAN_SPAWN_EGG.get(), ModItems.MUSHROOM_CYCLOPS_SPAWN_EGG.get(), ModItems.MUSHROOMCOPTER_SPAWN_EGG.get())) {
+            helper.assertTrue(enchanted.contains(item), item + " is missing from the Enchanted tab");
+        }
+        helper.assertTrue(ModItems.MUSHROOM_SHIELD.get().getDefaultInstance().has(net.minecraft.core.component.DataComponents.BLOCKS_ATTACKS), "the mushroom shield cannot block");
+        helper.succeed();
+    }
+
+    // ======================================================================== Alloy System (0.8.0)
+    /** The Alloy Picker pattern from the original (C Cobalt Ingot, L Lead Ingot, X Chromite, G Stick). */
+    private static final String[] PICKER = {" XCCCCC", "XXLLLLC", "   GGLC", "  GGGLC", " GGG LC", "GGG  XX", "GG   X "};
+
+    private static ItemStack pickerIngredient(char c) {
+        return switch (c) {
+            case 'C' -> new ItemStack(ModItems.COBALT_INGOT.get());
+            case 'L' -> new ItemStack(ModItems.LEAD_INGOT.get());
+            case 'X' -> new ItemStack(ModItems.CHROMITE.get());
+            case 'G' -> new ItemStack(Items.STICK);
+            default -> ItemStack.EMPTY;
+        };
+    }
+
+    private static com.crazyalloy.revival.menu.AlloyTableMenu alloyMenu(GameTestHelper helper, ServerPlayer player) {
+        BlockPos pos = new BlockPos(4, 1, 4);
+        helper.setBlock(pos, ModBlocks.ALLOY_TABLE.get());
+        player.snapTo(helper.absoluteVec(new Vec3(4.5, 1, 6.5)));
+        return new com.crazyalloy.revival.menu.AlloyTableMenu(1, player.getInventory(),
+                net.minecraft.world.inventory.ContainerLevelAccess.create(helper.getLevel(), helper.absolutePos(pos)));
+    }
+
+    private static void fillPicker(com.crazyalloy.revival.menu.AlloyTableMenu menu, int perSlot) {
+        for (int row = 0; row < 7; row++) {
+            for (int col = 0; col < 7; col++) {
+                ItemStack stack = pickerIngredient(PICKER[row].charAt(col));
+                stack.setCount(stack.isEmpty() ? 0 : perSlot);
+                menu.getSlot(com.crazyalloy.revival.menu.AlloyTableMenu.GRID_START + row * 7 + col).set(stack);
+            }
+        }
+    }
+
+    /** The exact pattern gives the Alloy Picker; taking it uses one item per slot and leaves the rest for a second craft. */
+    private static void alloyTableCrafts(GameTestHelper helper) {
+        ServerPlayer player = survivalMockPlayer(helper);
+        var menu = alloyMenu(helper, player);
+        fillPicker(menu, 2);
+        var result = menu.getSlot(com.crazyalloy.revival.menu.AlloyTableMenu.RESULT_SLOT);
+        helper.assertTrue(result.getItem().is(ModItems.ALLOY_PICKER.get()), "the picker pattern should give an Alloy Picker, got " + result.getItem());
+        ItemStack moved = menu.quickMoveStack(player, com.crazyalloy.revival.menu.AlloyTableMenu.RESULT_SLOT);
+        helper.assertTrue(moved.is(ModItems.ALLOY_PICKER.get()), "shift-clicking the result should craft the picker");
+        helper.assertTrue(player.getInventory().clearOrCountMatchingItems(st -> st.is(ModItems.ALLOY_PICKER.get()), 0, player.inventoryMenu.getCraftSlots()) == 1,
+                "the player should have one Alloy Picker");
+        int left = 0;
+        for (int i = 0; i < 49; i++) {
+            left += menu.getSlot(com.crazyalloy.revival.menu.AlloyTableMenu.GRID_START + i).getItem().getCount();
+        }
+        helper.assertTrue(left == 35, "one item of each of the 35 filled slots should be used, " + left + " left (expected 35)");
+        helper.assertTrue(menu.getSlot(com.crazyalloy.revival.menu.AlloyTableMenu.RESULT_SLOT).getItem().is(ModItems.ALLOY_PICKER.get()),
+                "the remaining items still make a second picker");
+        menu.removed(player);
+        helper.assertTrue(player.getInventory().clearOrCountMatchingItems(st -> st.is(ModItems.COBALT_INGOT.get()), 0, player.inventoryMenu.getCraftSlots()) == 9,
+                "closing the table should give the 9 remaining Cobalt Ingots back");
+        helper.succeed();
+    }
+
+    /** One wrong cell, a missing cell or an extra item: no result. */
+    private static void alloyTableRejects(GameTestHelper helper) {
+        ServerPlayer player = survivalMockPlayer(helper);
+        var menu = alloyMenu(helper, player);
+        int resultSlot = com.crazyalloy.revival.menu.AlloyTableMenu.RESULT_SLOT;
+        int start = com.crazyalloy.revival.menu.AlloyTableMenu.GRID_START;
+        fillPicker(menu, 1);
+        helper.assertTrue(menu.getSlot(resultSlot).hasItem(), "the full pattern should match");
+        menu.getSlot(start + 2).set(new ItemStack(ModItems.LEAD_INGOT.get()));  // a Cobalt cell holding Lead
+        helper.assertTrue(!menu.getSlot(resultSlot).hasItem(), "Lead in a Cobalt cell must not match");
+        menu.getSlot(start + 2).set(new ItemStack(ModItems.COBALT_INGOT.get()));
+        menu.getSlot(start).set(new ItemStack(Items.STICK));  // the empty top-left cell
+        helper.assertTrue(!menu.getSlot(resultSlot).hasItem(), "an item in an empty cell must not match");
+        menu.getSlot(start).set(ItemStack.EMPTY);
+        menu.getSlot(start + 48 - 1).set(ItemStack.EMPTY);  // the last Chromite (row 7, column 6)
+        helper.assertTrue(!menu.getSlot(resultSlot).hasItem(), "a missing Chromite must not match");
+        menu.getSlot(start + 47).set(new ItemStack(ModItems.CHROMITE.get()));
+        helper.assertTrue(menu.getSlot(resultSlot).hasItem(), "restoring the pattern should match again");
+        // A 3x3 vanilla-like pickaxe is not an Alloy Table recipe.
+        for (int i = 0; i < 49; i++) {
+            menu.getSlot(start + i).set(ItemStack.EMPTY);
+        }
+        for (int i : new int[] {0, 1, 2}) {
+            menu.getSlot(start + i).set(new ItemStack(ModItems.COBALT_INGOT.get()));
+        }
+        menu.getSlot(start + 8).set(new ItemStack(Items.STICK));
+        menu.getSlot(start + 15).set(new ItemStack(Items.STICK));
+        helper.assertTrue(!menu.getSlot(resultSlot).hasItem(), "a small pickaxe shape must not match");
+        menu.removed(player);
+        helper.succeed();
+    }
+
+    /** Only the Alloy Picker harvests Jade and Tourmaline ores; Cobalt, Chromite and Lead need a stone pickaxe. */
+    private static void alloyPickerMines(GameTestHelper helper) {
+        ServerPlayer player = survivalMockPlayer(helper);
+        BlockPos pos = new BlockPos(3, 1, 3);
+        BlockPos abs = helper.absolutePos(pos);
+        var special = List.of(ModBlocks.JADE_ORE.get(), ModBlocks.DEEPSLATE_JADE_ORE.get(), ModBlocks.TOURMALINE_ORE.get(), ModBlocks.DEEPSLATE_TOURMALINE_ORE.get());
+        var others = List.of(Items.WOODEN_PICKAXE, Items.STONE_PICKAXE, Items.IRON_PICKAXE, Items.GOLDEN_PICKAXE, Items.DIAMOND_PICKAXE,
+                Items.NETHERITE_PICKAXE, ModItems.TOURMALINE_PICKAXE.get());
+        for (var block : special) {
+            helper.setBlock(pos, block);
+            BlockState state = helper.getLevel().getBlockState(abs);
+            player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.ALLOY_PICKER.get()));
+            helper.assertTrue(state.canHarvestBlock(helper.getLevel(), abs, player), "the Alloy Picker should harvest " + block);
+            var drops = net.minecraft.world.level.block.Block.getDrops(state, helper.getLevel(), abs, null, player, player.getMainHandItem());
+            var gem = block == ModBlocks.JADE_ORE.get() || block == ModBlocks.DEEPSLATE_JADE_ORE.get() ? ModItems.JADE.get() : ModItems.TOURMALINE.get();
+            helper.assertTrue(drops.stream().anyMatch(d -> d.is(gem)), block + " should drop " + gem + ", dropped " + drops);
+            for (var tool : others) {
+                player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(tool));
+                helper.assertTrue(!state.canHarvestBlock(helper.getLevel(), abs, player), tool + " must not harvest " + block);
+            }
+        }
+        // Breaking it for real with a diamond pickaxe gives nothing; with the Alloy Picker it gives Jade.
+        helper.setBlock(pos, ModBlocks.JADE_ORE.get());
+        player.snapTo(helper.absoluteVec(new Vec3(3.5, 1, 5.5)));
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.DIAMOND_PICKAXE));
+        player.gameMode.destroyBlock(abs);
+        helper.assertTrue(helper.getLevel().getBlockState(abs).isAir(), "the jade ore should be broken");
+        helper.assertTrue(helper.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(abs).inflate(2))
+                .stream().noneMatch(e -> e.getItem().is(ModItems.JADE.get())), "a diamond pickaxe must not drop Jade");
+        helper.setBlock(pos, ModBlocks.JADE_ORE.get());
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.ALLOY_PICKER.get()));
+        player.gameMode.destroyBlock(abs);
+        helper.assertTrue(helper.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(abs).inflate(2))
+                .stream().anyMatch(e -> e.getItem().is(ModItems.JADE.get())), "the Alloy Picker should drop Jade");
+        // Conventional metals.
+        for (var block : List.of(ModBlocks.COBALT_ORE.get(), ModBlocks.DEEPSLATE_CHROMITE_ORE.get(), ModBlocks.LEAD_ORE.get())) {
+            helper.setBlock(pos, block);
+            BlockState state = helper.getLevel().getBlockState(abs);
+            player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.WOODEN_PICKAXE));
+            helper.assertTrue(!state.canHarvestBlock(helper.getLevel(), abs, player), "a wooden pickaxe must not harvest " + block);
+            player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.STONE_PICKAXE));
+            helper.assertTrue(state.canHarvestBlock(helper.getLevel(), abs, player), "a stone pickaxe should harvest " + block);
+            player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.ALLOY_PICKER.get()));
+            helper.assertTrue(state.canHarvestBlock(helper.getLevel(), abs, player), "the Alloy Picker should harvest " + block);
+        }
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.ALLOY_PICKER.get()));
+        helper.setBlock(pos, net.minecraft.world.level.block.Blocks.OBSIDIAN);
+        helper.assertTrue(!helper.getLevel().getBlockState(abs).canHarvestBlock(helper.getLevel(), abs, player), "the Alloy Picker is iron-tier: no obsidian");
+        helper.setBlock(pos, net.minecraft.world.level.block.Blocks.DIAMOND_ORE);
+        helper.assertTrue(helper.getLevel().getBlockState(abs).canHarvestBlock(helper.getLevel(), abs, player), "the Alloy Picker should harvest diamond ore");
+        helper.succeed();
+    }
+
+    /** Each ore is in the default biomes of the original configuration, at the front of the ore step, and nowhere else. */
+    private static void alloyOresBiomes(GameTestHelper helper) {
+        var biomes = helper.getLevel().registryAccess().lookupOrThrow(Registries.BIOME);
+        java.util.function.BiFunction<ResourceKey<net.minecraft.world.level.biome.Biome>, String, Integer> index = (key, feature) -> {
+            var ores = biomes.getOrThrow(key).value().getGenerationSettings().features();
+            int step = net.minecraft.world.level.levelgen.GenerationStep.Decoration.UNDERGROUND_ORES.ordinal();
+            if (ores.size() <= step) {
+                return -1;
+            }
+            var list = ores.get(step).stream().map(h -> h.unwrapKey().map(k -> k.identifier().toString()).orElse("")).toList();
+            return list.indexOf(CrazyAlloyRevival.MOD_ID + ":" + feature);
+        };
+        Map<String, List<ResourceKey<net.minecraft.world.level.biome.Biome>>> where = new LinkedHashMap<>();
+        where.put("cobalt", List.of(net.minecraft.world.level.biome.Biomes.FOREST, net.minecraft.world.level.biome.Biomes.MEADOW, net.minecraft.world.level.biome.Biomes.PLAINS));
+        where.put("chromite", List.of(net.minecraft.world.level.biome.Biomes.DESERT, net.minecraft.world.level.biome.Biomes.BADLANDS));
+        where.put("lead", List.of(net.minecraft.world.level.biome.Biomes.TAIGA, net.minecraft.world.level.biome.Biomes.SNOWY_TAIGA, net.minecraft.world.level.biome.Biomes.SNOWY_PLAINS));
+        where.put("tourmaline", List.of(ResourceKey.create(Registries.BIOME, CrazyAlloyRevival.id("candy_cave"))));
+        where.put("jade", List.of(com.crazyalloy.revival.worldgen.ModWorldgen.MUSHROOM_DEPTHS));
+        var all = where.values().stream().flatMap(List::stream).distinct().toList();
+        for (var e : where.entrySet()) {
+            for (var biome : all) {
+                boolean expected = e.getValue().contains(biome);
+                for (String variant : List.of("stone", "deepslate")) {
+                    int i = index.apply(biome, "ore_" + e.getKey() + "_" + variant);
+                    helper.assertTrue(expected == (i >= 0), "ore_" + e.getKey() + "_" + variant + (expected ? " missing from " : " should not be in ") + biome.identifier());
+                    helper.assertTrue(!expected || i < 2, "ore_" + e.getKey() + "_" + variant + " should be at the front of the ore step in " + biome.identifier() + ", index " + i);
+                }
+            }
+        }
+        // The stage 1 Overworld-wide tourmaline is gone; the candy rock blobs come after the tourmaline.
+        helper.assertTrue(index.apply(net.minecraft.world.level.biome.Biomes.PLAINS, "ore_tourmaline") < 0, "the old Overworld tourmaline feature is still in plains");
+        var candy = ResourceKey.create(Registries.BIOME, CrazyAlloyRevival.id("candy_cave"));
+        helper.assertTrue(index.apply(candy, "ore_pink_candy_rock") > index.apply(candy, "ore_tourmaline_deepslate"), "candy rock should be placed after tourmaline");
+        var cfg = com.crazyalloy.revival.config.RevivalConfig.COBALT_ORE;
+        helper.assertTrue(cfg.stoneMinY.get() == -20 && cfg.stoneMaxY.get() == 16 && cfg.deepslateMinY.get() == -50 && cfg.deepslateMaxY.get() == 8,
+                "cobalt heights should default to -20..16 and -50..8");
+        var jade = com.crazyalloy.revival.config.RevivalConfig.JADE_ORE;
+        helper.assertTrue(jade.stoneMinY.get() == -45 && jade.stoneMaxY.get() == 5, "jade heights should default to -45..5");
+        var tour = com.crazyalloy.revival.config.RevivalConfig.TOURMALINE_ORE;
+        helper.assertTrue(tour.stoneMinY.get() == -25 && tour.stoneMaxY.get() == 15, "tourmaline heights should default to -25..15");
+        // Biome tags also work in the lists.
+        helper.assertTrue(com.crazyalloy.revival.worldgen.AlloyOresBiomeModifier.matches(biomes.getOrThrow(net.minecraft.world.level.biome.Biomes.BIRCH_FOREST),
+                List.of("#minecraft:is_forest")), "a #tag entry should match its biomes");
+        helper.succeed();
+    }
+
+    private static void alloyRegistry(GameTestHelper helper) {
+        var server = helper.getLevel().getServer();
+        var holder = server.getRecipeManager().byKey(ResourceKey.create(Registries.RECIPE, CrazyAlloyRevival.id("alloy_table/alloy_picker")));
+        helper.assertTrue(holder.isPresent() && holder.get().value() instanceof com.crazyalloy.revival.recipe.AlloyTableRecipe, "no Alloy Picker recipe");
+        var recipe = (com.crazyalloy.revival.recipe.AlloyTableRecipe) holder.get().value();
+        helper.assertTrue(recipe.width() == 7 && recipe.height() == 7, "the Alloy Picker pattern should be 7x7");
+        var counts = recipe.ingredientCounts();
+        helper.assertTrue(counts.get('C') == 9 && counts.get('L') == 7 && counts.get('X') == 6 && counts.get('G') == 13,
+                "the Alloy Picker takes 9 Cobalt, 7 Lead, 6 Chromite, 13 Sticks; got " + counts);
+        long alloyRecipes = server.getRecipeManager().getRecipes().stream().filter(h -> h.value().getType() == com.crazyalloy.revival.registry.ModRecipes.ALLOY_TABLE_TYPE.get()).count();
+        helper.assertTrue(alloyRecipes == 1, "the Alloy Picker should be the only Alloy Table recipe, found " + alloyRecipes);
+        var overworld = ModItems.OVERWORLD_TAB_ORDER.stream().map(d -> (net.minecraft.world.item.Item) d.get()).toList();
+        for (var item : List.of(ModItems.ALLOY_TABLE.get(), ModItems.ALLOY_PICKER.get(), ModItems.COBALT_INGOT.get(), ModItems.LEAD_INGOT.get(),
+                ModItems.CHROMITE.get(), ModItems.COBALT_ORE.get(), ModItems.DEEPSLATE_LEAD_ORE.get())) {
+            helper.assertTrue(overworld.contains(item), item + " is missing from the Overworld tab");
+        }
+        helper.assertTrue(ModItems.ENCHANTED_TAB_ORDER.stream().anyMatch(d -> d.get() == ModItems.JADE.get()), "Jade is missing from the Enchanted tab");
+        helper.assertTrue(new ItemStack(ModItems.ALLOY_PICKER.get()).is(net.minecraft.tags.ItemTags.PICKAXES), "the Alloy Picker is not a pickaxe");
+        // Smelting.
+        var smelt = server.getRecipeManager().getRecipeFor(net.minecraft.world.item.crafting.RecipeType.SMELTING,
+                new net.minecraft.world.item.crafting.SingleRecipeInput(new ItemStack(ModItems.RAW_COBALT.get())), helper.getLevel());
+        helper.assertTrue(smelt.isPresent() && smelt.get().value().assemble(new net.minecraft.world.item.crafting.SingleRecipeInput(new ItemStack(ModItems.RAW_COBALT.get())))
+                .is(ModItems.COBALT_INGOT.get()), "raw cobalt should smelt into a cobalt ingot");
         helper.succeed();
     }
 }

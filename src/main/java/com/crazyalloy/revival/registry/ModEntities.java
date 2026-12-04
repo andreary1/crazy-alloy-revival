@@ -111,10 +111,22 @@ public final class ModEntities {
             "evil_fairy", EvilFairy::new, MobCategory.MONSTER, b -> b.sized(0.4F, 0.7F).eyeHeight(0.55F).clientTrackingRange(8));
     public static final DeferredHolder<EntityType<?>, EntityType<Ent>> ENT = ENTITIES.registerEntityType(
             "ent", Ent::new, MobCategory.CREATURE, b -> b.sized(1.4F, 4.2F).eyeHeight(3.5F).clientTrackingRange(10));
+    public static final DeferredHolder<EntityType<?>, EntityType<com.crazyalloy.revival.entity.Wizard>> WIZARD = ENTITIES.registerEntityType(
+            "wizard", com.crazyalloy.revival.entity.Wizard::new, MobCategory.CREATURE, b -> b.sized(0.6F, 2.3F).eyeHeight(1.62F).clientTrackingRange(10));
+    public static final DeferredHolder<EntityType<?>, EntityType<com.crazyalloy.revival.entity.Dwarf>> DWARF = ENTITIES.registerEntityType(
+            "dwarf", com.crazyalloy.revival.entity.Dwarf::new, MobCategory.CREATURE, b -> b.sized(0.6F, 1.5F).eyeHeight(1.15F).clientTrackingRange(10));
     public static final DeferredHolder<EntityType<?>, EntityType<com.crazyalloy.revival.entity.ShadowEye>> SHADOW_EYE = ENTITIES.registerEntityType(
             "shadow_eye", com.crazyalloy.revival.entity.ShadowEye::new, MobCategory.MONSTER, b -> b.sized(0.9F, 0.9F).eyeHeight(0.45F).clientTrackingRange(10));
     public static final DeferredHolder<EntityType<?>, EntityType<com.crazyalloy.revival.entity.ShadowWanderer>> SHADOW_WANDERER = ENTITIES.registerEntityType(
             "shadow_wanderer", com.crazyalloy.revival.entity.ShadowWanderer::new, MobCategory.MONSTER, b -> b.sized(0.7F, 2.5F).eyeHeight(2.15F).clientTrackingRange(10));
+
+    // --- Mushroom Depths (0.8.0) -----------------------------------------------------------------
+    public static final DeferredHolder<EntityType<?>, EntityType<com.crazyalloy.revival.entity.MushroomMan>> MUSHROOM_MAN = ENTITIES.registerEntityType(
+            "mushroom_man", com.crazyalloy.revival.entity.MushroomMan::new, MobCategory.MONSTER, b -> b.sized(0.7F, 2.05F).eyeHeight(1.55F).clientTrackingRange(10));
+    public static final DeferredHolder<EntityType<?>, EntityType<com.crazyalloy.revival.entity.MushroomCyclops>> MUSHROOM_CYCLOPS = ENTITIES.registerEntityType(
+            "mushroom_cyclops", com.crazyalloy.revival.entity.MushroomCyclops::new, MobCategory.MONSTER, b -> b.sized(1.0F, 2.6F).eyeHeight(2.0F).clientTrackingRange(10));
+    public static final DeferredHolder<EntityType<?>, EntityType<com.crazyalloy.revival.entity.Mushroomcopter>> MUSHROOMCOPTER = ENTITIES.registerEntityType(
+            "mushroomcopter", com.crazyalloy.revival.entity.Mushroomcopter::new, MobCategory.MONSTER, b -> b.sized(0.8F, 1.0F).eyeHeight(0.45F).clientTrackingRange(10));
 
     // --- Projectiles ------------------------------------------------------------------------
     public static final DeferredHolder<EntityType<?>, EntityType<BrownSugarBrickEntity>> BROWN_SUGAR_BRICK = ENTITIES.registerEntityType(
@@ -126,6 +138,11 @@ public final class ModEntities {
 
     public static final DeferredHolder<EntityType<?>, EntityType<BulletEntity>> BULLET = ENTITIES.registerEntityType(
             "bullet", BulletEntity::new, MobCategory.MISC, b -> b.noLootTable().sized(0.15F, 0.15F).clientTrackingRange(4).updateInterval(2));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<com.crazyalloy.revival.entity.projectile.SporeShot>> SPORE_SHOT = ENTITIES.registerEntityType(
+            "spore_shot", com.crazyalloy.revival.entity.projectile.SporeShot::new, MobCategory.MISC, b -> b.noLootTable().sized(0.3F, 0.3F).clientTrackingRange(4).updateInterval(10));
+    public static final DeferredHolder<EntityType<?>, EntityType<com.crazyalloy.revival.entity.projectile.SpellBolt>> SPELL_BOLT = ENTITIES.registerEntityType(
+            "spell_bolt", com.crazyalloy.revival.entity.projectile.SpellBolt::new, MobCategory.MISC, b -> b.noLootTable().sized(0.35F, 0.35F).clientTrackingRange(6).updateInterval(5));
 
     private ModEntities() {}
 }
