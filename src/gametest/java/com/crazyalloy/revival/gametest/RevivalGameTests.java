@@ -153,6 +153,11 @@ public final class RevivalGameTests {
         TESTS.put("mushroom_outpost_template_spawners_and_chests", RevivalGameTests::outpostTemplate);
         TESTS.put("mushroom_base_template_spawners_and_chests", RevivalGameTests::baseTemplate);
         TESTS.put("mushroom_depths_registry_and_worldgen", RevivalGameTests::depthsRegistry);
+        TESTS.put("alloy_table_crafts_alloy_picker", RevivalGameTests::alloyTableCrafts);
+        TESTS.put("alloy_table_rejects_wrong_pattern", RevivalGameTests::alloyTableRejects);
+        TESTS.put("alloy_picker_mines_jade_and_tourmaline", RevivalGameTests::alloyPickerMines);
+        TESTS.put("alloy_ores_in_their_biomes", RevivalGameTests::alloyOresBiomes);
+        TESTS.put("alloy_system_registry_and_recipes", RevivalGameTests::alloyRegistry);
     }
 
     private RevivalGameTests() {}
@@ -1876,6 +1881,219 @@ public final class RevivalGameTests {
             helper.assertTrue(enchanted.contains(item), item + " is missing from the Enchanted tab");
         }
         helper.assertTrue(ModItems.MUSHROOM_SHIELD.get().getDefaultInstance().has(net.minecraft.core.component.DataComponents.BLOCKS_ATTACKS), "the mushroom shield cannot block");
+        helper.succeed();
+    }
+
+    // ======================================================================== Alloy System (0.8.0)
+    /** The Alloy Picker pattern from the original (C Cobalt Ingot, L Lead Ingot, X Chromite, G Stick). */
+    private static final String[] PICKER = {" XCCCCC", "XXLLLLC", "   GGLC", "  GGGLC", " GGG LC", "GGG  XX", "GG   X "};
+
+    private static ItemStack pickerIngredient(char c) {
+        return switch (c) {
+            case 'C' -> new ItemStack(ModItems.COBALT_INGOT.get());
+            case 'L' -> new ItemStack(ModItems.LEAD_INGOT.get());
+            case 'X' -> new ItemStack(ModItems.CHROMITE.get());
+            case 'G' -> new ItemStack(Items.STICK);
+            default -> ItemStack.EMPTY;
+        };
+    }
+
+    private static com.crazyalloy.revival.menu.AlloyTableMenu alloyMenu(GameTestHelper helper, ServerPlayer player) {
+        BlockPos pos = new BlockPos(4, 1, 4);
+        helper.setBlock(pos, ModBlocks.ALLOY_TABLE.get());
+        player.snapTo(helper.absoluteVec(new Vec3(4.5, 1, 6.5)));
+        return new com.crazyalloy.revival.menu.AlloyTableMenu(1, player.getInventory(),
+                net.minecraft.world.inventory.ContainerLevelAccess.create(helper.getLevel(), helper.absolutePos(pos)));
+    }
+
+    private static void fillPicker(com.crazyalloy.revival.menu.AlloyTableMenu menu, int perSlot) {
+        for (int row = 0; row < 7; row++) {
+            for (int col = 0; col < 7; col++) {
+                ItemStack stack = pickerIngredient(PICKER[row].charAt(col));
+                stack.setCount(stack.isEmpty() ? 0 : perSlot);
+                menu.getSlot(com.crazyalloy.revival.menu.AlloyTableMenu.GRID_START + row * 7 + col).set(stack);
+            }
+        }
+    }
+
+    /** The exact pattern gives the Alloy Picker; taking it uses one item per slot and leaves the rest for a second craft. */
+    private static void alloyTableCrafts(GameTestHelper helper) {
+        ServerPlayer player = survivalMockPlayer(helper);
+        var menu = alloyMenu(helper, player);
+        fillPicker(menu, 2);
+        var result = menu.getSlot(com.crazyalloy.revival.menu.AlloyTableMenu.RESULT_SLOT);
+        helper.assertTrue(result.getItem().is(ModItems.ALLOY_PICKER.get()), "the picker pattern should give an Alloy Picker, got " + result.getItem());
+        ItemStack moved = menu.quickMoveStack(player, com.crazyalloy.revival.menu.AlloyTableMenu.RESULT_SLOT);
+        helper.assertTrue(moved.is(ModItems.ALLOY_PICKER.get()), "shift-clicking the result should craft the picker");
+        helper.assertTrue(player.getInventory().clearOrCountMatchingItems(st -> st.is(ModItems.ALLOY_PICKER.get()), 0, player.inventoryMenu.getCraftSlots()) == 1,
+                "the player should have one Alloy Picker");
+        int left = 0;
+        for (int i = 0; i < 49; i++) {
+            left += menu.getSlot(com.crazyalloy.revival.menu.AlloyTableMenu.GRID_START + i).getItem().getCount();
+        }
+        helper.assertTrue(left == 35, "one item of each of the 35 filled slots should be used, " + left + " left (expected 35)");
+        helper.assertTrue(menu.getSlot(com.crazyalloy.revival.menu.AlloyTableMenu.RESULT_SLOT).getItem().is(ModItems.ALLOY_PICKER.get()),
+                "the remaining items still make a second picker");
+        menu.removed(player);
+        helper.assertTrue(player.getInventory().clearOrCountMatchingItems(st -> st.is(ModItems.COBALT_INGOT.get()), 0, player.inventoryMenu.getCraftSlots()) == 9,
+                "closing the table should give the 9 remaining Cobalt Ingots back");
+        helper.succeed();
+    }
+
+    /** One wrong cell, a missing cell or an extra item: no result. */
+    private static void alloyTableRejects(GameTestHelper helper) {
+        ServerPlayer player = survivalMockPlayer(helper);
+        var menu = alloyMenu(helper, player);
+        int resultSlot = com.crazyalloy.revival.menu.AlloyTableMenu.RESULT_SLOT;
+        int start = com.crazyalloy.revival.menu.AlloyTableMenu.GRID_START;
+        fillPicker(menu, 1);
+        helper.assertTrue(menu.getSlot(resultSlot).hasItem(), "the full pattern should match");
+        menu.getSlot(start + 2).set(new ItemStack(ModItems.LEAD_INGOT.get()));  // a Cobalt cell holding Lead
+        helper.assertTrue(!menu.getSlot(resultSlot).hasItem(), "Lead in a Cobalt cell must not match");
+        menu.getSlot(start + 2).set(new ItemStack(ModItems.COBALT_INGOT.get()));
+        menu.getSlot(start).set(new ItemStack(Items.STICK));  // the empty top-left cell
+        helper.assertTrue(!menu.getSlot(resultSlot).hasItem(), "an item in an empty cell must not match");
+        menu.getSlot(start).set(ItemStack.EMPTY);
+        menu.getSlot(start + 48 - 1).set(ItemStack.EMPTY);  // the last Chromite (row 7, column 6)
+        helper.assertTrue(!menu.getSlot(resultSlot).hasItem(), "a missing Chromite must not match");
+        menu.getSlot(start + 47).set(new ItemStack(ModItems.CHROMITE.get()));
+        helper.assertTrue(menu.getSlot(resultSlot).hasItem(), "restoring the pattern should match again");
+        // A 3x3 vanilla-like pickaxe is not an Alloy Table recipe.
+        for (int i = 0; i < 49; i++) {
+            menu.getSlot(start + i).set(ItemStack.EMPTY);
+        }
+        for (int i : new int[] {0, 1, 2}) {
+            menu.getSlot(start + i).set(new ItemStack(ModItems.COBALT_INGOT.get()));
+        }
+        menu.getSlot(start + 8).set(new ItemStack(Items.STICK));
+        menu.getSlot(start + 15).set(new ItemStack(Items.STICK));
+        helper.assertTrue(!menu.getSlot(resultSlot).hasItem(), "a small pickaxe shape must not match");
+        menu.removed(player);
+        helper.succeed();
+    }
+
+    /** Only the Alloy Picker harvests Jade and Tourmaline ores; Cobalt, Chromite and Lead need a stone pickaxe. */
+    private static void alloyPickerMines(GameTestHelper helper) {
+        ServerPlayer player = survivalMockPlayer(helper);
+        BlockPos pos = new BlockPos(3, 1, 3);
+        BlockPos abs = helper.absolutePos(pos);
+        var special = List.of(ModBlocks.JADE_ORE.get(), ModBlocks.DEEPSLATE_JADE_ORE.get(), ModBlocks.TOURMALINE_ORE.get(), ModBlocks.DEEPSLATE_TOURMALINE_ORE.get());
+        var others = List.of(Items.WOODEN_PICKAXE, Items.STONE_PICKAXE, Items.IRON_PICKAXE, Items.GOLDEN_PICKAXE, Items.DIAMOND_PICKAXE,
+                Items.NETHERITE_PICKAXE, ModItems.TOURMALINE_PICKAXE.get());
+        for (var block : special) {
+            helper.setBlock(pos, block);
+            BlockState state = helper.getLevel().getBlockState(abs);
+            player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.ALLOY_PICKER.get()));
+            helper.assertTrue(state.canHarvestBlock(helper.getLevel(), abs, player), "the Alloy Picker should harvest " + block);
+            var drops = net.minecraft.world.level.block.Block.getDrops(state, helper.getLevel(), abs, null, player, player.getMainHandItem());
+            var gem = block == ModBlocks.JADE_ORE.get() || block == ModBlocks.DEEPSLATE_JADE_ORE.get() ? ModItems.JADE.get() : ModItems.TOURMALINE.get();
+            helper.assertTrue(drops.stream().anyMatch(d -> d.is(gem)), block + " should drop " + gem + ", dropped " + drops);
+            for (var tool : others) {
+                player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(tool));
+                helper.assertTrue(!state.canHarvestBlock(helper.getLevel(), abs, player), tool + " must not harvest " + block);
+            }
+        }
+        // Breaking it for real with a diamond pickaxe gives nothing; with the Alloy Picker it gives Jade.
+        helper.setBlock(pos, ModBlocks.JADE_ORE.get());
+        player.snapTo(helper.absoluteVec(new Vec3(3.5, 1, 5.5)));
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.DIAMOND_PICKAXE));
+        player.gameMode.destroyBlock(abs);
+        helper.assertTrue(helper.getLevel().getBlockState(abs).isAir(), "the jade ore should be broken");
+        helper.assertTrue(helper.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(abs).inflate(2))
+                .stream().noneMatch(e -> e.getItem().is(ModItems.JADE.get())), "a diamond pickaxe must not drop Jade");
+        helper.setBlock(pos, ModBlocks.JADE_ORE.get());
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.ALLOY_PICKER.get()));
+        player.gameMode.destroyBlock(abs);
+        helper.assertTrue(helper.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(abs).inflate(2))
+                .stream().anyMatch(e -> e.getItem().is(ModItems.JADE.get())), "the Alloy Picker should drop Jade");
+        // Conventional metals.
+        for (var block : List.of(ModBlocks.COBALT_ORE.get(), ModBlocks.DEEPSLATE_CHROMITE_ORE.get(), ModBlocks.LEAD_ORE.get())) {
+            helper.setBlock(pos, block);
+            BlockState state = helper.getLevel().getBlockState(abs);
+            player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.WOODEN_PICKAXE));
+            helper.assertTrue(!state.canHarvestBlock(helper.getLevel(), abs, player), "a wooden pickaxe must not harvest " + block);
+            player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.STONE_PICKAXE));
+            helper.assertTrue(state.canHarvestBlock(helper.getLevel(), abs, player), "a stone pickaxe should harvest " + block);
+            player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.ALLOY_PICKER.get()));
+            helper.assertTrue(state.canHarvestBlock(helper.getLevel(), abs, player), "the Alloy Picker should harvest " + block);
+        }
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.ALLOY_PICKER.get()));
+        helper.setBlock(pos, net.minecraft.world.level.block.Blocks.OBSIDIAN);
+        helper.assertTrue(!helper.getLevel().getBlockState(abs).canHarvestBlock(helper.getLevel(), abs, player), "the Alloy Picker is iron-tier: no obsidian");
+        helper.setBlock(pos, net.minecraft.world.level.block.Blocks.DIAMOND_ORE);
+        helper.assertTrue(helper.getLevel().getBlockState(abs).canHarvestBlock(helper.getLevel(), abs, player), "the Alloy Picker should harvest diamond ore");
+        helper.succeed();
+    }
+
+    /** Each ore is in the default biomes of the original configuration, at the front of the ore step, and nowhere else. */
+    private static void alloyOresBiomes(GameTestHelper helper) {
+        var biomes = helper.getLevel().registryAccess().lookupOrThrow(Registries.BIOME);
+        java.util.function.BiFunction<ResourceKey<net.minecraft.world.level.biome.Biome>, String, Integer> index = (key, feature) -> {
+            var ores = biomes.getOrThrow(key).value().getGenerationSettings().features();
+            int step = net.minecraft.world.level.levelgen.GenerationStep.Decoration.UNDERGROUND_ORES.ordinal();
+            if (ores.size() <= step) {
+                return -1;
+            }
+            var list = ores.get(step).stream().map(h -> h.unwrapKey().map(k -> k.identifier().toString()).orElse("")).toList();
+            return list.indexOf(CrazyAlloyRevival.MOD_ID + ":" + feature);
+        };
+        Map<String, List<ResourceKey<net.minecraft.world.level.biome.Biome>>> where = new LinkedHashMap<>();
+        where.put("cobalt", List.of(net.minecraft.world.level.biome.Biomes.FOREST, net.minecraft.world.level.biome.Biomes.MEADOW, net.minecraft.world.level.biome.Biomes.PLAINS));
+        where.put("chromite", List.of(net.minecraft.world.level.biome.Biomes.DESERT, net.minecraft.world.level.biome.Biomes.BADLANDS));
+        where.put("lead", List.of(net.minecraft.world.level.biome.Biomes.TAIGA, net.minecraft.world.level.biome.Biomes.SNOWY_TAIGA, net.minecraft.world.level.biome.Biomes.SNOWY_PLAINS));
+        where.put("tourmaline", List.of(ResourceKey.create(Registries.BIOME, CrazyAlloyRevival.id("candy_cave"))));
+        where.put("jade", List.of(com.crazyalloy.revival.worldgen.ModWorldgen.MUSHROOM_DEPTHS));
+        var all = where.values().stream().flatMap(List::stream).distinct().toList();
+        for (var e : where.entrySet()) {
+            for (var biome : all) {
+                boolean expected = e.getValue().contains(biome);
+                for (String variant : List.of("stone", "deepslate")) {
+                    int i = index.apply(biome, "ore_" + e.getKey() + "_" + variant);
+                    helper.assertTrue(expected == (i >= 0), "ore_" + e.getKey() + "_" + variant + (expected ? " missing from " : " should not be in ") + biome.identifier());
+                    helper.assertTrue(!expected || i < 2, "ore_" + e.getKey() + "_" + variant + " should be at the front of the ore step in " + biome.identifier() + ", index " + i);
+                }
+            }
+        }
+        // The stage 1 Overworld-wide tourmaline is gone; the candy rock blobs come after the tourmaline.
+        helper.assertTrue(index.apply(net.minecraft.world.level.biome.Biomes.PLAINS, "ore_tourmaline") < 0, "the old Overworld tourmaline feature is still in plains");
+        var candy = ResourceKey.create(Registries.BIOME, CrazyAlloyRevival.id("candy_cave"));
+        helper.assertTrue(index.apply(candy, "ore_pink_candy_rock") > index.apply(candy, "ore_tourmaline_deepslate"), "candy rock should be placed after tourmaline");
+        var cfg = com.crazyalloy.revival.config.RevivalConfig.COBALT_ORE;
+        helper.assertTrue(cfg.stoneMinY.get() == -20 && cfg.stoneMaxY.get() == 16 && cfg.deepslateMinY.get() == -50 && cfg.deepslateMaxY.get() == 8,
+                "cobalt heights should default to -20..16 and -50..8");
+        var jade = com.crazyalloy.revival.config.RevivalConfig.JADE_ORE;
+        helper.assertTrue(jade.stoneMinY.get() == -45 && jade.stoneMaxY.get() == 5, "jade heights should default to -45..5");
+        var tour = com.crazyalloy.revival.config.RevivalConfig.TOURMALINE_ORE;
+        helper.assertTrue(tour.stoneMinY.get() == -25 && tour.stoneMaxY.get() == 15, "tourmaline heights should default to -25..15");
+        // Biome tags also work in the lists.
+        helper.assertTrue(com.crazyalloy.revival.worldgen.AlloyOresBiomeModifier.matches(biomes.getOrThrow(net.minecraft.world.level.biome.Biomes.BIRCH_FOREST),
+                List.of("#minecraft:is_forest")), "a #tag entry should match its biomes");
+        helper.succeed();
+    }
+
+    private static void alloyRegistry(GameTestHelper helper) {
+        var server = helper.getLevel().getServer();
+        var holder = server.getRecipeManager().byKey(ResourceKey.create(Registries.RECIPE, CrazyAlloyRevival.id("alloy_table/alloy_picker")));
+        helper.assertTrue(holder.isPresent() && holder.get().value() instanceof com.crazyalloy.revival.recipe.AlloyTableRecipe, "no Alloy Picker recipe");
+        var recipe = (com.crazyalloy.revival.recipe.AlloyTableRecipe) holder.get().value();
+        helper.assertTrue(recipe.width() == 7 && recipe.height() == 7, "the Alloy Picker pattern should be 7x7");
+        var counts = recipe.ingredientCounts();
+        helper.assertTrue(counts.get('C') == 9 && counts.get('L') == 7 && counts.get('X') == 6 && counts.get('G') == 13,
+                "the Alloy Picker takes 9 Cobalt, 7 Lead, 6 Chromite, 13 Sticks; got " + counts);
+        long alloyRecipes = server.getRecipeManager().getRecipes().stream().filter(h -> h.value().getType() == com.crazyalloy.revival.registry.ModRecipes.ALLOY_TABLE_TYPE.get()).count();
+        helper.assertTrue(alloyRecipes == 1, "the Alloy Picker should be the only Alloy Table recipe, found " + alloyRecipes);
+        var overworld = ModItems.OVERWORLD_TAB_ORDER.stream().map(d -> (net.minecraft.world.item.Item) d.get()).toList();
+        for (var item : List.of(ModItems.ALLOY_TABLE.get(), ModItems.ALLOY_PICKER.get(), ModItems.COBALT_INGOT.get(), ModItems.LEAD_INGOT.get(),
+                ModItems.CHROMITE.get(), ModItems.COBALT_ORE.get(), ModItems.DEEPSLATE_LEAD_ORE.get())) {
+            helper.assertTrue(overworld.contains(item), item + " is missing from the Overworld tab");
+        }
+        helper.assertTrue(ModItems.ENCHANTED_TAB_ORDER.stream().anyMatch(d -> d.get() == ModItems.JADE.get()), "Jade is missing from the Enchanted tab");
+        helper.assertTrue(new ItemStack(ModItems.ALLOY_PICKER.get()).is(net.minecraft.tags.ItemTags.PICKAXES), "the Alloy Picker is not a pickaxe");
+        // Smelting.
+        var smelt = server.getRecipeManager().getRecipeFor(net.minecraft.world.item.crafting.RecipeType.SMELTING,
+                new net.minecraft.world.item.crafting.SingleRecipeInput(new ItemStack(ModItems.RAW_COBALT.get())), helper.getLevel());
+        helper.assertTrue(smelt.isPresent() && smelt.get().value().assemble(new net.minecraft.world.item.crafting.SingleRecipeInput(new ItemStack(ModItems.RAW_COBALT.get())))
+                .is(ModItems.COBALT_INGOT.get()), "raw cobalt should smelt into a cobalt ingot");
         helper.succeed();
     }
 }

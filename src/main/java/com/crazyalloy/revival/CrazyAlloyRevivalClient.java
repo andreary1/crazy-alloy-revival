@@ -243,6 +243,18 @@ public final class CrazyAlloyRevivalClient {
         event.register(ModMenus.MINERAL_CONVERTER.get(), com.crazyalloy.revival.client.screen.MineralConverterScreen::new);
         event.register(ModMenus.WIZARD_TRADING.get(), com.crazyalloy.revival.client.screen.WizardTradingScreen::new);
         event.register(ModMenus.WIZARD_STAFF.get(), com.crazyalloy.revival.client.screen.StaffScreen::new);
+        event.register(ModMenus.ALLOY_TABLE.get(), com.crazyalloy.revival.client.screen.AlloyTableScreen::new);
+    }
+
+    /** The Alloy Table recipes sent by the server (requested in CommonEvents), for the screen's recipe guide. */
+    @SubscribeEvent
+    static void onRecipesReceived(net.neoforged.neoforge.client.event.RecipesReceivedEvent event) {
+        com.crazyalloy.revival.client.AlloyTableRecipes.received(event.getRecipeMap());
+    }
+
+    @SubscribeEvent
+    static void onLoggingOut(net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent.LoggingOut event) {
+        com.crazyalloy.revival.client.AlloyTableRecipes.clear();
     }
 
     /**

@@ -20,6 +20,9 @@ public final class ModTags {
         /** What the Ice Cream Machine makes. */
         public static final TagKey<Item> ICE_CREAMS = TagKey.create(Registries.ITEM, CrazyAlloyRevival.id("ice_creams"));
 
+        /** Repairs the Alloy Picker: Cobalt and Lead Ingots. */
+        public static final TagKey<Item> ALLOY_REPAIR = TagKey.create(Registries.ITEM, CrazyAlloyRevival.id("alloy_repair_materials"));
+
         private Items() {}
     }
 
@@ -27,6 +30,11 @@ public final class ModTags {
         /** Jelly Bean Fields ground; jumping off these bounces you higher. */
         public static final TagKey<Block> JELLY_BEAN_BLOCKS = TagKey.create(Registries.BLOCK, CrazyAlloyRevival.id("jelly_bean_blocks"));
         public static final TagKey<Block> SWEET_GROUND = TagKey.create(Registries.BLOCK, CrazyAlloyRevival.id("sweet_ground"));
+
+        /** Special materials only the Alloy Picker can mine (Jade and Tourmaline ores); in every vanilla incorrect_for_*_tool tag. */
+        public static final TagKey<Block> NEEDS_ALLOY_TOOL = TagKey.create(Registries.BLOCK, CrazyAlloyRevival.id("needs_alloy_tool"));
+        /** What the Alloy Picker cannot harvest (diamond-tier and netherite-tier blocks). */
+        public static final TagKey<Block> INCORRECT_FOR_ALLOY_TOOL = TagKey.create(Registries.BLOCK, CrazyAlloyRevival.id("incorrect_for_alloy_tool"));
 
         private Blocks() {}
     }

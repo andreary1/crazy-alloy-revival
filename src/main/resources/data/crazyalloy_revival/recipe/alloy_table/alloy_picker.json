@@ -1,0 +1,22 @@
+{
+  "type": "crazyalloy_revival:alloy_table",
+  "pattern": [
+    " XCCCCC",
+    "XXLLLLC",
+    "   GGLC",
+    "  GGGLC",
+    " GGG LC",
+    "GGG  XX",
+    "GG   X "
+  ],
+  "key": {
+    "C": "crazyalloy_revival:cobalt_ingot",
+    "L": "crazyalloy_revival:lead_ingot",
+    "X": "crazyalloy_revival:chromite",
+    "G": "minecraft:stick"
+  },
+  "result": {
+    "id": "crazyalloy_revival:alloy_picker",
+    "count": 1
+  }
+}

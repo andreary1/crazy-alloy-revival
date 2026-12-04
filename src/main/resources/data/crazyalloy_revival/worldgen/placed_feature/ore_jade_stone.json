@@ -1,0 +1,13 @@
+{
+  "feature": "crazyalloy_revival:ore_jade_stone",
+  "placement": [
+    {
+      "type": "crazyalloy_revival:alloy_ore",
+      "ore": "jade",
+      "variant": "stone"
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

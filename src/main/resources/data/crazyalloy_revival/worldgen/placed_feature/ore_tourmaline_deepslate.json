@@ -1,0 +1,13 @@
+{
+  "feature": "crazyalloy_revival:ore_tourmaline_deepslate",
+  "placement": [
+    {
+      "type": "crazyalloy_revival:alloy_ore",
+      "ore": "tourmaline",
+      "variant": "deepslate"
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

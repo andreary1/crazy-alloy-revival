@@ -479,4 +479,6 @@ if __name__ == "__main__":
     gen_textures_v8.main()
     import gen_textures_v9  # tools/gen_textures_v9.py: stage 9 textures (Mushroom Depths creatures, sword, shield, books)
     gen_textures_v9.main()
+    import gen_textures_alloy  # tools/gen_textures_alloy.py: 0.8.0 Alloy System (ores, ingots, Jade, Alloy Picker, Alloy Table)
+    gen_textures_alloy.main()
     print("textures generated")

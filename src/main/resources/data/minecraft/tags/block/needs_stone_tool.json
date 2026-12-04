@@ -1,6 +1,12 @@
 {
   "replace": false,
   "values": [
-    "crazyalloy_revival:mineral_converter"
+    "crazyalloy_revival:mineral_converter",
+    "crazyalloy_revival:cobalt_ore",
+    "crazyalloy_revival:deepslate_cobalt_ore",
+    "crazyalloy_revival:chromite_ore",
+    "crazyalloy_revival:deepslate_chromite_ore",
+    "crazyalloy_revival:lead_ore",
+    "crazyalloy_revival:deepslate_lead_ore"
   ]
 }

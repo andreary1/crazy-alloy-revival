@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "crazyalloy_revival:deepslate_cobalt_ore",
+    "crazyalloy_revival:deepslate_chromite_ore",
+    "crazyalloy_revival:deepslate_lead_ore",
+    "crazyalloy_revival:deepslate_tourmaline_ore",
+    "crazyalloy_revival:deepslate_jade_ore"
+  ]
+}

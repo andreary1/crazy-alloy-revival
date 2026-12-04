@@ -28,5 +28,8 @@ public final class ModMenus {
     public static final Supplier<MenuType<com.crazyalloy.revival.menu.StaffMenu>> WIZARD_STAFF = MENUS.register("wizard_staff",
             () -> IMenuTypeExtension.create(com.crazyalloy.revival.menu.StaffMenu::clientSide));
 
+    public static final Supplier<MenuType<com.crazyalloy.revival.menu.AlloyTableMenu>> ALLOY_TABLE = MENUS.register("alloy_table",
+            () -> IMenuTypeExtension.create(com.crazyalloy.revival.menu.AlloyTableMenu::clientSide));
+
     private ModMenus() {}
 }

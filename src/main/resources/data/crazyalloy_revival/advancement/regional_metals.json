@@ -1,0 +1,51 @@
+{
+  "display": {
+    "icon": {
+      "id": "crazyalloy_revival:cobalt_ingot",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancements.crazyalloy_revival.regional_metals.title"
+    },
+    "description": {
+      "translate": "advancements.crazyalloy_revival.regional_metals.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "cobalt": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "crazyalloy_revival:cobalt_ingot"
+          }
+        ]
+      }
+    },
+    "lead": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "crazyalloy_revival:lead_ingot"
+          }
+        ]
+      }
+    },
+    "chromite": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "crazyalloy_revival:chromite"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "crazyalloy_revival:root"
+}

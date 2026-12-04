@@ -1,6 +1,7 @@
 package com.crazyalloy.revival.registry;
 
 import com.crazyalloy.revival.CrazyAlloyRevival;
+import com.crazyalloy.revival.recipe.AlloyTableRecipe;
 import com.crazyalloy.revival.recipe.ChocolateFactoryRecipe;
 import com.crazyalloy.revival.recipe.IceCreamMachineRecipe;
 import com.crazyalloy.revival.recipe.MineralConverterRecipe;
@@ -35,6 +36,13 @@ public final class ModRecipes {
     public static final Supplier<RecipeSerializer<MineralConverterRecipe>> MINERAL_CONVERTER_SERIALIZER = RECIPE_SERIALIZERS.register("mineral_converter",
             () -> new RecipeSerializer<>(MineralConverterRecipe.CODEC, MineralConverterRecipe.STREAM_CODEC));
     public static final Supplier<RecipeBookCategory> MINERAL_CONVERTER_CATEGORY = RECIPE_BOOK_CATEGORIES.register("mineral_converter",
+            RecipeBookCategory::new);
+
+    public static final Supplier<RecipeType<AlloyTableRecipe>> ALLOY_TABLE_TYPE = RECIPE_TYPES.register("alloy_table",
+            () -> RecipeType.simple(CrazyAlloyRevival.id("alloy_table")));
+    public static final Supplier<RecipeSerializer<AlloyTableRecipe>> ALLOY_TABLE_SERIALIZER = RECIPE_SERIALIZERS.register("alloy_table",
+            () -> new RecipeSerializer<>(AlloyTableRecipe.CODEC, AlloyTableRecipe.STREAM_CODEC));
+    public static final Supplier<RecipeBookCategory> ALLOY_TABLE_CATEGORY = RECIPE_BOOK_CATEGORIES.register("alloy_table",
             RecipeBookCategory::new);
 
     private ModRecipes() {}

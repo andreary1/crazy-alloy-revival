@@ -6,20 +6,11 @@
     "targets": [
       {
         "state": {
-          "Name": "crazyalloy_revival:tourmaline_ore"
+          "Name": "crazyalloy_revival:jade_ore"
         },
         "target": {
           "predicate_type": "minecraft:tag_match",
           "tag": "minecraft:stone_ore_replaceables"
-        }
-      },
-      {
-        "state": {
-          "Name": "crazyalloy_revival:deepslate_tourmaline_ore"
-        },
-        "target": {
-          "predicate_type": "minecraft:tag_match",
-          "tag": "minecraft:deepslate_ore_replaceables"
         }
       }
     ]

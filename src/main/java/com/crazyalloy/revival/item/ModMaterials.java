@@ -51,5 +51,13 @@ public final class ModMaterials {
     public static final ToolMaterial MUSHROOM_TOOL = new ToolMaterial(
             BlockTags.INCORRECT_FOR_IRON_TOOL, 350, 6.0F, 2.0F, 16, ModTags.Items.MUSHROOM_REPAIR);
 
+    /**
+     * Alloy Picker (Alloy Table): iron-tier for ordinary blocks, and the only pickaxe that mines the special materials
+     * (block tag crazyalloy_revival:needs_alloy_tool: Jade and Tourmaline ores). Revival numbers: 750 uses, speed 6.5,
+     * repaired with Cobalt or Lead Ingots.
+     */
+    public static final ToolMaterial ALLOY_TOOL = new ToolMaterial(
+            ModTags.Blocks.INCORRECT_FOR_ALLOY_TOOL, 750, 6.5F, 2.5F, 14, ModTags.Items.ALLOY_REPAIR);
+
     private ModMaterials() {}
 }

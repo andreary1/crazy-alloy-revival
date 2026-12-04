@@ -1,5 +1,6 @@
 package com.crazyalloy.revival.config;
 
+import java.util.List;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
@@ -15,8 +16,6 @@ public final class RevivalConfig {
     public static final ModConfigSpec.BooleanValue JELLY_BEAN_FIELDS_ENABLED;
     public static final ModConfigSpec.BooleanValue CANDY_CAVE_ENABLED;
     public static final ModConfigSpec.EnumValue<StructureFrequency> GINGERBREAD_TOWER_FREQUENCY;
-    public static final ModConfigSpec.IntValue TOURMALINE_VEINS_PER_CHUNK;
-    public static final ModConfigSpec.IntValue DEEP_TOURMALINE_VEINS_PER_CHUNK;
     public static final ModConfigSpec.EnumValue<StructureFrequency> COOKIE_HUT_FREQUENCY;
     public static final ModConfigSpec.BooleanValue GINGERBREAD_KING_IN_TOWERS;
     public static final ModConfigSpec.EnumValue<StructureFrequency> GINGERBREAD_FORTRESS_FREQUENCY;
@@ -35,6 +34,13 @@ public final class RevivalConfig {
     public static final ModConfigSpec.BooleanValue MUSHROOM_DEPTHS_ENABLED;
     public static final ModConfigSpec.EnumValue<StructureFrequency> MUSHROOM_OUTPOST_FREQUENCY;
     public static final ModConfigSpec.EnumValue<StructureFrequency> MUSHROOM_BASE_FREQUENCY;
+
+    // Ores of the Alloy System (0.8.0): biomes, veins per chunk and height ranges, one section per ore
+    public static final OreSettings COBALT_ORE;
+    public static final OreSettings CHROMITE_ORE;
+    public static final OreSettings LEAD_ORE;
+    public static final OreSettings TOURMALINE_ORE;
+    public static final OreSettings JADE_ORE;
 
     // Creature spawning
     public static final ModConfigSpec.DoubleValue CANDY_TUBE_DOG_SPAWN_CHANCE;
@@ -118,14 +124,6 @@ public final class RevivalConfig {
                 .translation("crazyalloy_revival.configuration.candyCaveEnabled")
                 .worldRestart()
                 .define("candyCaveEnabled", true);
-        TOURMALINE_VEINS_PER_CHUNK = b
-                .comment("Tourmaline ore veins per chunk between Y=-16 and Y=48 in the Overworld.")
-                .translation("crazyalloy_revival.configuration.tourmalineVeinsPerChunk")
-                .defineInRange("tourmalineVeinsPerChunk", 4, 0, 32);
-        DEEP_TOURMALINE_VEINS_PER_CHUNK = b
-                .comment("Extra, larger tourmaline veins per chunk below Y=0.")
-                .translation("crazyalloy_revival.configuration.deepTourmalineVeinsPerChunk")
-                .defineInRange("deepTourmalineVeinsPerChunk", 2, 0, 32);
         COOKIE_HUT_FREQUENCY = b
                 .comment("How often Cookie Huts appear in Sweet Forests. DISABLED removes them from new chunks.")
                 .translation("crazyalloy_revival.configuration.cookieHutFrequency")
@@ -215,6 +213,18 @@ public final class RevivalConfig {
                 .translation("crazyalloy_revival.configuration.mushroomBaseFrequency")
                 .worldRestart()
                 .defineEnum("mushroomBaseFrequency", StructureFrequency.NORMAL);
+        b.pop();
+
+        b.comment("Ores of the Alloy System. Each ore has a stone and a deepslate variant, generated only in the listed biomes",
+                        "(biome ids, or biome tags written as #namespace:path) between the given heights. Changes only affect chunks",
+                        "generated after the change; the biome lists are read when the world starts.")
+                .translation("crazyalloy_revival.configuration.ores").push("ores");
+        // Biomes and heights of the original mod's ore configuration; vein counts and sizes are revival choices.
+        COBALT_ORE = new OreSettings(b, "cobalt", "Cobalt", List.of("minecraft:forest", "minecraft:meadow", "minecraft:plains"), 8, 6, -20, 16, -50, 8);
+        CHROMITE_ORE = new OreSettings(b, "chromite", "Chromite", List.of("minecraft:desert", "minecraft:badlands"), 8, 6, -20, 16, -50, 8);
+        LEAD_ORE = new OreSettings(b, "lead", "Lead", List.of("minecraft:taiga", "minecraft:snowy_taiga", "minecraft:snowy_plains"), 8, 6, -20, 16, -50, 8);
+        TOURMALINE_ORE = new OreSettings(b, "tourmaline", "Tourmaline", List.of("crazyalloy_revival:candy_cave"), 10, 8, -25, 15, -25, 15);
+        JADE_ORE = new OreSettings(b, "jade", "Jade", List.of("crazyalloy_revival:mushroom_depths"), 8, 8, -45, 5, -45, 5);
         b.pop();
 
         b.comment("Creature spawning. Each value is the chance (0 to 1) that a natural spawn attempt is allowed.").translation("crazyalloy_revival.configuration.spawns").push("spawns");
@@ -411,6 +421,39 @@ public final class RevivalConfig {
     }
 
     private RevivalConfig() {}
+
+    /** One ore of the Alloy System: where it generates and how much. */
+    public static final class OreSettings {
+        public final ModConfigSpec.BooleanValue enabled;
+        public final ModConfigSpec.ConfigValue<List<? extends String>> biomes;
+        public final ModConfigSpec.IntValue stoneVeins;
+        public final ModConfigSpec.IntValue deepslateVeins;
+        public final ModConfigSpec.IntValue stoneMinY;
+        public final ModConfigSpec.IntValue stoneMaxY;
+        public final ModConfigSpec.IntValue deepslateMinY;
+        public final ModConfigSpec.IntValue deepslateMaxY;
+
+        OreSettings(ModConfigSpec.Builder b, String id, String name, List<String> biomes, int stoneVeins, int deepslateVeins,
+                    int stoneMinY, int stoneMaxY, int deepslateMinY, int deepslateMaxY) {
+            String t = "crazyalloy_revival.configuration.ore.";
+            b.translation("crazyalloy_revival.configuration." + id + "Ore").push(id);
+            this.enabled = b.comment("Generate " + name + " ore.").translation(t + "enabled").worldRestart().define("enabled", true);
+            this.biomes = b.comment("Biomes where " + name + " ore generates: biome ids, or biome tags written as #namespace:path.")
+                    .translation(t + "biomes").worldRestart()
+                    .defineListAllowEmpty("biomes", biomes, () -> "minecraft:plains", o -> o instanceof String s && !s.isBlank());
+            this.stoneVeins = b.comment(name + " ore veins per chunk in stone.").translation(t + "stoneVeins")
+                    .defineInRange("stoneVeinsPerChunk", stoneVeins, 0, 64);
+            this.deepslateVeins = b.comment(name + " ore veins per chunk in deepslate.").translation(t + "deepslateVeins")
+                    .defineInRange("deepslateVeinsPerChunk", deepslateVeins, 0, 64);
+            this.stoneMinY = b.comment("Lowest Y of the stone variant.").translation(t + "stoneMinY").defineInRange("stoneMinY", stoneMinY, -64, 320);
+            this.stoneMaxY = b.comment("Highest Y of the stone variant.").translation(t + "stoneMaxY").defineInRange("stoneMaxY", stoneMaxY, -64, 320);
+            this.deepslateMinY = b.comment("Lowest Y of the deepslate variant.").translation(t + "deepslateMinY")
+                    .defineInRange("deepslateMinY", deepslateMinY, -64, 320);
+            this.deepslateMaxY = b.comment("Highest Y of the deepslate variant.").translation(t + "deepslateMaxY")
+                    .defineInRange("deepslateMaxY", deepslateMaxY, -64, 320);
+            b.pop();
+        }
+    }
 
     public enum StructureFrequency {
         DISABLED,

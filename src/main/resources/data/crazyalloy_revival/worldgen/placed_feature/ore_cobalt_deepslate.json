@@ -1,0 +1,13 @@
+{
+  "feature": "crazyalloy_revival:ore_cobalt_deepslate",
+  "placement": [
+    {
+      "type": "crazyalloy_revival:alloy_ore",
+      "ore": "cobalt",
+      "variant": "deepslate"
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

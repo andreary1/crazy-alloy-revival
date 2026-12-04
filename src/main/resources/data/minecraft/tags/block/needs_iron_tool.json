@@ -1,8 +1,6 @@
 {
   "replace": false,
   "values": [
-    "crazyalloy_revival:tourmaline_ore",
-    "crazyalloy_revival:deepslate_tourmaline_ore",
     "crazyalloy_revival:tourmaline_block"
   ]
 }

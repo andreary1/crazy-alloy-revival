@@ -1,0 +1,13 @@
+{
+  "feature": "crazyalloy_revival:ore_chromite_stone",
+  "placement": [
+    {
+      "type": "crazyalloy_revival:alloy_ore",
+      "ore": "chromite",
+      "variant": "stone"
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

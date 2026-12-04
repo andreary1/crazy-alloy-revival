@@ -177,6 +177,23 @@ public final class ModItems {
     public static final DeferredItem<SpawnEggItem> SEGWAY_SPAWN_EGG = overworld(ITEMS.registerItem("segway_spawn_egg",
             p -> new SpawnEggItem(p.spawnEgg(ModEntities.SEGWAY.get()))));
 
+    // --- Overworld tab: the Alloy System (0.8.0) --------------------------------------------------
+    public static final DeferredItem<?> ALLOY_TABLE = overworld(ITEMS.registerSimpleBlockItem(ModBlocks.ALLOY_TABLE, p -> p.rarity(Rarity.UNCOMMON)));
+    /** Made only at the Alloy Table; the one pickaxe that mines Jade and Tourmaline. */
+    public static final DeferredItem<Item> ALLOY_PICKER = overworld(ITEMS.registerItem("alloy_picker",
+            Item::new, p -> p.pickaxe(ModMaterials.ALLOY_TOOL, 1.0F, -2.8F).rarity(Rarity.RARE)));
+    public static final DeferredItem<?> COBALT_ORE = overworld(ITEMS.registerSimpleBlockItem(ModBlocks.COBALT_ORE));
+    public static final DeferredItem<?> DEEPSLATE_COBALT_ORE = overworld(ITEMS.registerSimpleBlockItem(ModBlocks.DEEPSLATE_COBALT_ORE));
+    public static final DeferredItem<Item> RAW_COBALT = overworld(ITEMS.registerSimpleItem("raw_cobalt"));
+    public static final DeferredItem<Item> COBALT_INGOT = overworld(ITEMS.registerSimpleItem("cobalt_ingot"));
+    public static final DeferredItem<?> CHROMITE_ORE = overworld(ITEMS.registerSimpleBlockItem(ModBlocks.CHROMITE_ORE));
+    public static final DeferredItem<?> DEEPSLATE_CHROMITE_ORE = overworld(ITEMS.registerSimpleBlockItem(ModBlocks.DEEPSLATE_CHROMITE_ORE));
+    public static final DeferredItem<Item> CHROMITE = overworld(ITEMS.registerSimpleItem("chromite"));
+    public static final DeferredItem<?> LEAD_ORE = overworld(ITEMS.registerSimpleBlockItem(ModBlocks.LEAD_ORE));
+    public static final DeferredItem<?> DEEPSLATE_LEAD_ORE = overworld(ITEMS.registerSimpleBlockItem(ModBlocks.DEEPSLATE_LEAD_ORE));
+    public static final DeferredItem<Item> RAW_LEAD = overworld(ITEMS.registerSimpleItem("raw_lead"));
+    public static final DeferredItem<Item> LEAD_INGOT = overworld(ITEMS.registerSimpleItem("lead_ingot"));
+
     // --- Enchanted tab: the Mystic Grove and its creatures (stage 8) ----------------------------
     public static final DeferredItem<?> MYSTIC_GRASS_BLOCK = enchanted(ITEMS.registerSimpleBlockItem(ModBlocks.MYSTIC_GRASS_BLOCK));
     public static final DeferredItem<?> MYSTIC_DIRT = enchanted(ITEMS.registerSimpleBlockItem(ModBlocks.MYSTIC_DIRT));
@@ -246,6 +263,11 @@ public final class ModItems {
             p -> new SpawnEggItem(p.spawnEgg(ModEntities.MUSHROOM_CYCLOPS.get()))));
     public static final DeferredItem<SpawnEggItem> MUSHROOMCOPTER_SPAWN_EGG = enchanted(ITEMS.registerItem("mushroomcopter_spawn_egg",
             p -> new SpawnEggItem(p.spawnEgg(ModEntities.MUSHROOMCOPTER.get()))));
+
+    /** Jade: the special material of the Mushroom Depths, mined with the Alloy Picker. */
+    public static final DeferredItem<?> JADE_ORE = enchanted(ITEMS.registerSimpleBlockItem(ModBlocks.JADE_ORE));
+    public static final DeferredItem<?> DEEPSLATE_JADE_ORE = enchanted(ITEMS.registerSimpleBlockItem(ModBlocks.DEEPSLATE_JADE_ORE));
+    public static final DeferredItem<Item> JADE = enchanted(ITEMS.registerSimpleItem("jade"));
 
     // --- Enchanted tab: the Wizard's magic (0.8.0) -------------------------------------------------
     /** Dropped by the Shadow Eye and the Shadow Wanderer; the Wizard asks 64 for his staff. */

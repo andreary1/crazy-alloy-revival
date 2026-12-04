@@ -49,6 +49,7 @@ public final class CrazyAlloyRevival {
         ModRecipes.RECIPE_BOOK_CATEGORIES.register(modBus);
         ModCreativeTabs.TABS.register(modBus);
         ModPlacementModifiers.PLACEMENT_MODIFIERS.register(modBus);
+        ModPlacementModifiers.BIOME_MODIFIERS.register(modBus);
         ModConditions.CONDITION_CODECS.register(modBus);
         ModPoiTypes.POI_TYPES.register(modBus);
         ModFeatures.FEATURES.register(modBus);

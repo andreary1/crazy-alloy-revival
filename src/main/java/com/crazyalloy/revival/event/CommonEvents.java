@@ -47,6 +47,12 @@ public final class CommonEvents {
 
     private CommonEvents() {}
 
+    /** Sends the Alloy Table recipes to clients (recipes are server-side only), for the screen's recipe guide. */
+    @SubscribeEvent
+    public static void onDatapackSync(net.neoforged.neoforge.event.OnDatapackSyncEvent event) {
+        event.sendRecipes(com.crazyalloy.revival.registry.ModRecipes.ALLOY_TABLE_TYPE.get());
+    }
+
     @SubscribeEvent
     static void onAttributes(EntityAttributeCreationEvent event) {
         event.put(ModEntities.CANDY_TUBE_DOG.get(), CandyTubeDog.createAttributes().build());
