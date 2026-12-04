@@ -278,6 +278,19 @@ public final class ModItems {
     public static final DeferredItem<com.crazyalloy.revival.item.WizardStaffItem> WIZARD_STAFF = enchanted(ITEMS.registerItem("wizard_staff",
             com.crazyalloy.revival.item.WizardStaffItem::new, p -> p.stacksTo(1).rarity(Rarity.EPIC)));
 
+    // --- Enchanted tab: the Cloud Dimension (0.9.0) ----------------------------------------------
+    /** Found in the Wizard Tower's chest; planted, it becomes a sprout that the Special Fertilizer turns into a Giant Beanstalk. */
+    public static final DeferredItem<?> MYSTERIOUS_BEAN = enchanted(ITEMS.registerItem("mysterious_bean",
+            p -> new net.minecraft.world.item.BlockItem(ModBlocks.MYSTERIOUS_BEAN.get(), p), p -> p.rarity(Rarity.RARE)));
+    public static final DeferredItem<com.crazyalloy.revival.item.SpecialFertilizerItem> SPECIAL_FERTILIZER = enchanted(ITEMS.registerItem("special_fertilizer",
+            com.crazyalloy.revival.item.SpecialFertilizerItem::new, p -> p.rarity(Rarity.UNCOMMON)));
+    public static final DeferredItem<?> GIANT_BEANSTALK = enchanted(ITEMS.registerSimpleBlockItem(ModBlocks.GIANT_BEANSTALK));
+    public static final DeferredItem<?> BEANSTALK_LEAF = enchanted(ITEMS.registerSimpleBlockItem(ModBlocks.BEANSTALK_LEAF));
+    public static final DeferredItem<?> CLOUD_BLOCK = enchanted(ITEMS.registerSimpleBlockItem(ModBlocks.CLOUD_BLOCK));
+    public static final DeferredItem<?> CLOUD_TELEPORT = enchanted(ITEMS.registerSimpleBlockItem(ModBlocks.CLOUD_TELEPORT, p -> p.rarity(Rarity.EPIC)));
+    public static final DeferredItem<SpawnEggItem> GIANT_SPAWN_EGG = enchanted(ITEMS.registerItem("giant_spawn_egg",
+            p -> new SpawnEggItem(p.spawnEgg(ModEntities.GIANT.get()))));
+
     private static DeferredItem<com.crazyalloy.revival.item.ElementalBookItem> book(com.crazyalloy.revival.item.ElementalBookItem.Element element) {
         return enchanted(ITEMS.registerItem(element.id() + "_book", p -> new com.crazyalloy.revival.item.ElementalBookItem(element, p),
                 p -> p.stacksTo(16).rarity(Rarity.RARE)));

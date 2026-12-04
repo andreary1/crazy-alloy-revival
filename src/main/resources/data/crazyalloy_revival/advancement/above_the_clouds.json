@@ -1,0 +1,27 @@
+{
+  "display": {
+    "icon": {
+      "id": "crazyalloy_revival:cloud_block",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancements.crazyalloy_revival.above_the_clouds.title"
+    },
+    "description": {
+      "translate": "advancements.crazyalloy_revival.above_the_clouds.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "enter": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "crazyalloy_revival:cloud_dimension"
+      }
+    }
+  },
+  "parent": "crazyalloy_revival:up_the_beanstalk"
+}

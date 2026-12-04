@@ -98,6 +98,7 @@ public final class CrazyAlloyRevivalClient {
         event.registerLayerDefinition(ModModelLayers.SHADOW_EYE, com.crazyalloy.revival.client.model.ShadowEyeModel::createBodyLayer);
         event.registerLayerDefinition(ModModelLayers.SHADOW_WANDERER, com.crazyalloy.revival.client.model.ShadowWandererModel::createBodyLayer);
         event.registerLayerDefinition(ModModelLayers.MUSHROOM_MAN, com.crazyalloy.revival.client.model.MushroomManModel::createBodyLayer);
+        event.registerLayerDefinition(ModModelLayers.GIANT, com.crazyalloy.revival.client.model.GiantModel::createBodyLayer);
         event.registerLayerDefinition(ModModelLayers.MUSHROOM_CYCLOPS, com.crazyalloy.revival.client.model.MushroomCyclopsModel::createBodyLayer);
         event.registerLayerDefinition(ModModelLayers.MUSHROOMCOPTER, com.crazyalloy.revival.client.model.MushroomcopterModel::createBodyLayer);
     }
@@ -188,6 +189,8 @@ public final class CrazyAlloyRevivalClient {
     private static void registerMushroomDepths(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(ModEntities.MUSHROOM_MAN.get(), c -> RevivalMobRenderer.withGlowingEyes(new RevivalMobRenderer<>(c,
                 new com.crazyalloy.revival.client.model.MushroomManModel(c.bakeLayer(ModModelLayers.MUSHROOM_MAN)), 0.5F, "mushroom_man", 1.0F), "mushroom_man"));
+        event.registerEntityRenderer(ModEntities.GIANT.get(), c -> new RevivalMobRenderer<>(c,
+                new com.crazyalloy.revival.client.model.GiantModel(c.bakeLayer(ModModelLayers.GIANT)), 0.6F, "giant", 2.4F));
         event.registerEntityRenderer(ModEntities.MUSHROOM_CYCLOPS.get(), c -> RevivalMobRenderer.withGlowingEyes(new RevivalMobRenderer<>(c,
                 new com.crazyalloy.revival.client.model.MushroomCyclopsModel(c.bakeLayer(ModModelLayers.MUSHROOM_CYCLOPS)), 0.6F, "mushroom_cyclops", 1.1F), "mushroom_cyclops"));
         event.registerEntityRenderer(ModEntities.MUSHROOMCOPTER.get(), c -> RevivalMobRenderer.withGlowingEyes(new RevivalMobRenderer<>(c,

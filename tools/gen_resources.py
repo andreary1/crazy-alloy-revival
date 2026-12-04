@@ -586,6 +586,9 @@ def gen_lang():
     import lang_alloy  # tools/lang_alloy.py: 0.8.0 Alloy System keys (Cobalt, Chromite, Lead, Jade, Alloy Table, Alloy Picker)
     EN = EN | lang_alloy.EN
     PT = PT | lang_alloy.PT
+    import lang_stage10  # tools/lang_stage10.py: 0.9.0 keys (Cloud Dimension, Mysterious Bean, Giant Beanstalk, Giant)
+    EN = EN | lang_stage10.EN
+    PT = PT | lang_stage10.PT
     for code, data in [("en_us", EN), ("pt_br", PT)]:
         missing = set(EN) - set(data)
         if missing:
@@ -618,5 +621,7 @@ if __name__ == "__main__":
     gen_stage9.generate()
     import gen_alloy  # tools/gen_alloy.py: the Alloy System ores, the Alloy Table, its recipe and the Alloy Picker (0.8.0)
     gen_alloy.generate()
+    import gen_stage10  # tools/gen_stage10.py: the Cloud Dimension, the Giant Beanstalk, the Cloud Teleport and the Giant (0.9.0)
+    gen_stage10.generate()
     gen_lang()
     print("resources generated")

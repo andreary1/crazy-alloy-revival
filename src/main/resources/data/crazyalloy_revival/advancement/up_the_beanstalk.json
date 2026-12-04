@@ -1,0 +1,24 @@
+{
+  "display": {
+    "icon": {
+      "id": "crazyalloy_revival:giant_beanstalk",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancements.crazyalloy_revival.up_the_beanstalk.title"
+    },
+    "description": {
+      "translate": "advancements.crazyalloy_revival.up_the_beanstalk.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "grew": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "crazyalloy_revival:special_fertilizer"
+}

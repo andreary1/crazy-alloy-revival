@@ -88,6 +88,7 @@ public final class CommonEvents {
         event.put(ModEntities.SHADOW_EYE.get(), com.crazyalloy.revival.entity.ShadowEye.createAttributes().build());
         event.put(ModEntities.SHADOW_WANDERER.get(), com.crazyalloy.revival.entity.ShadowWanderer.createAttributes().build());
         event.put(ModEntities.MUSHROOM_MAN.get(), com.crazyalloy.revival.entity.MushroomMan.createAttributes().build());
+        event.put(ModEntities.GIANT.get(), com.crazyalloy.revival.entity.Giant.createAttributes().build());
         event.put(ModEntities.MUSHROOM_CYCLOPS.get(), com.crazyalloy.revival.entity.MushroomCyclops.createAttributes().build());
         event.put(ModEntities.MUSHROOMCOPTER.get(), com.crazyalloy.revival.entity.Mushroomcopter.createAttributes().build());
     }
@@ -124,6 +125,7 @@ public final class CommonEvents {
         ground(event, ModEntities.SHADOW_EYE.get(), com.crazyalloy.revival.entity.ShadowEye::checkSpawnRules);
         ground(event, ModEntities.SHADOW_WANDERER.get(), com.crazyalloy.revival.entity.ShadowWanderer::checkSpawnRules);
         ground(event, ModEntities.MUSHROOM_MAN.get(), com.crazyalloy.revival.entity.MushroomMan::checkSpawnRules);
+        ground(event, ModEntities.GIANT.get(), com.crazyalloy.revival.entity.Giant::checkSpawnRules);
         ground(event, ModEntities.MUSHROOM_CYCLOPS.get(), com.crazyalloy.revival.entity.MushroomCyclops::checkSpawnRules);
         ground(event, ModEntities.MUSHROOMCOPTER.get(), com.crazyalloy.revival.entity.Mushroomcopter::checkSpawnRules);
         event.register(ModEntities.JELLY_SHARK.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
@@ -160,5 +162,40 @@ public final class CommonEvents {
         if (attack != null && damage != 0.0) {
             attack.addOrReplacePermanentModifier(new AttributeModifier(DAMAGE_MODIFIER, damage, AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
         }
+    }
+
+    /**
+     * Revival proposal (config {@code cloudFallReturn}): a player who falls out of the Cloud Dimension drops back into
+     * the Overworld high above the same spot, with Slow Falling, instead of dying in the void.
+     */
+    @SubscribeEvent
+    static void onPlayerTick(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post event) {
+        if (event.getEntity() instanceof net.minecraft.server.level.ServerPlayer player
+                && player.level().dimension() == com.crazyalloy.revival.worldgen.ModWorldgen.CLOUD_DIMENSION
+                && player.getY() < player.level().getMinY() - 16 && RevivalConfig.CLOUD_FALL_RETURN.get() && !player.isSpectator()) {
+            fallBackToOverworld(player);
+        }
+    }
+
+    /** Sends {@code player} from the Cloud Dimension down to the Overworld above the same x/z. False if there is no Overworld. */
+    public static boolean fallBackToOverworld(net.minecraft.server.level.ServerPlayer player) {
+        net.minecraft.server.level.ServerLevel overworld = player.level().getServer().getLevel(net.minecraft.world.level.Level.OVERWORLD);
+        if (overworld == null) {
+            return false;
+        }
+        int x = net.minecraft.util.Mth.floor(player.getX()), z = net.minecraft.util.Mth.floor(player.getZ());
+        int ground = overworld.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, x, z);
+        double y = Math.min(ground + 48, overworld.getMaxY() - 8);
+        player.teleport(new net.minecraft.world.level.portal.TeleportTransition(overworld, new net.minecraft.world.phys.Vec3(player.getX(), y, player.getZ()),
+                net.minecraft.world.phys.Vec3.ZERO, player.getYRot(), player.getXRot(), e -> {
+                    if (e instanceof net.minecraft.world.entity.LivingEntity living) {
+                        living.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.SLOW_FALLING, 400, 0));
+                        living.resetFallDistance();
+                    }
+                    if (e instanceof net.minecraft.server.level.ServerPlayer p) {
+                        p.sendOverlayMessage(net.minecraft.network.chat.Component.translatable("message.crazyalloy_revival.cloud_fall"));
+                    }
+                }));
+        return true;
     }
 }

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "crazyalloy_revival:block/giant_beanstalk_top",
+    "side": "crazyalloy_revival:block/giant_beanstalk"
+  }
+}

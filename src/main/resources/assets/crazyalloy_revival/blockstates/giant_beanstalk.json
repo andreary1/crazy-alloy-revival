@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "crazyalloy_revival:block/giant_beanstalk"
+    },
+    "axis=z": {
+      "model": "crazyalloy_revival:block/giant_beanstalk_horizontal",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "crazyalloy_revival:block/giant_beanstalk_horizontal",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

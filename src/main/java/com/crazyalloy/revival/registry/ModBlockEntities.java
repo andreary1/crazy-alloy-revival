@@ -21,5 +21,9 @@ public final class ModBlockEntities {
     public static final Supplier<BlockEntityType<MineralConverterBlockEntity>> MINERAL_CONVERTER = BLOCK_ENTITIES.register("mineral_converter",
             () -> new BlockEntityType<>(MineralConverterBlockEntity::new, ModBlocks.MINERAL_CONVERTER.get()));
 
+    /** 0.9.0: grows a Giant Beanstalk from its root, one layer at a time. */
+    public static final Supplier<BlockEntityType<com.crazyalloy.revival.block.entity.GiantBeanstalkBlockEntity>> GIANT_BEANSTALK = BLOCK_ENTITIES.register("giant_beanstalk",
+            () -> new BlockEntityType<>(com.crazyalloy.revival.block.entity.GiantBeanstalkBlockEntity::new, ModBlocks.GIANT_BEANSTALK_ROOT.get()));
+
     private ModBlockEntities() {}
 }

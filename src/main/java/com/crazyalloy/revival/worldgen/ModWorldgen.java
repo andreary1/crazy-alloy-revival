@@ -25,6 +25,11 @@ public final class ModWorldgen {
     public static final ResourceKey<net.minecraft.world.level.Level> ICE_CREAM_DIMENSION =
             ResourceKey.create(Registries.DIMENSION, CrazyAlloyRevival.id("ice_cream"));
 
+    /** The Cloud Dimension (0.9.0): data/crazyalloy_revival/dimension/cloud_dimension.json, one biome. */
+    public static final ResourceKey<net.minecraft.world.level.Level> CLOUD_DIMENSION =
+            ResourceKey.create(Registries.DIMENSION, CrazyAlloyRevival.id("cloud_dimension"));
+    public static final ResourceKey<Biome> CLOUDS = ResourceKey.create(Registries.BIOME, CrazyAlloyRevival.id("clouds"));
+
     private ModWorldgen() {}
 
     /** Called on the main thread during common setup. Adds the candy region and the surface of its biomes. */

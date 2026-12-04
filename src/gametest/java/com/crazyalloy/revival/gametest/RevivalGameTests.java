@@ -158,6 +158,17 @@ public final class RevivalGameTests {
         TESTS.put("alloy_picker_mines_jade_and_tourmaline", RevivalGameTests::alloyPickerMines);
         TESTS.put("alloy_ores_in_their_biomes", RevivalGameTests::alloyOresBiomes);
         TESTS.put("alloy_system_registry_and_recipes", RevivalGameTests::alloyRegistry);
+        TESTS.put("giant_ticks_without_crashing", RevivalGameTests::giantTicks);
+        TESTS.put("giant_is_neutral_until_hurt", RevivalGameTests::giantNeutral);
+        TESTS.put("giant_smash_throws_target", RevivalGameTests::giantSmash);
+        TESTS.put("mysterious_bean_needs_soil", RevivalGameTests::beanSoil);
+        TESTS.put("special_fertilizer_grows_beanstalk", RevivalGameTests::fertilizerGrows);
+        TESTS.put("special_fertilizer_kept_when_blocked", RevivalGameTests::fertilizerBlocked);
+        TESTS.put("beanstalk_staircase_is_walkable", RevivalGameTests::beanstalkStaircase);
+        TESTS.put("cloud_teleport_platform_and_way_back", RevivalGameTests::cloudTeleportPlatform);
+        TESTS.put("cloud_block_cushions_falls", RevivalGameTests::cloudCushions);
+        TESTS.put("wizard_tower_chest_has_mysterious_bean", RevivalGameTests::wizardTowerBean);
+        TESTS.put("cloud_dimension_registry_and_recipe", RevivalGameTests::cloudRegistry);
     }
 
     private RevivalGameTests() {}
@@ -2094,6 +2105,261 @@ public final class RevivalGameTests {
                 new net.minecraft.world.item.crafting.SingleRecipeInput(new ItemStack(ModItems.RAW_COBALT.get())), helper.getLevel());
         helper.assertTrue(smelt.isPresent() && smelt.get().value().assemble(new net.minecraft.world.item.crafting.SingleRecipeInput(new ItemStack(ModItems.RAW_COBALT.get())))
                 .is(ModItems.COBALT_INGOT.get()), "raw cobalt should smelt into a cobalt ingot");
+        helper.succeed();
+    }
+
+    // ------------------------------------------------------------------ 0.9.0: the Cloud Dimension
+
+    private static void giantTicks(GameTestHelper helper) {
+        var giant = helper.spawn(ModEntities.GIANT.get(), 4, 1, 4);
+        helper.runAfterDelay(100, () -> {
+            helper.assertTrue(giant.isAlive(), "the giant died or was removed while ticking");
+            helper.succeed();
+        });
+    }
+
+    /** A player standing next to a giant is left alone; after the player hits it, the giant goes for the player. */
+    private static void giantNeutral(GameTestHelper helper) {
+        var giant = helper.spawn(ModEntities.GIANT.get(), 4, 1, 4);
+        ServerPlayer player = survivalMockPlayer(helper);
+        player.snapTo(helper.absoluteVec(new Vec3(6.5, 1, 4.5)));
+        helper.runAfterDelay(60, () -> {
+            helper.assertTrue(giant.getTarget() == null, "the giant picked a target without being hurt: " + giant.getTarget());
+            giant.hurtServer(helper.getLevel(), helper.getLevel().damageSources().playerAttack(player), 2.0F);
+            helper.succeedWhen(() -> {
+                helper.assertTrue(giant.getTarget() == player || player.getLastHurtByMob() == giant, "the giant did not fight back against the player who hurt it (last hurt by "
+                        + giant.getLastHurtByMob() + ", hp " + giant.getHealth() + ")");
+                player.discard();
+            });
+        });
+    }
+
+    private static void giantSmash(GameTestHelper helper) {
+        var giant = helper.spawn(ModEntities.GIANT.get(), 4, 1, 4);
+        giant.setNoAi(true);
+        Pig pig = helper.spawn(EntityType.PIG, 4, 1, 6);
+        float before = pig.getHealth();
+        helper.assertTrue(giant.doHurtTarget(helper.getLevel(), pig), "the giant's smash did not land");
+        helper.assertTrue(pig.getHealth() < before || !pig.isAlive(), "the smash did no damage");
+        helper.assertTrue(pig.getDeltaMovement().y > 0.1, "the smash did not throw the target up: " + pig.getDeltaMovement());
+        helper.succeed();
+    }
+
+    private static void beanSoil(GameTestHelper helper) {
+        var level = helper.getLevel();
+        BlockState bean = ModBlocks.MYSTERIOUS_BEAN.get().defaultBlockState();
+        helper.setBlock(new BlockPos(2, 0, 2), net.minecraft.world.level.block.Blocks.GRASS_BLOCK);
+        helper.setBlock(new BlockPos(4, 0, 2), net.minecraft.world.level.block.Blocks.FARMLAND);
+        helper.setBlock(new BlockPos(6, 0, 2), net.minecraft.world.level.block.Blocks.STONE);
+        helper.assertTrue(bean.canSurvive(level, helper.absolutePos(new BlockPos(2, 1, 2))), "the bean cannot be planted on grass, below is "
+                + level.getBlockState(helper.absolutePos(new BlockPos(2, 0, 2))) + " at " + helper.absolutePos(new BlockPos(2, 0, 2)));
+        helper.assertTrue(bean.canSurvive(level, helper.absolutePos(new BlockPos(4, 1, 2))), "the bean cannot be planted on farmland");
+        helper.assertFalse(bean.canSurvive(level, helper.absolutePos(new BlockPos(6, 1, 2))), "the bean can be planted on stone");
+        helper.assertTrue(new ItemStack(ModItems.MYSTERIOUS_BEAN.get()).getItem() instanceof net.minecraft.world.item.BlockItem bi
+                && bi.getBlock() == ModBlocks.MYSTERIOUS_BEAN.get(), "the bean item does not plant the bean");
+        helper.succeed();
+    }
+
+    /** High above the test (the beanstalk is wider than the test area). */
+    private static BlockPos beanSpot(GameTestHelper helper) {
+        BlockPos bean = helper.absolutePos(new BlockPos(4, 130, 4));
+        var level = helper.getLevel();
+        for (int cx = (bean.getX() - 16) >> 4; cx <= (bean.getX() + 16) >> 4; cx++) {
+            for (int cz = (bean.getZ() - 16) >> 4; cz <= (bean.getZ() + 16) >> 4; cz++) {
+                level.setChunkForced(cx, cz, true);
+                level.getChunk(cx, cz);
+            }
+        }
+        for (int dx = -12; dx <= 12; dx++) {
+            for (int dz = -12; dz <= 12; dz++) {
+                for (int dy = 0; dy <= 40; dy++) {
+                    level.setBlockAndUpdate(bean.offset(dx, dy, dz), net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
+                }
+            }
+        }
+        level.setBlockAndUpdate(bean.below(), net.minecraft.world.level.block.Blocks.GRASS_BLOCK.defaultBlockState());
+        level.setBlockAndUpdate(bean, ModBlocks.MYSTERIOUS_BEAN.get().defaultBlockState());
+        return bean;
+    }
+
+    /** Fertilizer on the bean: one is used, the root grows the beanstalk layer by layer up to the platform and teleport. */
+    private static void fertilizerGrows(GameTestHelper helper) {
+        var level = helper.getLevel();
+        BlockPos bean = beanSpot(helper);
+        ServerPlayer player = helper.makeMockServerPlayerInLevel();
+        player.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+        ItemStack stack = new ItemStack(ModItems.SPECIAL_FERTILIZER.get(), 2);
+        int height = 24;
+        var result = com.crazyalloy.revival.item.SpecialFertilizerItem.grow(level, bean, stack, player, height);
+        helper.assertTrue(result == com.crazyalloy.revival.item.SpecialFertilizerItem.Result.GREW, "the beanstalk did not start growing: " + result);
+        helper.assertTrue(stack.getCount() == 1, "exactly one fertilizer should be used, " + stack.getCount() + " left");
+        helper.assertTrue(level.getBlockState(bean).is(ModBlocks.GIANT_BEANSTALK_ROOT.get()), "the bean did not become the beanstalk root");
+        var be = (com.crazyalloy.revival.block.entity.GiantBeanstalkBlockEntity) level.getBlockEntity(bean);
+        helper.assertTrue(be != null && be.isGrowing(), "the root is not growing");
+        BlockPos top = com.crazyalloy.revival.worldgen.GiantBeanstalk.teleportCentre(bean, height);
+        helper.assertFalse(level.getBlockState(top).is(ModBlocks.CLOUD_TELEPORT.get()), "the beanstalk appeared at once instead of growing");
+        helper.runAfterDelay(4, () -> helper.assertTrue(level.getBlockState(com.crazyalloy.revival.worldgen.GiantBeanstalk.centre(bean, 1)).is(ModBlocks.GIANT_BEANSTALK.get()),
+                "the first segments did not grow"));
+        // 25 layers, one every 2 ticks by default.
+        helper.runAfterDelay(80, () -> {
+            helper.assertFalse(be.isGrowing(), "the beanstalk is still growing after 80 ticks");
+            helper.assertTrue(level.getBlockState(top).is(ModBlocks.CLOUD_TELEPORT.get()), "no Cloud Teleport at the top of the beanstalk");
+            helper.assertTrue(level.getBlockState(top.below()).is(ModBlocks.CLOUD_BLOCK.get()), "no white platform under the Cloud Teleport");
+            helper.assertTrue(level.getBlockState(com.crazyalloy.revival.worldgen.GiantBeanstalk.centre(bean, 12)).is(ModBlocks.GIANT_BEANSTALK.get()), "no stalk half way up");
+            player.discard();
+            helper.succeed();
+        });
+    }
+
+    private static void fertilizerBlocked(GameTestHelper helper) {
+        var level = helper.getLevel();
+        BlockPos bean = beanSpot(helper);
+        level.setBlockAndUpdate(bean.above(5), net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());
+        ServerPlayer player = helper.makeMockServerPlayerInLevel();
+        player.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+        ItemStack stack = new ItemStack(ModItems.SPECIAL_FERTILIZER.get(), 1);
+        var result = com.crazyalloy.revival.item.SpecialFertilizerItem.grow(level, bean, stack, player, 24);
+        helper.assertTrue(result == com.crazyalloy.revival.item.SpecialFertilizerItem.Result.NO_ROOM, "a block over the bean should stop the growth: " + result);
+        helper.assertTrue(stack.getCount() == 1, "the fertilizer was used up although nothing grew");
+        helper.assertTrue(level.getBlockState(bean).is(ModBlocks.MYSTERIOUS_BEAN.get()), "the bean should still be there");
+        // Anything but the bean: nothing happens and nothing is used.
+        var other = com.crazyalloy.revival.item.SpecialFertilizerItem.grow(level, bean.below(), stack, player, 24);
+        helper.assertTrue(other == com.crazyalloy.revival.item.SpecialFertilizerItem.Result.NOT_A_BEAN && stack.getCount() == 1, "the fertilizer did something on grass");
+        player.discard();
+        helper.succeed();
+    }
+
+    /**
+     * The whole staircase: two half-block steps in every layer up to the platform, the last one half a block under it,
+     * and nothing solid in the two blocks over any step except other leaf steps.
+     */
+    private static void beanstalkStaircase(GameTestHelper helper) {
+        var level = helper.getLevel();
+        BlockPos root = beanSpot(helper);
+        int height = 30;
+        level.setBlockAndUpdate(root, ModBlocks.GIANT_BEANSTALK_ROOT.get().defaultBlockState());
+        com.crazyalloy.revival.worldgen.GiantBeanstalk.growAll(level, root, height);
+        int problems = 0;
+        StringBuilder first = new StringBuilder();
+        for (int layer = 0; layer < height - 1; layer++) {
+            int bottoms = 0, tops = 0;
+            for (int dx = -11; dx <= 11; dx++) {
+                for (int dz = -11; dz <= 11; dz++) {
+                    BlockPos p = root.offset(dx, layer, dz);
+                    BlockState st = level.getBlockState(p);
+                    if (!st.is(ModBlocks.BEANSTALK_LEAF.get())) {
+                        continue;
+                    }
+                    var type = st.getValue(net.minecraft.world.level.block.SlabBlock.TYPE);
+                    if (type == net.minecraft.world.level.block.state.properties.SlabType.BOTTOM) bottoms++; else tops++;
+                    for (int up = 1; up <= 2; up++) {
+                        BlockState above = level.getBlockState(p.above(up));
+                        if (!above.is(ModBlocks.BEANSTALK_LEAF.get()) && !above.getCollisionShape(level, p.above(up)).isEmpty()) {
+                            if (problems++ == 0) first.append(above).append(" over the step at ").append(p).append(" (layer ").append(layer).append(")");
+                        }
+                    }
+                }
+            }
+            helper.assertTrue(bottoms > 0 && (tops > 0 || layer == height - 1), "layer " + layer + " is missing a step (bottom " + bottoms + ", top " + tops + ")");
+        }
+        helper.assertTrue(problems == 0, problems + " steps have no headroom, first: " + first);
+        BlockPos pad = com.crazyalloy.revival.worldgen.GiantBeanstalk.teleportCentre(root, height);
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dz = -1; dz <= 1; dz++) {
+                helper.assertTrue(level.getBlockState(pad.offset(dx, 0, dz)).is(ModBlocks.CLOUD_TELEPORT.get()), "the 3x3 Cloud Teleport is incomplete");
+            }
+        }
+        // The last step sits in the platform layer, so the platform is half a block above it.
+        boolean lastStep = false;
+        for (int dx = -9; dx <= 9 && !lastStep; dx++) {
+            for (int dz = -9; dz <= 9 && !lastStep; dz++) {
+                BlockState st = level.getBlockState(root.offset(dx, height - 1, dz));
+                lastStep = st.is(ModBlocks.BEANSTALK_LEAF.get());
+            }
+        }
+        helper.assertTrue(lastStep, "the staircase does not reach the platform layer");
+        Vec3 spot = com.crazyalloy.revival.worldgen.CloudTeleports.standingSpot(level, pad);
+        BlockPos spotPos = BlockPos.containing(spot);
+        helper.assertFalse(level.getBlockState(spotPos).is(ModBlocks.CLOUD_TELEPORT.get()), "the way-back arrival spot is on the pad itself");
+        helper.assertTrue(level.getBlockState(spotPos.below()).is(ModBlocks.CLOUD_BLOCK.get()), "the arrival spot on the beanstalk is not on the white platform: " + level.getBlockState(spotPos.below()));
+        helper.succeed();
+    }
+
+    private static void cloudTeleportPlatform(GameTestHelper helper) {
+        var level = helper.getLevel();
+        BlockPos centre = helper.absolutePos(new BlockPos(4, 150, 4));
+        com.crazyalloy.revival.worldgen.CloudTeleports.buildPlatform(level, centre);
+        for (int dx = -3; dx <= 3; dx++) {
+            for (int dz = -3; dz <= 3; dz++) {
+                helper.assertTrue(level.getBlockState(centre.offset(dx, -1, dz)).is(ModBlocks.CLOUD_BLOCK.get()), "hole in the arrival platform");
+                boolean pad = Math.abs(dx) <= 1 && Math.abs(dz) <= 1;
+                helper.assertTrue(level.getBlockState(centre.offset(dx, 0, dz)).is(ModBlocks.CLOUD_TELEPORT.get()) == pad, "the pad should be the middle 3x3");
+            }
+        }
+        Vec3 spot = com.crazyalloy.revival.worldgen.CloudTeleports.standingSpot(level, centre);
+        helper.assertTrue(level.getBlockState(BlockPos.containing(spot)).isAir() && level.getBlockState(BlockPos.containing(spot).below()).is(ModBlocks.CLOUD_BLOCK.get()),
+                "the arrival spot should be on the platform beside the pad: " + spot);
+        // The Cloud Teleport is in the POI registry, so the way back can find it.
+        helper.assertTrue(level.getPoiManager().getType(centre).map(h -> h.is(com.crazyalloy.revival.registry.ModPoiTypes.CLOUD_TELEPORT.getKey())).orElse(false),
+                "the Cloud Teleport is not a point of interest");
+        // The test server has no Cloud Dimension: the pad gives no destination (and does not crash).
+        Pig pig = helper.spawn(EntityType.PIG, 1, 1, 1);
+        helper.assertTrue(com.crazyalloy.revival.worldgen.CloudTeleports.destination(level, pig, centre) == null, "without the dimension there should be no destination");
+        BlockState padState = level.getBlockState(centre);
+        helper.assertTrue(padState.getCollisionShape(level, centre).isEmpty(), "the pad should have no collision");
+        helper.assertTrue(padState.getLightEmission(level, centre) >= 10, "the pad should glow");
+        helper.succeed();
+    }
+
+    private static void cloudCushions(GameTestHelper helper) {
+        var level = helper.getLevel();
+        Pig a = helper.spawn(EntityType.PIG, 2, 1, 2);
+        Pig b = helper.spawn(EntityType.PIG, 6, 1, 6);
+        BlockState cloud = ModBlocks.CLOUD_BLOCK.get().defaultBlockState();
+        cloud.getBlock().fallOn(level, cloud, a.blockPosition().below(), a, 12.0);
+        net.minecraft.world.level.block.Blocks.STONE.fallOn(level, net.minecraft.world.level.block.Blocks.STONE.defaultBlockState(), b.blockPosition().below(), b, 12.0);
+        float onCloud = a.getMaxHealth() - a.getHealth(), onStone = b.getMaxHealth() - b.getHealth();
+        helper.assertTrue(onStone > 0 && onCloud < onStone * 0.35F, "the Cloud Block should take most of the fall damage: cloud " + onCloud + ", stone " + onStone);
+        helper.succeed();
+    }
+
+    private static void wizardTowerBean(GameTestHelper helper) {
+        var tables = helper.getLevel().getServer().reloadableRegistries();
+        var key = net.minecraft.resources.ResourceKey.create(Registries.LOOT_TABLE, CrazyAlloyRevival.id("chests/wizard_tower_treasure"));
+        var table = tables.getLootTable(key);
+        for (int i = 0; i < 20; i++) {
+            var ctx = new net.minecraft.world.level.storage.loot.LootParams.Builder(helper.getLevel())
+                    .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.ORIGIN, helper.absoluteVec(new Vec3(1, 1, 1)))
+                    .create(net.minecraft.world.level.storage.loot.parameters.LootContextParamSets.CHEST);
+            long beans = table.getRandomItems(ctx).stream().filter(st -> st.is(ModItems.MYSTERIOUS_BEAN.get())).mapToInt(ItemStack::getCount).sum();
+            helper.assertTrue(beans == 1, "the treasure half of the Wizard Tower chest should hold exactly one Mysterious Bean, roll " + i + " had " + beans);
+        }
+        // The tower template uses it for one half of the lab's double chest.
+        var template = helper.getLevel().getStructureManager().get(CrazyAlloyRevival.id("wizard_tower")).orElseThrow();
+        var tag = template.save(new net.minecraft.nbt.CompoundTag());
+        helper.assertTrue(tag.toString().contains("crazyalloy_revival:chests/wizard_tower_treasure"), "the Wizard Tower template has no treasure chest");
+        helper.succeed();
+    }
+
+    private static void cloudRegistry(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var access = level.registryAccess();
+        helper.assertTrue(access.lookupOrThrow(Registries.BIOME).get(com.crazyalloy.revival.worldgen.ModWorldgen.CLOUDS).isPresent(), "no clouds biome");
+        helper.assertTrue(access.lookupOrThrow(Registries.NOISE_SETTINGS).get(ResourceKey.create(Registries.NOISE_SETTINGS, CrazyAlloyRevival.id("cloud_dimension"))).isPresent(),
+                "no cloud_dimension noise settings");
+        var biome = access.lookupOrThrow(Registries.BIOME).getValueOrThrow(com.crazyalloy.revival.worldgen.ModWorldgen.CLOUDS);
+        var creatures = biome.getMobSettings().getMobs(net.minecraft.world.entity.MobCategory.CREATURE).unwrap();
+        helper.assertTrue(creatures.size() == 1 && creatures.get(0).value().type() == ModEntities.GIANT.get(), "the Giant should be the only creature of the clouds");
+        // Special Fertilizer: blue mushrooms in the corners, bone meal on the edges, an Ent Heart in the middle.
+        ItemStack m = new ItemStack(ModItems.BLUE_MUSHROOM.get()), b = new ItemStack(net.minecraft.world.item.Items.BONE_MEAL), h = new ItemStack(ModItems.ENT_HEART.get());
+        var input = net.minecraft.world.item.crafting.CraftingInput.of(3, 3, List.of(m.copy(), b.copy(), m.copy(), b.copy(), h.copy(), b.copy(), m.copy(), b.copy(), m.copy()));
+        ItemStack out = level.getServer().getRecipeManager().getRecipeFor(net.minecraft.world.item.crafting.RecipeType.CRAFTING, input, level)
+                .map(r -> r.value().assemble(input)).orElse(ItemStack.EMPTY);
+        helper.assertTrue(out.is(ModItems.SPECIAL_FERTILIZER.get()) && out.getCount() == 1, "the Special Fertilizer recipe did not work: " + out);
+        var enchanted = ModItems.ENCHANTED_TAB_ORDER.stream().map(d -> (net.minecraft.world.item.Item) d.get()).toList();
+        for (var item : List.of(ModItems.MYSTERIOUS_BEAN.get(), ModItems.SPECIAL_FERTILIZER.get(), ModItems.CLOUD_BLOCK.get(), ModItems.GIANT_SPAWN_EGG.get())) {
+            helper.assertTrue(enchanted.contains(item), item + " is missing from the Enchanted tab");
+        }
         helper.succeed();
     }
 }

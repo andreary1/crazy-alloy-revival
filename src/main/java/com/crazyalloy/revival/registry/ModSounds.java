@@ -81,6 +81,11 @@ public final class ModSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> MUSHROOMCOPTER_SHOOT = register("entity.mushroomcopter.shoot");
     public static final DeferredHolder<SoundEvent, SoundEvent> MUSHROOM_DEPTHS_ADDITIONS = register("ambient.mushroom_depths.additions");
 
+    // 0.9.0: the Cloud Dimension (provisional re-pitched vanilla sounds).
+    public static final MobSounds GIANT = mob("giant");
+    /** Gusts of wind heard now and then in the Cloud Dimension. */
+    public static final DeferredHolder<SoundEvent, SoundEvent> CLOUDS_WIND = register("ambient.clouds.wind");
+
     public record MobSounds(DeferredHolder<SoundEvent, SoundEvent> ambient, DeferredHolder<SoundEvent, SoundEvent> hurt,
                             DeferredHolder<SoundEvent, SoundEvent> death) {}
 

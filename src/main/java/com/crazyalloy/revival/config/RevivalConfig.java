@@ -72,6 +72,14 @@ public final class RevivalConfig {
     public static final ModConfigSpec.BooleanValue MUSHROOM_CYCLOPS_SLAM;
 
     // Difficulty
+    // Cloud Dimension (0.9.0)
+    public static final ModConfigSpec.BooleanValue BEANSTALK_ENABLED;
+    public static final ModConfigSpec.IntValue BEANSTALK_HEIGHT;
+    public static final ModConfigSpec.IntValue BEANSTALK_GROWTH_TICKS;
+    public static final ModConfigSpec.BooleanValue CLOUD_TELEPORT_ENABLED;
+    public static final ModConfigSpec.IntValue CLOUD_TELEPORT_DELAY;
+    public static final ModConfigSpec.BooleanValue CLOUD_FALL_RETURN;
+    public static final ModConfigSpec.DoubleValue GIANT_SPAWN_CHANCE;
     public static final ModConfigSpec.DoubleValue MOB_HEALTH_MULTIPLIER;
     public static final ModConfigSpec.DoubleValue MOB_DAMAGE_MULTIPLIER;
     public static final ModConfigSpec.IntValue GRAPE_SPIDER_POISON_SECONDS;
@@ -227,6 +235,34 @@ public final class RevivalConfig {
         JADE_ORE = new OreSettings(b, "jade", "Jade", List.of("crazyalloy_revival:mushroom_depths"), 8, 8, -45, 5, -45, 5);
         b.pop();
 
+        b.comment("The Cloud Dimension: the Giant Beanstalk grown from a Mysterious Bean with the Special Fertilizer, and the Cloud Teleport on top of it.")
+                .translation("crazyalloy_revival.configuration.clouds").push("clouds");
+        BEANSTALK_ENABLED = b
+                .comment("The Special Fertilizer grows a Giant Beanstalk from a planted Mysterious Bean. If false it does nothing (and is not used up).")
+                .translation("crazyalloy_revival.configuration.beanstalkEnabled")
+                .define("beanstalkEnabled", true);
+        BEANSTALK_HEIGHT = b
+                .comment("Height in blocks of a newly grown Giant Beanstalk, from the bean to the top of its white platform.")
+                .translation("crazyalloy_revival.configuration.beanstalkHeight")
+                .defineInRange("beanstalkHeight", 64, 24, 160);
+        BEANSTALK_GROWTH_TICKS = b
+                .comment("Ticks between the growth of two segments (one layer of blocks) of a Giant Beanstalk (20 ticks = 1 second). 0 makes the whole beanstalk appear at once.")
+                .translation("crazyalloy_revival.configuration.beanstalkGrowthTicks")
+                .defineInRange("beanstalkGrowthTicks", 2, 0, 40);
+        CLOUD_TELEPORT_ENABLED = b
+                .comment("Cloud Teleports carry players and creatures between the Overworld and the Cloud Dimension. If false they only glow.")
+                .translation("crazyalloy_revival.configuration.cloudTeleportEnabled")
+                .define("cloudTeleportEnabled", true);
+        CLOUD_TELEPORT_DELAY = b
+                .comment("Ticks a player (not in Creative mode) must stand on a Cloud Teleport before travelling (20 ticks = 1 second).")
+                .translation("crazyalloy_revival.configuration.cloudTeleportDelay")
+                .defineInRange("cloudTeleportDelay", 40, 1, 200);
+        CLOUD_FALL_RETURN = b
+                .comment("Revival proposal: a player who falls off the clouds into the void is not killed but falls back to the Overworld, high above the same spot, with Slow Falling. If false the void kills as usual.")
+                .translation("crazyalloy_revival.configuration.cloudFallReturn")
+                .define("cloudFallReturn", true);
+        b.pop();
+
         b.comment("Creature spawning. Each value is the chance (0 to 1) that a natural spawn attempt is allowed.").translation("crazyalloy_revival.configuration.spawns").push("spawns");
         CANDY_TUBE_DOG_SPAWN_CHANCE = b
                 .translation("crazyalloy_revival.configuration.candyTubeDogSpawnChance")
@@ -303,6 +339,9 @@ public final class RevivalConfig {
         MUSHROOMCOPTER_SPAWN_CHANCE = b
                 .translation("crazyalloy_revival.configuration.mushroomcopterSpawnChance")
                 .defineInRange("mushroomcopterSpawnChance", 1.0, 0.0, 1.0);
+        GIANT_SPAWN_CHANCE = b
+                .translation("crazyalloy_revival.configuration.giantSpawnChance")
+                .defineInRange("giantSpawnChance", 1.0, 0.0, 1.0);
         b.pop();
 
         b.comment("Difficulty of Crazy Alloy creatures, applied when they spawn.").translation("crazyalloy_revival.configuration.difficulty").push("difficulty");

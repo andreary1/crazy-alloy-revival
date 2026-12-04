@@ -1,0 +1,11 @@
+{
+  "type": "crazyalloy_revival:cloud_dimension",
+  "generator": {
+    "type": "minecraft:noise",
+    "settings": "crazyalloy_revival:cloud_dimension",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "crazyalloy_revival:clouds"
+    }
+  }
+}

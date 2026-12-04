@@ -69,5 +69,6 @@ public class ExportMeshes {
         dump("mushroom_man", MushroomManModel::createBodyLayer, MushroomManModel::new, RevivalRenderState::new, out);
         dump("mushroom_cyclops", MushroomCyclopsModel::createBodyLayer, MushroomCyclopsModel::new, RevivalRenderState::new, out);
         dump("mushroomcopter", MushroomcopterModel::createBodyLayer, MushroomcopterModel::new, RevivalRenderState::new, out);
+        dump("giant", GiantModel::createBodyLayer, GiantModel::new, RevivalRenderState::new, out);
     }
 }

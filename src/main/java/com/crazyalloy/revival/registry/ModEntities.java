@@ -128,6 +128,11 @@ public final class ModEntities {
     public static final DeferredHolder<EntityType<?>, EntityType<com.crazyalloy.revival.entity.Mushroomcopter>> MUSHROOMCOPTER = ENTITIES.registerEntityType(
             "mushroomcopter", com.crazyalloy.revival.entity.Mushroomcopter::new, MobCategory.MONSTER, b -> b.sized(0.8F, 1.0F).eyeHeight(0.45F).clientTrackingRange(10));
 
+    // --- Cloud Dimension (0.9.0) -----------------------------------------------------------------
+    /** Rendered at 2.4x a player-sized model: about 4.4 blocks tall. */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.crazyalloy.revival.entity.Giant>> GIANT = ENTITIES.registerEntityType(
+            "giant", com.crazyalloy.revival.entity.Giant::new, MobCategory.CREATURE, b -> b.sized(1.5F, 4.4F).eyeHeight(3.9F).clientTrackingRange(12));
+
     // --- Projectiles ------------------------------------------------------------------------
     public static final DeferredHolder<EntityType<?>, EntityType<BrownSugarBrickEntity>> BROWN_SUGAR_BRICK = ENTITIES.registerEntityType(
             "brown_sugar_brick", BrownSugarBrickEntity::new, MobCategory.MISC, b -> b.noLootTable().sized(0.25F, 0.25F).clientTrackingRange(4).updateInterval(10));

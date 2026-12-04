@@ -14,5 +14,9 @@ public final class ModPoiTypes {
     public static final DeferredHolder<PoiType, PoiType> ICE_CREAM_PORTAL = POI_TYPES.register("ice_cream_portal",
             () -> new PoiType(ImmutableSet.copyOf(ModBlocks.ICE_CREAM_PORTAL.get().getStateDefinition().getPossibleStates()), 0, 1));
 
+    /** 0.9.0: lets a Cloud Teleport find the one it leads to. */
+    public static final DeferredHolder<PoiType, PoiType> CLOUD_TELEPORT = POI_TYPES.register("cloud_teleport",
+            () -> new PoiType(ImmutableSet.copyOf(ModBlocks.CLOUD_TELEPORT.get().getStateDefinition().getPossibleStates()), 0, 1));
+
     private ModPoiTypes() {}
 }

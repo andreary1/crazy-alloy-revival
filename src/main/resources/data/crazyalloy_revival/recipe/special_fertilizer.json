@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "M": "crazyalloy_revival:blue_mushroom",
+    "B": "minecraft:bone_meal",
+    "H": "crazyalloy_revival:ent_heart"
+  },
+  "pattern": [
+    "MBM",
+    "BHB",
+    "MBM"
+  ],
+  "result": {
+    "id": "crazyalloy_revival:special_fertilizer",
+    "count": 1
+  }
+}

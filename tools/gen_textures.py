@@ -481,4 +481,6 @@ if __name__ == "__main__":
     gen_textures_v9.main()
     import gen_textures_alloy  # tools/gen_textures_alloy.py: 0.8.0 Alloy System (ores, ingots, Jade, Alloy Picker, Alloy Table)
     gen_textures_alloy.main()
+    import gen_textures_v10  # tools/gen_textures_v10.py: 0.9.0 textures (Cloud Dimension blocks, bean, fertilizer, Giant)
+    gen_textures_v10.main()
     print("textures generated")
