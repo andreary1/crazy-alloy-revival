@@ -278,6 +278,57 @@ public final class ModItems {
     public static final DeferredItem<com.crazyalloy.revival.item.WizardStaffItem> WIZARD_STAFF = enchanted(ITEMS.registerItem("wizard_staff",
             com.crazyalloy.revival.item.WizardStaffItem::new, p -> p.stacksTo(1).rarity(Rarity.EPIC)));
 
+    // --- Enchanted tab: the Cloud Dimension (0.9.0) ----------------------------------------------
+    /** Found in the Wizard Tower's chest; planted, it becomes a sprout that the Special Fertilizer turns into a Giant Beanstalk. */
+    public static final DeferredItem<?> MYSTERIOUS_BEAN = enchanted(ITEMS.registerItem("mysterious_bean",
+            p -> new net.minecraft.world.item.BlockItem(ModBlocks.MYSTERIOUS_BEAN.get(), p), p -> p.rarity(Rarity.RARE)));
+    public static final DeferredItem<com.crazyalloy.revival.item.SpecialFertilizerItem> SPECIAL_FERTILIZER = enchanted(ITEMS.registerItem("special_fertilizer",
+            com.crazyalloy.revival.item.SpecialFertilizerItem::new, p -> p.rarity(Rarity.UNCOMMON)));
+    public static final DeferredItem<?> GIANT_BEANSTALK = enchanted(ITEMS.registerSimpleBlockItem(ModBlocks.GIANT_BEANSTALK));
+    public static final DeferredItem<?> BEANSTALK_LEAF = enchanted(ITEMS.registerSimpleBlockItem(ModBlocks.BEANSTALK_LEAF));
+    public static final DeferredItem<?> CLOUD_BLOCK = enchanted(ITEMS.registerSimpleBlockItem(ModBlocks.CLOUD_BLOCK));
+    public static final DeferredItem<?> CLOUD_TELEPORT = enchanted(ITEMS.registerSimpleBlockItem(ModBlocks.CLOUD_TELEPORT, p -> p.rarity(Rarity.EPIC)));
+    public static final DeferredItem<SpawnEggItem> GIANT_SPAWN_EGG = enchanted(ITEMS.registerItem("giant_spawn_egg",
+            p -> new SpawnEggItem(p.spawnEgg(ModEntities.GIANT.get()))));
+
+    // 0.9.0 part 2: the Cloud Fighter, the Cloud Dog, updrafts, Charged Clouds, Cloud Fiber, the Cloud Condenser
+    public static final DeferredItem<Item> CLOUD_FIBER = enchanted(ITEMS.registerSimpleItem("cloud_fiber"));
+    public static final DeferredItem<?> CLOUD_CUSHION = enchanted(ITEMS.registerSimpleBlockItem(ModBlocks.CLOUD_CUSHION));
+    public static final DeferredItem<?> CLOUD_CARPET = enchanted(ITEMS.registerSimpleBlockItem(ModBlocks.CLOUD_CARPET));
+    public static final DeferredItem<Item> CLOUD_LINED_BOOTS = enchanted(ITEMS.registerItem("cloud_lined_boots", Item::new,
+            p -> p.humanoidArmor(com.crazyalloy.revival.item.ModMaterials.CLOUD_LINED_ARMOR, ArmorType.BOOTS)));
+    public static final DeferredItem<?> CHARGED_CLOUD = enchanted(ITEMS.registerSimpleBlockItem(ModBlocks.CHARGED_CLOUD));
+    public static final DeferredItem<?> STORM_NODE = enchanted(ITEMS.registerSimpleBlockItem(ModBlocks.STORM_NODE));
+    public static final DeferredItem<Item> STORM_SHARD = enchanted(ITEMS.registerSimpleItem("storm_shard", p -> p.rarity(Rarity.UNCOMMON)));
+    public static final DeferredItem<?> CLOUD_CONDENSER = enchanted(ITEMS.registerSimpleBlockItem(ModBlocks.CLOUD_CONDENSER));
+    public static final DeferredItem<?> UPDRAFT_VENT = enchanted(ITEMS.registerSimpleBlockItem(ModBlocks.UPDRAFT_VENT, p -> p.rarity(Rarity.RARE)));
+    /** Dropped by the Cloud Fighter Champion; crafts an Updraft Vent. */
+    public static final DeferredItem<Item> GALE_CORE = enchanted(ITEMS.registerSimpleItem("gale_core", p -> p.rarity(Rarity.EPIC)));
+    public static final DeferredItem<SpawnEggItem> CLOUD_FIGHTER_SPAWN_EGG = enchanted(ITEMS.registerItem("cloud_fighter_spawn_egg",
+            p -> new SpawnEggItem(p.spawnEgg(ModEntities.CLOUD_FIGHTER.get()))));
+    public static final DeferredItem<SpawnEggItem> CLOUD_FIGHTER_CHAMPION_SPAWN_EGG = enchanted(ITEMS.registerItem("cloud_fighter_champion_spawn_egg",
+            p -> new SpawnEggItem(p.spawnEgg(ModEntities.CLOUD_FIGHTER_CHAMPION.get()))));
+    public static final DeferredItem<SpawnEggItem> CLOUD_DOG_SPAWN_EGG = enchanted(ITEMS.registerItem("cloud_dog_spawn_egg",
+            p -> new SpawnEggItem(p.spawnEgg(ModEntities.CLOUD_DOG.get()))));
+
+    // --- Overworld tab: the Casino (0.9.0) -------------------------------------------------------
+    public static final DeferredItem<com.crazyalloy.revival.item.ThrowingCardItem> THROWING_CARD_SPADES = overworld(ITEMS.registerItem("throwing_card_spades",
+            p -> new com.crazyalloy.revival.item.ThrowingCardItem(com.crazyalloy.revival.entity.CardSuit.SPADES, p)));
+    public static final DeferredItem<com.crazyalloy.revival.item.ThrowingCardItem> THROWING_CARD_CLUBS = overworld(ITEMS.registerItem("throwing_card_clubs",
+            p -> new com.crazyalloy.revival.item.ThrowingCardItem(com.crazyalloy.revival.entity.CardSuit.CLUBS, p)));
+    public static final DeferredItem<com.crazyalloy.revival.item.ThrowingCardItem> THROWING_CARD_HEARTS = overworld(ITEMS.registerItem("throwing_card_hearts",
+            p -> new com.crazyalloy.revival.item.ThrowingCardItem(com.crazyalloy.revival.entity.CardSuit.HEARTS, p)));
+    public static final DeferredItem<com.crazyalloy.revival.item.ThrowingCardItem> THROWING_CARD_DIAMONDS = overworld(ITEMS.registerItem("throwing_card_diamonds",
+            p -> new com.crazyalloy.revival.item.ThrowingCardItem(com.crazyalloy.revival.entity.CardSuit.DIAMONDS, p)));
+    public static final DeferredItem<com.crazyalloy.revival.item.RandomDiceItem> RANDOM_DICE = overworld(ITEMS.registerItem("random_dice",
+            com.crazyalloy.revival.item.RandomDiceItem::new, p -> p.stacksTo(16).rarity(Rarity.UNCOMMON)));
+    public static final DeferredItem<SpawnEggItem> LIVING_CARD_SPAWN_EGG = overworld(ITEMS.registerItem("living_card_spawn_egg",
+            p -> new SpawnEggItem(p.spawnEgg(ModEntities.LIVING_CARD.get()))));
+    public static final DeferredItem<SpawnEggItem> LIVING_DICE_SPAWN_EGG = overworld(ITEMS.registerItem("living_dice_spawn_egg",
+            p -> new SpawnEggItem(p.spawnEgg(ModEntities.LIVING_DICE.get()))));
+    public static final DeferredItem<SpawnEggItem> SLOT_MACHINE_SPAWN_EGG = overworld(ITEMS.registerItem("slot_machine_spawn_egg",
+            p -> new SpawnEggItem(p.spawnEgg(ModEntities.SLOT_MACHINE.get()))));
+
     private static DeferredItem<com.crazyalloy.revival.item.ElementalBookItem> book(com.crazyalloy.revival.item.ElementalBookItem.Element element) {
         return enchanted(ITEMS.registerItem(element.id() + "_book", p -> new com.crazyalloy.revival.item.ElementalBookItem(element, p),
                 p -> p.stacksTo(16).rarity(Rarity.RARE)));

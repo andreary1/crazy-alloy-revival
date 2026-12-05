@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "crazyalloy_revival:block/charged_cloud",
+        "y": 0
+      },
+      {
+        "model": "crazyalloy_revival:block/charged_cloud",
+        "y": 90
+      },
+      {
+        "model": "crazyalloy_revival:block/charged_cloud",
+        "y": 180
+      },
+      {
+        "model": "crazyalloy_revival:block/charged_cloud",
+        "y": 270
+      }
+    ]
+  }
+}

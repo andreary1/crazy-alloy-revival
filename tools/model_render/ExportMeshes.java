@@ -69,5 +69,12 @@ public class ExportMeshes {
         dump("mushroom_man", MushroomManModel::createBodyLayer, MushroomManModel::new, RevivalRenderState::new, out);
         dump("mushroom_cyclops", MushroomCyclopsModel::createBodyLayer, MushroomCyclopsModel::new, RevivalRenderState::new, out);
         dump("mushroomcopter", MushroomcopterModel::createBodyLayer, MushroomcopterModel::new, RevivalRenderState::new, out);
+        dump("giant", GiantModel::createBodyLayer, GiantModel::new, RevivalRenderState::new, out);
+        dump("cloud_fighter", CloudFighterModel::createBodyLayer, CloudFighterModel::new, RevivalRenderState::new, out);
+        dump("cloud_fighter_champion", CloudFighterModel::createChampionLayer, CloudFighterModel::new, RevivalRenderState::new, out);
+        dump("cloud_dog", CloudDogModel::createBodyLayer, CloudDogModel::new, RevivalRenderState::new, out);
+        dump("living_card", LivingCardModel::createBodyLayer, LivingCardModel::new, RevivalRenderState::new, out);
+        dump("living_dice", LivingDiceModel::createBodyLayer, LivingDiceModel::new, RevivalRenderState::new, out);
+        dump("slot_machine", SlotMachineModel::createBodyLayer, SlotMachineModel::new, RevivalRenderState::new, out);
     }
 }

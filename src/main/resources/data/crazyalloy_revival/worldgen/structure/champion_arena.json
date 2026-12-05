@@ -1,0 +1,11 @@
+{
+  "type": "crazyalloy_revival:cloud_arena",
+  "biomes": "#crazyalloy_revival:has_structure/champion_arena",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none",
+  "template": "crazyalloy_revival:champion_arena",
+  "min_y": 100,
+  "max_y": 180,
+  "floor": 2
+}

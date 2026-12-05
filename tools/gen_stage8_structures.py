@@ -230,7 +230,8 @@ def wizard_tower():
     t.put(19, 15, 7, "minecraft:water_cauldron", level="3")
     t.put(17, 15, 6, "minecraft:barrel", nbt=container("barrel", "wizard_tower_ingredients"), facing="up", open="false")
     t.put(13, 15, 3, "minecraft:chest", nbt=container("chest", "wizard_tower"), facing="east", type="right", **NOT_WET)
-    t.put(13, 15, 4, "minecraft:chest", nbt=container("chest", "wizard_tower"), facing="east", type="left", **NOT_WET)
+    # 0.9.0: this half of the lab's double chest always holds a Mysterious Bean (loot table wizard_tower_treasure).
+    t.put(13, 15, 4, "minecraft:chest", nbt=container("chest", "wizard_tower_treasure"), facing="east", type="left", **NOT_WET)
     t.put(13, 15, 6, "minecraft:decorated_pot", facing="east", cracked="false", **NOT_WET)
     for (x, z) in [(14, 3), (18, 3), (16, 6)]:
         t.put(x, 20, z, "minecraft:lantern", hanging="true", **NOT_WET)

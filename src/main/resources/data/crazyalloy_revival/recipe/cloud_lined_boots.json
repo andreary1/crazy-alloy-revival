@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "F": "crazyalloy_revival:cloud_fiber",
+    "B": "minecraft:iron_boots",
+    "I": "crazyalloy_revival:cobalt_ingot"
+  },
+  "pattern": [
+    " F ",
+    "FBF",
+    "IFI"
+  ],
+  "result": {
+    "id": "crazyalloy_revival:cloud_lined_boots",
+    "count": 1
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "display": {
+    "icon": {
+      "id": "crazyalloy_revival:giant_spawn_egg",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancements.crazyalloy_revival.the_bigger_they_are.title"
+    },
+    "description": {
+      "translate": "advancements.crazyalloy_revival.the_bigger_they_are.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "kill": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "crazyalloy_revival:giant"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "parent": "crazyalloy_revival:above_the_clouds",
+  "rewards": {
+    "experience": 100
+  }
+}

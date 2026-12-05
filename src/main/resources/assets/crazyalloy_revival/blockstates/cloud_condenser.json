@@ -1,0 +1,196 @@
+{
+  "variants": {
+    "facing=north,status=idle,water=0": {
+      "model": "crazyalloy_revival:block/cloud_condenser_front_idle_0",
+      "y": 0
+    },
+    "facing=north,status=idle,water=1": {
+      "model": "crazyalloy_revival:block/cloud_condenser_front_idle_1",
+      "y": 0
+    },
+    "facing=north,status=idle,water=2": {
+      "model": "crazyalloy_revival:block/cloud_condenser_front_idle_2",
+      "y": 0
+    },
+    "facing=north,status=idle,water=3": {
+      "model": "crazyalloy_revival:block/cloud_condenser_front_full",
+      "y": 0
+    },
+    "facing=north,status=working,water=0": {
+      "model": "crazyalloy_revival:block/cloud_condenser_front_working_0",
+      "y": 0
+    },
+    "facing=north,status=working,water=1": {
+      "model": "crazyalloy_revival:block/cloud_condenser_front_working_1",
+      "y": 0
+    },
+    "facing=north,status=working,water=2": {
+      "model": "crazyalloy_revival:block/cloud_condenser_front_working_2",
+      "y": 0
+    },
+    "facing=north,status=working,water=3": {
+      "model": "crazyalloy_revival:block/cloud_condenser_front_full",
+      "y": 0
+    },
+    "facing=north,status=full,water=0": {
+      "model": "crazyalloy_revival:block/cloud_condenser_front_full",
+      "y": 0
+    },
+    "facing=north,status=full,water=1": {
+      "model": "crazyalloy_revival:block/cloud_condenser_front_full",
+      "y": 0
+    },
+    "facing=north,status=full,water=2": {
+      "model": "crazyalloy_revival:block/cloud_condenser_front_full",
+      "y": 0
+    },
+    "facing=north,status=full,water=3": {
+      "model": "crazyalloy_revival:block/cloud_condenser_front_full",
+      "y": 0
+    },
+    "facing=east,status=idle,water=0": {
+      "model": "crazyalloy_revival:block/cloud_condenser_front_idle_0",
+      "y": 90
+    },
+    "facing=east,status=idle,water=1": {
+      "model": "crazyalloy_revival:block/cloud_condenser_front_idle_1",
+      "y": 90
+    },
+    "facing=east,status=idle,water=2": {
+      "model": "crazyalloy_revival:block/cloud_condenser_front_idle_2",
+      "y": 90
+    },
+    "facing=east,status=idle,water=3": {
+      "model": "crazyalloy_revival:block/cloud_condenser_front_full",
+      "y": 90
+    },
+    "facing=east,status=working,water=0": {
+      "model": "crazyalloy_revival:block/cloud_condenser_front_working_0",
+      "y": 90
+    },
+    "facing=east,status=working,water=1": {
+      "model": "crazyalloy_revival:block/cloud_condenser_front_working_1",
+      "y": 90
+    },
+    "facing=east,status=working,water=2": {
+      "model": "crazyalloy_revival:block/cloud_condenser_front_working_2",
+      "y": 90
+    },
+    "facing=east,status=working,water=3": {
+      "model": "crazyalloy_revival:block/cloud_condenser_front_full",
+      "y": 90
+    },
+    "facing=east,status=full,water=0": {
+      "model": "crazyalloy_revival:block/cloud_condenser_front_full",
+      "y": 90
+    },
+    "facing=east,status=full,water=1": {
+      "model": "crazyalloy_revival:block/cloud_condenser_front_full",
+      "y": 90
+    },
+    "facing=east,status=full,water=2": {
+      "model": "crazyalloy_revival:block/cloud_condenser_front_full",
+      "y": 90
+    },
+    "facing=east,status=full,water=3": {
+      "model": "crazyalloy_revival:block/cloud_condenser_front_full",
+      "y": 90
+    },
+    "facing=south,status=idle,water=0": {
+      "model": "crazyalloy_revival:block/cloud_condenser_front_idle_0",
+      "y": 180
+    },
+    "facing=south,status=idle,water=1": {
+      "model": "crazyalloy_revival:block/cloud_condenser_front_idle_1",
+      "y": 180
+    },
+    "facing=south,status=idle,water=2": {
+      "model": "crazyalloy_revival:block/cloud_condenser_front_idle_2",
+      "y": 180
+    },
+    "facing=south,status=idle,water=3": {
+      "model": "crazyalloy_revival:block/cloud_condenser_front_full",
+      "y": 180
+    },
+    "facing=south,status=working,water=0": {
+      "model": "crazyalloy_revival:block/cloud_condenser_front_working_0",
+      "y": 180
+    },
+    "facing=south,status=working,water=1": {
+      "model": "crazyalloy_revival:block/cloud_condenser_front_working_1",
+      "y": 180
+    },
+    "facing=south,status=working,water=2": {
+      "model": "crazyalloy_revival:block/cloud_condenser_front_working_2",
+      "y": 180
+    },
+    "facing=south,status=working,water=3": {
+      "model": "crazyalloy_revival:block/cloud_condenser_front_full",
+      "y": 180
+    },
+    "facing=south,status=full,water=0": {
+      "model": "crazyalloy_revival:block/cloud_condenser_front_full",
+      "y": 180
+    },
+    "facing=south,status=full,water=1": {
+      "model": "crazyalloy_revival:block/cloud_condenser_front_full",
+      "y": 180
+    },
+    "facing=south,status=full,water=2": {
+      "model": "crazyalloy_revival:block/cloud_condenser_front_full",
+      "y": 180
+    },
+    "facing=south,status=full,water=3": {
+      "model": "crazyalloy_revival:block/cloud_condenser_front_full",
+      "y": 180
+    },
+    "facing=west,status=idle,water=0": {
+      "model": "crazyalloy_revival:block/cloud_condenser_front_idle_0",
+      "y": 270
+    },
+    "facing=west,status=idle,water=1": {
+      "model": "crazyalloy_revival:block/cloud_condenser_front_idle_1",
+      "y": 270
+    },
+    "facing=west,status=idle,water=2": {
+      "model": "crazyalloy_revival:block/cloud_condenser_front_idle_2",
+      "y": 270
+    },
+    "facing=west,status=idle,water=3": {
+      "model": "crazyalloy_revival:block/cloud_condenser_front_full",
+      "y": 270
+    },
+    "facing=west,status=working,water=0": {
+      "model": "crazyalloy_revival:block/cloud_condenser_front_working_0",
+      "y": 270
+    },
+    "facing=west,status=working,water=1": {
+      "model": "crazyalloy_revival:block/cloud_condenser_front_working_1",
+      "y": 270
+    },
+    "facing=west,status=working,water=2": {
+      "model": "crazyalloy_revival:block/cloud_condenser_front_working_2",
+      "y": 270
+    },
+    "facing=west,status=working,water=3": {
+      "model": "crazyalloy_revival:block/cloud_condenser_front_full",
+      "y": 270
+    },
+    "facing=west,status=full,water=0": {
+      "model": "crazyalloy_revival:block/cloud_condenser_front_full",
+      "y": 270
+    },
+    "facing=west,status=full,water=1": {
+      "model": "crazyalloy_revival:block/cloud_condenser_front_full",
+      "y": 270
+    },
+    "facing=west,status=full,water=2": {
+      "model": "crazyalloy_revival:block/cloud_condenser_front_full",
+      "y": 270
+    },
+    "facing=west,status=full,water=3": {
+      "model": "crazyalloy_revival:block/cloud_condenser_front_full",
+      "y": 270
+    }
+  }
+}

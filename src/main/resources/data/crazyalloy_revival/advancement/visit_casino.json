@@ -1,0 +1,37 @@
+{
+  "display": {
+    "icon": {
+      "id": "crazyalloy_revival:living_card_spawn_egg",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancements.crazyalloy_revival.visit_casino.title"
+    },
+    "description": {
+      "translate": "advancements.crazyalloy_revival.visit_casino.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "visit": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "crazyalloy_revival:casino"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "parent": "crazyalloy_revival:root"
+}

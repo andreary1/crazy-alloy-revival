@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "crazyalloy_revival:cloud_dog_spawn_egg",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancements.crazyalloy_revival.a_cloud_companion.title"
+    },
+    "description": {
+      "translate": "advancements.crazyalloy_revival.a_cloud_companion.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "tame": {
+      "trigger": "minecraft:tame_animal",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "crazyalloy_revival:cloud_dog"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "parent": "crazyalloy_revival:above_the_clouds"
+}

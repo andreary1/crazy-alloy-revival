@@ -254,6 +254,59 @@ public final class ModBlocks {
             com.crazyalloy.revival.block.MysticMushroomBlock::new,
             p -> p.mapColor(MapColor.COLOR_BLUE).noCollision().instabreak().sound(SoundType.GRASS).pushReaction(PushReaction.DESTROY).offsetType(BlockBehaviour.OffsetType.XZ));
 
+    // --- 0.9.0: the Cloud Dimension and the Giant Beanstalk ------------------------------------------
+    /** The soft white ground of the Cloud Dimension; cushions falls (see CloudBlock). */
+    public static final DeferredBlock<com.crazyalloy.revival.block.CloudBlock> CLOUD_BLOCK = BLOCKS.registerBlock("cloud_block",
+            com.crazyalloy.revival.block.CloudBlock::new,
+            p -> p.mapColor(MapColor.SNOW).strength(0.4F).sound(SoundType.WOOL).instrument(NoteBlockInstrument.GUITAR));
+    /** The planted Mysterious Bean: a small green sprout (its item is the bean itself). */
+    public static final DeferredBlock<com.crazyalloy.revival.block.MysteriousBeanBlock> MYSTERIOUS_BEAN = BLOCKS.registerBlock("mysterious_bean",
+            com.crazyalloy.revival.block.MysteriousBeanBlock::new,
+            p -> p.mapColor(MapColor.PLANT).noCollision().instabreak().sound(SoundType.GRASS).pushReaction(PushReaction.DESTROY));
+    private static BlockBehaviour.Properties beanstalk(BlockBehaviour.Properties p) {
+        return p.mapColor(MapColor.COLOR_LIGHT_GREEN).instrument(NoteBlockInstrument.BASS).strength(1.5F).sound(SoundType.BAMBOO_WOOD);
+    }
+    /** The lime-green stalk of the Giant Beanstalk; the tops of the blocks show concentric rings. */
+    public static final DeferredBlock<RotatedPillarBlock> GIANT_BEANSTALK = BLOCKS.registerBlock("giant_beanstalk",
+            RotatedPillarBlock::new, ModBlocks::beanstalk);
+    /** The root of a beanstalk, where the bean was: it grows the beanstalk segment by segment. */
+    public static final DeferredBlock<com.crazyalloy.revival.block.GiantBeanstalkRootBlock> GIANT_BEANSTALK_ROOT = BLOCKS.registerBlock("giant_beanstalk_root",
+            com.crazyalloy.revival.block.GiantBeanstalkRootBlock::new, ModBlocks::beanstalk);
+    /** The big flat leaves of the beanstalk, half a block thick: its spiral staircase. */
+    public static final DeferredBlock<SlabBlock> BEANSTALK_LEAF = BLOCKS.registerBlock("beanstalk_leaf", SlabBlock::new,
+            p -> p.mapColor(MapColor.PLANT).strength(0.8F).sound(SoundType.AZALEA_LEAVES).ignitedByLava());
+    /** The glowing pad that leads to the Cloud Dimension and back (see CloudTeleportBlock). */
+    public static final DeferredBlock<com.crazyalloy.revival.block.CloudTeleportBlock> CLOUD_TELEPORT = BLOCKS.registerBlock("cloud_teleport",
+            com.crazyalloy.revival.block.CloudTeleportBlock::new,
+            p -> p.mapColor(MapColor.COLOR_LIGHT_BLUE).noCollision().strength(-1.0F, 3600000.0F).lightLevel(s -> 12)
+                    .sound(SoundType.AMETHYST).noLootTable().pushReaction(PushReaction.BLOCK));
+
+    /** 0.9.0 part 2: the base of an updraft (see UpdraftBlock). */
+    public static final DeferredBlock<com.crazyalloy.revival.block.UpdraftBlock> UPDRAFT_VENT = BLOCKS.registerBlock("updraft_vent",
+            com.crazyalloy.revival.block.UpdraftBlock::new,
+            p -> p.mapColor(MapColor.SNOW).strength(0.6F).sound(SoundType.WOOL).lightLevel(s -> 4));
+    /** Dark storm cloud of the Charged Cloud regions. */
+    public static final DeferredBlock<com.crazyalloy.revival.block.ChargedCloudBlock> CHARGED_CLOUD = BLOCKS.registerBlock("charged_cloud",
+            com.crazyalloy.revival.block.ChargedCloudBlock::new,
+            p -> p.mapColor(MapColor.COLOR_GRAY).strength(0.5F).sound(SoundType.WOOL).instrument(NoteBlockInstrument.GUITAR));
+    /** Where a Charged Cloud strikes, after a visible charge (see StormNodeBlock). */
+    public static final DeferredBlock<com.crazyalloy.revival.block.StormNodeBlock> STORM_NODE = BLOCKS.registerBlock("storm_node",
+            com.crazyalloy.revival.block.StormNodeBlock::new,
+            p -> p.mapColor(MapColor.COLOR_PURPLE).strength(1.0F).sound(SoundType.WOOL)
+                    .lightLevel(s -> 3 + 4 * s.getValue(com.crazyalloy.revival.block.StormNodeBlock.CHARGE)));
+    /** Padded block woven from Cloud Fiber: takes 90% of the fall damage away. */
+    public static final DeferredBlock<com.crazyalloy.revival.block.CloudCushionBlock> CLOUD_CUSHION = BLOCKS.registerBlock("cloud_cushion",
+            com.crazyalloy.revival.block.CloudCushionBlock::new,
+            p -> p.mapColor(MapColor.SNOW).strength(0.8F).sound(SoundType.WOOL).ignitedByLava());
+    /** Thick, soft rug of Cloud Fiber. */
+    public static final DeferredBlock<net.minecraft.world.level.block.CarpetBlock> CLOUD_CARPET = BLOCKS.registerBlock("cloud_carpet",
+            net.minecraft.world.level.block.CarpetBlock::new,
+            p -> p.mapColor(MapColor.SNOW).strength(0.1F).sound(SoundType.WOOL).ignitedByLava());
+    /** Condenses vapour into water (see CloudCondenserBlock). */
+    public static final DeferredBlock<com.crazyalloy.revival.block.CloudCondenserBlock> CLOUD_CONDENSER = BLOCKS.registerBlock("cloud_condenser",
+            com.crazyalloy.revival.block.CloudCondenserBlock::new,
+            p -> p.mapColor(MapColor.METAL).strength(3.5F).sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion());
+
     private static BlockBehaviour.Properties mysticWood(BlockBehaviour.Properties p) {
         return p.mapColor(MapColor.TERRACOTTA_CYAN).instrument(NoteBlockInstrument.BASS).strength(2.0F, 3.0F).sound(SoundType.WOOD).ignitedByLava();
     }

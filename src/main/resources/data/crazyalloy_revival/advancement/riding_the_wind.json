@@ -1,0 +1,24 @@
+{
+  "display": {
+    "icon": {
+      "id": "crazyalloy_revival:updraft_vent",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancements.crazyalloy_revival.riding_the_wind.title"
+    },
+    "description": {
+      "translate": "advancements.crazyalloy_revival.riding_the_wind.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "lifted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "crazyalloy_revival:above_the_clouds"
+}

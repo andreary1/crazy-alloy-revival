@@ -31,6 +31,9 @@ public record StructureFrequencyCondition(RevivalConfig.StructureFrequency frequ
             case "dwarf_hut" -> RevivalConfig.DWARF_HUT_FREQUENCY;
             case "mushroom_outpost" -> RevivalConfig.MUSHROOM_OUTPOST_FREQUENCY;
             case "mushroom_base" -> RevivalConfig.MUSHROOM_BASE_FREQUENCY;
+            case "cloud_arena" -> RevivalConfig.CLOUD_ARENA_FREQUENCY;
+            case "champion_arena" -> RevivalConfig.CHAMPION_ARENA_FREQUENCY;
+            case "casino" -> RevivalConfig.CASINO_FREQUENCY;
             default -> RevivalConfig.COOKIE_HUT_FREQUENCY;
         };
         return setting.get() == frequency;

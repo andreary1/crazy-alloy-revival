@@ -1733,5 +1733,675 @@
         "volume": 0.5
       }
     ]
+  },
+  "entity.giant.ambient": {
+    "subtitle": "subtitles.crazyalloy_revival.giant.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:mob/ravager/idle1",
+        "pitch": 0.55,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/ravager/idle2",
+        "pitch": 0.55,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/ravager/idle3",
+        "pitch": 0.55,
+        "volume": 1.0
+      }
+    ]
+  },
+  "entity.giant.hurt": {
+    "subtitle": "subtitles.crazyalloy_revival.giant.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:mob/ravager/hurt1",
+        "pitch": 0.6,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/ravager/hurt2",
+        "pitch": 0.6,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/ravager/hurt3",
+        "pitch": 0.6,
+        "volume": 1.0
+      }
+    ]
+  },
+  "entity.giant.death": {
+    "subtitle": "subtitles.crazyalloy_revival.giant.death",
+    "sounds": [
+      {
+        "name": "minecraft:mob/ravager/death1",
+        "pitch": 0.5,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/ravager/death2",
+        "pitch": 0.5,
+        "volume": 1.0
+      }
+    ]
+  },
+  "ambient.clouds.wind": {
+    "subtitle": "subtitles.crazyalloy_revival.clouds.wind",
+    "sounds": [
+      {
+        "name": "minecraft:item/elytra/elytra_loop",
+        "pitch": 0.55,
+        "volume": 0.35
+      }
+    ]
+  },
+  "entity.cloud_fighter.ambient": {
+    "subtitle": "subtitles.crazyalloy_revival.cloud_fighter.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:mob/breeze/idle1",
+        "pitch": 0.7,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/breeze/idle2",
+        "pitch": 0.7,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/breeze/idle3",
+        "pitch": 0.7,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/breeze/idle4",
+        "pitch": 0.7,
+        "volume": 1.0
+      }
+    ]
+  },
+  "entity.cloud_fighter.hurt": {
+    "subtitle": "subtitles.crazyalloy_revival.cloud_fighter.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:mob/breeze/hurt1",
+        "pitch": 0.75,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/breeze/hurt2",
+        "pitch": 0.75,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/breeze/hurt3",
+        "pitch": 0.75,
+        "volume": 1.0
+      }
+    ]
+  },
+  "entity.cloud_fighter.death": {
+    "subtitle": "subtitles.crazyalloy_revival.cloud_fighter.death",
+    "sounds": [
+      {
+        "name": "minecraft:mob/breeze/death1",
+        "pitch": 0.7,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/breeze/death2",
+        "pitch": 0.7,
+        "volume": 1.0
+      }
+    ]
+  },
+  "entity.cloud_dog.ambient": {
+    "subtitle": "subtitles.crazyalloy_revival.cloud_dog.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:mob/wolf/classic/bark1",
+        "pitch": 1.25,
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:mob/wolf/classic/bark2",
+        "pitch": 1.25,
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:mob/wolf/classic/bark3",
+        "pitch": 1.25,
+        "volume": 0.7
+      }
+    ]
+  },
+  "entity.cloud_dog.hurt": {
+    "subtitle": "subtitles.crazyalloy_revival.cloud_dog.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:mob/wolf/classic/hurt1",
+        "pitch": 1.25,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/wolf/classic/hurt2",
+        "pitch": 1.25,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/wolf/classic/hurt3",
+        "pitch": 1.25,
+        "volume": 1.0
+      }
+    ]
+  },
+  "entity.cloud_dog.death": {
+    "subtitle": "subtitles.crazyalloy_revival.cloud_dog.death",
+    "sounds": [
+      {
+        "name": "minecraft:mob/wolf/classic/death",
+        "pitch": 1.25,
+        "volume": 1.0
+      }
+    ]
+  },
+  "block.updraft.wind": {
+    "subtitle": "subtitles.crazyalloy_revival.updraft.wind",
+    "sounds": [
+      {
+        "name": "minecraft:item/elytra/elytra_loop",
+        "pitch": 0.8,
+        "volume": 0.5
+      }
+    ]
+  },
+  "entity.living_card.ambient": {
+    "subtitle": "subtitles.crazyalloy_revival.living_card.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:item/book/open_flip1",
+        "pitch": 1.4,
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:item/book/open_flip2",
+        "pitch": 1.4,
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:item/book/open_flip3",
+        "pitch": 1.4,
+        "volume": 0.6
+      }
+    ]
+  },
+  "entity.living_card.hurt": {
+    "subtitle": "subtitles.crazyalloy_revival.living_card.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:item/book/open_flip1",
+        "pitch": 0.8,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:item/book/open_flip2",
+        "pitch": 0.8,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:item/book/open_flip3",
+        "pitch": 0.8,
+        "volume": 1.0
+      }
+    ]
+  },
+  "entity.living_card.death": {
+    "subtitle": "subtitles.crazyalloy_revival.living_card.death",
+    "sounds": [
+      {
+        "name": "minecraft:item/book/close_put1",
+        "pitch": 0.6,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:item/book/close_put2",
+        "pitch": 0.6,
+        "volume": 1.0
+      }
+    ]
+  },
+  "entity.living_card.flick": {
+    "subtitle": "subtitles.crazyalloy_revival.living_card.flick",
+    "sounds": [
+      {
+        "name": "minecraft:item/book/open_flip1",
+        "pitch": 1.8,
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:item/book/open_flip2",
+        "pitch": 1.8,
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:item/book/open_flip3",
+        "pitch": 1.8,
+        "volume": 0.8
+      }
+    ]
+  },
+  "entity.living_card.dash": {
+    "subtitle": "subtitles.crazyalloy_revival.living_card.dash",
+    "sounds": [
+      {
+        "name": "minecraft:entity/player/attack/sweep1",
+        "pitch": 1.5,
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:entity/player/attack/sweep2",
+        "pitch": 1.5,
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:entity/player/attack/sweep3",
+        "pitch": 1.5,
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:entity/player/attack/sweep4",
+        "pitch": 1.5,
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:entity/player/attack/sweep5",
+        "pitch": 1.5,
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:entity/player/attack/sweep6",
+        "pitch": 1.5,
+        "volume": 0.7
+      }
+    ]
+  },
+  "entity.living_dice.ambient": {
+    "subtitle": "subtitles.crazyalloy_revival.living_dice.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:block/bone_block/step1",
+        "pitch": 1.2,
+        "volume": 0.4
+      },
+      {
+        "name": "minecraft:block/bone_block/step2",
+        "pitch": 1.2,
+        "volume": 0.4
+      },
+      {
+        "name": "minecraft:block/bone_block/step3",
+        "pitch": 1.2,
+        "volume": 0.4
+      },
+      {
+        "name": "minecraft:block/bone_block/step4",
+        "pitch": 1.2,
+        "volume": 0.4
+      },
+      {
+        "name": "minecraft:block/bone_block/step5",
+        "pitch": 1.2,
+        "volume": 0.4
+      }
+    ]
+  },
+  "entity.living_dice.hurt": {
+    "subtitle": "subtitles.crazyalloy_revival.living_dice.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:block/bone_block/break1",
+        "pitch": 1.1,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:block/bone_block/break2",
+        "pitch": 1.1,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:block/bone_block/break3",
+        "pitch": 1.1,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:block/bone_block/break4",
+        "pitch": 1.1,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:block/bone_block/break5",
+        "pitch": 1.1,
+        "volume": 1.0
+      }
+    ]
+  },
+  "entity.living_dice.death": {
+    "subtitle": "subtitles.crazyalloy_revival.living_dice.death",
+    "sounds": [
+      {
+        "name": "minecraft:block/bone_block/break1",
+        "pitch": 0.7,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:block/bone_block/break2",
+        "pitch": 0.7,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:block/bone_block/break3",
+        "pitch": 0.7,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:block/bone_block/break4",
+        "pitch": 0.7,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:block/bone_block/break5",
+        "pitch": 0.7,
+        "volume": 1.0
+      }
+    ]
+  },
+  "entity.living_dice.tumble": {
+    "subtitle": "subtitles.crazyalloy_revival.living_dice.tumble",
+    "sounds": [
+      {
+        "name": "minecraft:block/bone_block/step1",
+        "pitch": 0.9,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:block/bone_block/step2",
+        "pitch": 0.9,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:block/bone_block/step3",
+        "pitch": 0.9,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:block/bone_block/step4",
+        "pitch": 0.9,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:block/bone_block/step5",
+        "pitch": 0.9,
+        "volume": 1.0
+      }
+    ]
+  },
+  "entity.living_dice.slam": {
+    "subtitle": "subtitles.crazyalloy_revival.living_dice.slam",
+    "sounds": [
+      {
+        "name": "minecraft:dig/stone1",
+        "pitch": 0.6,
+        "volume": 1.2
+      },
+      {
+        "name": "minecraft:dig/stone2",
+        "pitch": 0.6,
+        "volume": 1.2
+      },
+      {
+        "name": "minecraft:dig/stone3",
+        "pitch": 0.6,
+        "volume": 1.2
+      },
+      {
+        "name": "minecraft:dig/stone4",
+        "pitch": 0.6,
+        "volume": 1.2
+      }
+    ]
+  },
+  "entity.slot_machine.ambient": {
+    "subtitle": "subtitles.crazyalloy_revival.slot_machine.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:note/hat",
+        "pitch": 1.6,
+        "volume": 0.5
+      }
+    ]
+  },
+  "entity.slot_machine.hurt": {
+    "subtitle": "subtitles.crazyalloy_revival.slot_machine.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:random/anvil_land",
+        "pitch": 1.8,
+        "volume": 0.4
+      }
+    ]
+  },
+  "entity.slot_machine.death": {
+    "subtitle": "subtitles.crazyalloy_revival.slot_machine.death",
+    "sounds": [
+      {
+        "name": "minecraft:block/chain/break1",
+        "pitch": 0.8,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:block/chain/break2",
+        "pitch": 0.8,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:block/chain/break3",
+        "pitch": 0.8,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:block/chain/break4",
+        "pitch": 0.8,
+        "volume": 1.0
+      }
+    ]
+  },
+  "entity.slot_machine.wake": {
+    "subtitle": "subtitles.crazyalloy_revival.slot_machine.wake",
+    "sounds": [
+      {
+        "name": "minecraft:tile/piston/out",
+        "pitch": 1.4,
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:tile/piston/in",
+        "pitch": 1.4,
+        "volume": 0.7
+      }
+    ]
+  },
+  "entity.slot_machine.hop": {
+    "subtitle": "subtitles.crazyalloy_revival.slot_machine.hop",
+    "sounds": [
+      {
+        "name": "minecraft:random/anvil_land",
+        "pitch": 0.9,
+        "volume": 0.35
+      }
+    ]
+  },
+  "entity.slot_machine.slam": {
+    "subtitle": "subtitles.crazyalloy_revival.slot_machine.slam",
+    "sounds": [
+      {
+        "name": "minecraft:random/anvil_use",
+        "pitch": 0.8,
+        "volume": 0.6
+      }
+    ]
+  },
+  "entity.slot_machine.spin": {
+    "subtitle": "subtitles.crazyalloy_revival.slot_machine.spin",
+    "sounds": [
+      {
+        "name": "minecraft:note/hat",
+        "pitch": 1.0,
+        "volume": 0.6
+      }
+    ]
+  },
+  "entity.slot_machine.win": {
+    "subtitle": "subtitles.crazyalloy_revival.slot_machine.win",
+    "sounds": [
+      {
+        "name": "minecraft:note/bell",
+        "pitch": 1.0,
+        "volume": 1.0
+      }
+    ]
+  },
+  "entity.slot_machine.jackpot": {
+    "subtitle": "subtitles.crazyalloy_revival.slot_machine.jackpot",
+    "sounds": [
+      {
+        "name": "minecraft:random/levelup",
+        "pitch": 1.0,
+        "volume": 1.0
+      }
+    ]
+  },
+  "entity.slot_machine.threat": {
+    "subtitle": "subtitles.crazyalloy_revival.slot_machine.threat",
+    "sounds": [
+      {
+        "name": "minecraft:note/didgeridoo",
+        "pitch": 0.6,
+        "volume": 1.0
+      }
+    ]
+  },
+  "entity.slot_machine.empty": {
+    "subtitle": "subtitles.crazyalloy_revival.slot_machine.empty",
+    "sounds": [
+      {
+        "name": "minecraft:block/beacon/deactivate",
+        "pitch": 1.4,
+        "volume": 0.8
+      }
+    ]
+  },
+  "item.throwing_card.throw": {
+    "subtitle": "subtitles.crazyalloy_revival.throwing_card.throw",
+    "sounds": [
+      {
+        "name": "minecraft:entity/player/attack/sweep1",
+        "pitch": 1.9,
+        "volume": 0.5
+      },
+      {
+        "name": "minecraft:entity/player/attack/sweep2",
+        "pitch": 1.9,
+        "volume": 0.5
+      },
+      {
+        "name": "minecraft:entity/player/attack/sweep3",
+        "pitch": 1.9,
+        "volume": 0.5
+      },
+      {
+        "name": "minecraft:entity/player/attack/sweep4",
+        "pitch": 1.9,
+        "volume": 0.5
+      },
+      {
+        "name": "minecraft:entity/player/attack/sweep5",
+        "pitch": 1.9,
+        "volume": 0.5
+      },
+      {
+        "name": "minecraft:entity/player/attack/sweep6",
+        "pitch": 1.9,
+        "volume": 0.5
+      }
+    ]
+  },
+  "item.throwing_card.hit": {
+    "subtitle": "subtitles.crazyalloy_revival.throwing_card.hit",
+    "sounds": [
+      {
+        "name": "minecraft:item/book/close_put1",
+        "pitch": 1.6,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:item/book/close_put2",
+        "pitch": 1.6,
+        "volume": 1.0
+      }
+    ]
+  },
+  "item.random_dice.throw": {
+    "subtitle": "subtitles.crazyalloy_revival.random_dice.throw",
+    "sounds": [
+      {
+        "name": "minecraft:random/bow",
+        "pitch": 1.6,
+        "volume": 0.4
+      }
+    ]
+  },
+  "item.random_dice.bounce": {
+    "subtitle": "subtitles.crazyalloy_revival.random_dice.bounce",
+    "sounds": [
+      {
+        "name": "minecraft:block/bone_block/step1",
+        "pitch": 1.6,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:block/bone_block/step2",
+        "pitch": 1.6,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:block/bone_block/step3",
+        "pitch": 1.6,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:block/bone_block/step4",
+        "pitch": 1.6,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:block/bone_block/step5",
+        "pitch": 1.6,
+        "volume": 1.0
+      }
+    ]
+  },
+  "item.random_dice.result": {
+    "subtitle": "subtitles.crazyalloy_revival.random_dice.result",
+    "sounds": [
+      {
+        "name": "minecraft:note/pling",
+        "pitch": 1.0,
+        "volume": 0.8
+      }
+    ]
   }
 }

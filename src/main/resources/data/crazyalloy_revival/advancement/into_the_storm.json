@@ -1,0 +1,31 @@
+{
+  "display": {
+    "icon": {
+      "id": "crazyalloy_revival:storm_shard",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancements.crazyalloy_revival.into_the_storm.title"
+    },
+    "description": {
+      "translate": "advancements.crazyalloy_revival.into_the_storm.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "shard": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "crazyalloy_revival:storm_shard"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "crazyalloy_revival:above_the_clouds"
+}

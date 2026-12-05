@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "crazyalloy_revival:block/beanstalk_leaf"
+    },
+    "type=top": {
+      "model": "crazyalloy_revival:block/beanstalk_leaf_top"
+    },
+    "type=double": {
+      "model": "crazyalloy_revival:block/beanstalk_leaf_double"
+    }
+  }
+}

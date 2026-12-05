@@ -72,6 +72,33 @@ public final class RevivalConfig {
     public static final ModConfigSpec.BooleanValue MUSHROOM_CYCLOPS_SLAM;
 
     // Difficulty
+    // Cloud Dimension (0.9.0)
+    public static final ModConfigSpec.BooleanValue BEANSTALK_ENABLED;
+    public static final ModConfigSpec.IntValue BEANSTALK_HEIGHT;
+    public static final ModConfigSpec.IntValue BEANSTALK_GROWTH_TICKS;
+    public static final ModConfigSpec.BooleanValue CLOUD_TELEPORT_ENABLED;
+    public static final ModConfigSpec.IntValue CLOUD_TELEPORT_DELAY;
+    public static final ModConfigSpec.BooleanValue CLOUD_FALL_RETURN;
+    public static final ModConfigSpec.BooleanValue UPDRAFTS_ENABLED;
+    public static final ModConfigSpec.IntValue UPDRAFTS;
+    public static final ModConfigSpec.IntValue UPDRAFT_CRAFTED_HEIGHT;
+    public static final ModConfigSpec.IntValue CHARGED_CLOUDS;
+    public static final ModConfigSpec.BooleanValue STORM_NODES_ACTIVE;
+    public static final ModConfigSpec.DoubleValue STORM_NODE_DAMAGE;
+    public static final ModConfigSpec.IntValue CONDENSER_TICKS_PER_BUCKET;
+    public static final ModConfigSpec.IntValue CLOUD_DOG_BRUSH_COOLDOWN;
+    public static final ModConfigSpec.BooleanValue CLOUD_FIGHTER_GALE_PUNCH;
+    public static final ModConfigSpec.EnumValue<StructureFrequency> CLOUD_ARENA_FREQUENCY;
+    public static final ModConfigSpec.EnumValue<StructureFrequency> CHAMPION_ARENA_FREQUENCY;
+    // 0.9.0: the Casino (Overworld tab)
+    public static final ModConfigSpec.EnumValue<StructureFrequency> CASINO_FREQUENCY;
+    public static final ModConfigSpec.BooleanValue CASINO_MOBS;
+    public static final ModConfigSpec.BooleanValue SLOT_MACHINE_DRAW;
+    public static final ModConfigSpec.BooleanValue SLOT_MACHINE_THREATS;
+    public static final ModConfigSpec.BooleanValue RANDOM_DICE_SUMMONS;
+    public static final ModConfigSpec.DoubleValue CLOUD_FIGHTER_SPAWN_CHANCE;
+    public static final ModConfigSpec.DoubleValue CLOUD_DOG_SPAWN_CHANCE;
+    public static final ModConfigSpec.DoubleValue GIANT_SPAWN_CHANCE;
     public static final ModConfigSpec.DoubleValue MOB_HEALTH_MULTIPLIER;
     public static final ModConfigSpec.DoubleValue MOB_DAMAGE_MULTIPLIER;
     public static final ModConfigSpec.IntValue GRAPE_SPIDER_POISON_SECONDS;
@@ -227,6 +254,107 @@ public final class RevivalConfig {
         JADE_ORE = new OreSettings(b, "jade", "Jade", List.of("crazyalloy_revival:mushroom_depths"), 8, 8, -45, 5, -45, 5);
         b.pop();
 
+        b.comment("The Cloud Dimension: the Giant Beanstalk grown from a Mysterious Bean with the Special Fertilizer, and the Cloud Teleport on top of it.")
+                .translation("crazyalloy_revival.configuration.clouds").push("clouds");
+        BEANSTALK_ENABLED = b
+                .comment("The Special Fertilizer grows a Giant Beanstalk from a planted Mysterious Bean. If false it does nothing (and is not used up).")
+                .translation("crazyalloy_revival.configuration.beanstalkEnabled")
+                .define("beanstalkEnabled", true);
+        BEANSTALK_HEIGHT = b
+                .comment("Height in blocks of a newly grown Giant Beanstalk, from the bean to the top of its white platform.")
+                .translation("crazyalloy_revival.configuration.beanstalkHeight")
+                .defineInRange("beanstalkHeight", 64, 24, 160);
+        BEANSTALK_GROWTH_TICKS = b
+                .comment("Ticks between the growth of two segments (one layer of blocks) of a Giant Beanstalk (20 ticks = 1 second). 0 makes the whole beanstalk appear at once.")
+                .translation("crazyalloy_revival.configuration.beanstalkGrowthTicks")
+                .defineInRange("beanstalkGrowthTicks", 2, 0, 40);
+        CLOUD_TELEPORT_ENABLED = b
+                .comment("Cloud Teleports carry players and creatures between the Overworld and the Cloud Dimension. If false they only glow.")
+                .translation("crazyalloy_revival.configuration.cloudTeleportEnabled")
+                .define("cloudTeleportEnabled", true);
+        CLOUD_TELEPORT_DELAY = b
+                .comment("Ticks a player (not in Creative mode) must stand on a Cloud Teleport before travelling (20 ticks = 1 second).")
+                .translation("crazyalloy_revival.configuration.cloudTeleportDelay")
+                .defineInRange("cloudTeleportDelay", 40, 1, 200);
+        CLOUD_FALL_RETURN = b
+                .comment("Revival proposal: a player who falls off the clouds into the void is not killed but falls back to the Overworld, high above the same spot, with Slow Falling. If false the void kills as usual.")
+                .translation("crazyalloy_revival.configuration.cloudFallReturn")
+                .define("cloudFallReturn", true);
+        UPDRAFTS_ENABLED = b
+                .comment("Updrafts lift players and creatures. If false the vents only show their particles.")
+                .translation("crazyalloy_revival.configuration.updraftsEnabled")
+                .define("updraftsEnabled", true);
+        UPDRAFTS = b
+                .comment("Updrafts (a vent with a landing ring of cloud at the top) tried in each group of 3 chunks of the Cloud Dimension. Only new chunks.")
+                .translation("crazyalloy_revival.configuration.updrafts")
+                .worldRestart()
+                .defineInRange("updrafts", 1, 0, 4);
+        UPDRAFT_CRAFTED_HEIGHT = b
+                .comment("How many blocks high the updraft of a crafted Updraft Vent rises (natural ones have their own height).")
+                .translation("crazyalloy_revival.configuration.updraftCraftedHeight")
+                .defineInRange("updraftCraftedHeight", 16, 4, 48);
+        CHARGED_CLOUDS = b
+                .comment("Charged Cloud regions (dark storm cloud with Storm Nodes) tried in each group of 6 chunks of the Cloud Dimension. Only new chunks.")
+                .translation("crazyalloy_revival.configuration.chargedClouds")
+                .worldRestart()
+                .defineInRange("chargedClouds", 1, 0, 4);
+        STORM_NODES_ACTIVE = b
+                .comment("Storm Nodes charge and discharge. If false they stay quiet.")
+                .translation("crazyalloy_revival.configuration.stormNodesActive")
+                .define("stormNodesActive", true);
+        STORM_NODE_DAMAGE = b
+                .comment("Damage of a Storm Node discharge (2 = one heart) to everything within 3 blocks of it.")
+                .translation("crazyalloy_revival.configuration.stormNodeDamage")
+                .defineInRange("stormNodeDamage", 6.0, 0.0, 40.0);
+        CONDENSER_TICKS_PER_BUCKET = b
+                .comment("Ticks a Cloud Condenser needs to condense one bucket of water (20 ticks = 1 second).")
+                .translation("crazyalloy_revival.configuration.condenserTicksPerBucket")
+                .defineInRange("condenserTicksPerBucket", 600, 20, 24000);
+        CLOUD_DOG_BRUSH_COOLDOWN = b
+                .comment("Ticks a brushed Cloud Dog's cords take to grow back fully, before it can be brushed again (20 ticks = 1 second).")
+                .translation("crazyalloy_revival.configuration.cloudDogBrushCooldown")
+                .defineInRange("cloudDogBrushCooldown", 6000, 200, 48000);
+        CLOUD_FIGHTER_GALE_PUNCH = b
+                .comment("Cloud Fighters (and the Champion) use the gale punch: a telegraphed gust that hurts and pushes. If false they only punch.")
+                .translation("crazyalloy_revival.configuration.cloudFighterGalePunch")
+                .define("cloudFighterGalePunch", true);
+        CLOUD_ARENA_FREQUENCY = b
+                .comment("How often Cloud Arenas (ruins guarded by Cloud Fighters) appear in the Cloud Dimension. DISABLED removes them from new chunks.")
+                .translation("crazyalloy_revival.configuration.cloudArenaFrequency")
+                .worldRestart()
+                .defineEnum("cloudArenaFrequency", StructureFrequency.NORMAL);
+        CHAMPION_ARENA_FREQUENCY = b
+                .comment("How often the Champion's Arena (with a Cloud Fighter Champion) appears in the Cloud Dimension. DISABLED removes it from new chunks.")
+                .translation("crazyalloy_revival.configuration.championArenaFrequency")
+                .worldRestart()
+                .defineEnum("championArenaFrequency", StructureFrequency.NORMAL);
+        b.pop();
+
+        b.comment("The Casino, a dungeon in deserts and badlands, and its creatures.")
+                .translation("crazyalloy_revival.configuration.casino").push("casino");
+        CASINO_FREQUENCY = b
+                .comment("How often Casinos appear in Deserts and Badlands. DISABLED removes them from new chunks.")
+                .translation("crazyalloy_revival.configuration.casinoFrequency")
+                .worldRestart()
+                .defineEnum("casinoFrequency", StructureFrequency.NORMAL);
+        CASINO_MOBS = b
+                .comment("Each newly generated Casino has Living Cards, Living Dice and Slot Machines placed in its halls (its two spawners are separate and always generate). If false, creatures placed by casinos vanish when first loaded.")
+                .translation("crazyalloy_revival.configuration.casinoMobs")
+                .define("casinoMobs", true);
+        SLOT_MACHINE_DRAW = b
+                .comment("Revival proposal: a defeated Slot Machine spins its reels once and the result triggers an event (reward, buff, threat, confetti, nothing, or a rare jackpot). If false it just breaks apart with its normal drops.")
+                .translation("crazyalloy_revival.configuration.slotMachineDraw")
+                .define("slotMachineDraw", true);
+        SLOT_MACHINE_THREATS = b
+                .comment("The Slot Machine draw can come up skulls: a warned short-range discharge or one Living Card or Living Die released next to the machine. If false skulls only puff smoke.")
+                .translation("crazyalloy_revival.configuration.slotMachineThreats")
+                .define("slotMachineThreats", true);
+        RANDOM_DICE_SUMMONS = b
+                .comment("Face 3 of the Random Die summons one weak Living Card where the die stopped (after a short warning). If false face 3 makes a cloud of smoke instead.")
+                .translation("crazyalloy_revival.configuration.randomDiceSummons")
+                .define("randomDiceSummons", true);
+        b.pop();
+
         b.comment("Creature spawning. Each value is the chance (0 to 1) that a natural spawn attempt is allowed.").translation("crazyalloy_revival.configuration.spawns").push("spawns");
         CANDY_TUBE_DOG_SPAWN_CHANCE = b
                 .translation("crazyalloy_revival.configuration.candyTubeDogSpawnChance")
@@ -303,6 +431,15 @@ public final class RevivalConfig {
         MUSHROOMCOPTER_SPAWN_CHANCE = b
                 .translation("crazyalloy_revival.configuration.mushroomcopterSpawnChance")
                 .defineInRange("mushroomcopterSpawnChance", 1.0, 0.0, 1.0);
+        GIANT_SPAWN_CHANCE = b
+                .translation("crazyalloy_revival.configuration.giantSpawnChance")
+                .defineInRange("giantSpawnChance", 1.0, 0.0, 1.0);
+        CLOUD_FIGHTER_SPAWN_CHANCE = b
+                .translation("crazyalloy_revival.configuration.cloudFighterSpawnChance")
+                .defineInRange("cloudFighterSpawnChance", 1.0, 0.0, 1.0);
+        CLOUD_DOG_SPAWN_CHANCE = b
+                .translation("crazyalloy_revival.configuration.cloudDogSpawnChance")
+                .defineInRange("cloudDogSpawnChance", 1.0, 0.0, 1.0);
         b.pop();
 
         b.comment("Difficulty of Crazy Alloy creatures, applied when they spawn.").translation("crazyalloy_revival.configuration.difficulty").push("difficulty");

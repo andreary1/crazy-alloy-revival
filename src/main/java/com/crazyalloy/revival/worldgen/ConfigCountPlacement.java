@@ -34,7 +34,9 @@ public class ConfigCountPlacement extends RepeatingPlacement {
 
     public enum Setting implements StringRepresentable {
         ICE_CREAM_PINNACLES("ice_cream_pinnacles", RevivalConfig.ICE_CREAM_PINNACLES::getAsInt),
-        GIANT_MUSHROOMS("giant_mushrooms", RevivalConfig.GIANT_MUSHROOMS::getAsInt);
+        GIANT_MUSHROOMS("giant_mushrooms", RevivalConfig.GIANT_MUSHROOMS::getAsInt),
+        UPDRAFTS("updrafts", RevivalConfig.UPDRAFTS::getAsInt),
+        CHARGED_CLOUDS("charged_clouds", RevivalConfig.CHARGED_CLOUDS::getAsInt);
 
         public static final Codec<Setting> CODEC = StringRepresentable.fromEnum(Setting::values);
 
