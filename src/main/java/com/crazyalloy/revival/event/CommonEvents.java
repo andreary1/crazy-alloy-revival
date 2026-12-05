@@ -90,6 +90,9 @@ public final class CommonEvents {
         event.put(ModEntities.MUSHROOM_MAN.get(), com.crazyalloy.revival.entity.MushroomMan.createAttributes().build());
         event.put(ModEntities.GIANT.get(), com.crazyalloy.revival.entity.Giant.createAttributes().build());
         event.put(ModEntities.CLOUD_FIGHTER.get(), com.crazyalloy.revival.entity.CloudFighter.createAttributes().build());
+        event.put(ModEntities.LIVING_CARD.get(), com.crazyalloy.revival.entity.LivingCard.createAttributes().build());
+        event.put(ModEntities.LIVING_DICE.get(), com.crazyalloy.revival.entity.LivingDice.createAttributes().build());
+        event.put(ModEntities.SLOT_MACHINE.get(), com.crazyalloy.revival.entity.SlotMachine.createAttributes().build());
         event.put(ModEntities.CLOUD_FIGHTER_CHAMPION.get(), com.crazyalloy.revival.entity.CloudFighterChampion.createAttributes().build());
         event.put(ModEntities.CLOUD_DOG.get(), com.crazyalloy.revival.entity.CloudDog.createAttributes().build());
         event.put(ModEntities.MUSHROOM_CYCLOPS.get(), com.crazyalloy.revival.entity.MushroomCyclops.createAttributes().build());
@@ -130,6 +133,9 @@ public final class CommonEvents {
         ground(event, ModEntities.MUSHROOM_MAN.get(), com.crazyalloy.revival.entity.MushroomMan::checkSpawnRules);
         ground(event, ModEntities.GIANT.get(), com.crazyalloy.revival.entity.Giant::checkSpawnRules);
         ground(event, ModEntities.CLOUD_FIGHTER.get(), com.crazyalloy.revival.entity.CloudFighter::checkSpawnRules);
+        ground(event, ModEntities.LIVING_CARD.get(), com.crazyalloy.revival.entity.CasinoMonster::checkSpawnRules);
+        ground(event, ModEntities.LIVING_DICE.get(), com.crazyalloy.revival.entity.CasinoMonster::checkSpawnRules);
+        ground(event, ModEntities.SLOT_MACHINE.get(), com.crazyalloy.revival.entity.CasinoMonster::checkSpawnRules);
         ground(event, ModEntities.CLOUD_FIGHTER_CHAMPION.get(), com.crazyalloy.revival.entity.CloudFighter::checkSpawnRules);
         ground(event, ModEntities.CLOUD_DOG.get(), com.crazyalloy.revival.entity.CloudDog::checkSpawnRules);
         ground(event, ModEntities.MUSHROOM_CYCLOPS.get(), com.crazyalloy.revival.entity.MushroomCyclops::checkSpawnRules);

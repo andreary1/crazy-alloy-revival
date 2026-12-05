@@ -141,6 +141,16 @@ public final class ModEntities {
     public static final DeferredHolder<EntityType<?>, EntityType<com.crazyalloy.revival.entity.CloudDog>> CLOUD_DOG = ENTITIES.registerEntityType(
             "cloud_dog", com.crazyalloy.revival.entity.CloudDog::new, MobCategory.CREATURE, b -> b.sized(0.85F, 0.9F).eyeHeight(0.7F).clientTrackingRange(10));
 
+    // --- The Casino (0.9.0, Overworld tab) --------------------------------------------------------
+    public static final DeferredHolder<EntityType<?>, EntityType<com.crazyalloy.revival.entity.LivingCard>> LIVING_CARD = ENTITIES.registerEntityType(
+            "living_card", com.crazyalloy.revival.entity.LivingCard::new, MobCategory.MONSTER, b -> b.sized(0.9F, 1.5F).eyeHeight(1.1F).clientTrackingRange(10));
+    public static final DeferredHolder<EntityType<?>, EntityType<com.crazyalloy.revival.entity.LivingDice>> LIVING_DICE = ENTITIES.registerEntityType(
+            "living_dice", com.crazyalloy.revival.entity.LivingDice::new, MobCategory.MONSTER, b -> b.sized(0.875F, 0.875F).eyeHeight(0.6F).clientTrackingRange(10));
+    public static final DeferredHolder<EntityType<?>, EntityType<com.crazyalloy.revival.entity.SlotMachine>> SLOT_MACHINE = ENTITIES.registerEntityType(
+            "slot_machine", com.crazyalloy.revival.entity.SlotMachine::new, MobCategory.MONSTER, b -> b.sized(1.0F, 2.2F).eyeHeight(1.7F).clientTrackingRange(10));
+    public static final DeferredHolder<EntityType<?>, EntityType<com.crazyalloy.revival.entity.RandomDiceEntity>> RANDOM_DICE = ENTITIES.registerEntityType(
+            "random_dice", com.crazyalloy.revival.entity.RandomDiceEntity::new, MobCategory.MISC, b -> b.noLootTable().sized(0.375F, 0.375F).clientTrackingRange(6).updateInterval(2));
+
     // --- Projectiles ------------------------------------------------------------------------
     public static final DeferredHolder<EntityType<?>, EntityType<BrownSugarBrickEntity>> BROWN_SUGAR_BRICK = ENTITIES.registerEntityType(
             "brown_sugar_brick", BrownSugarBrickEntity::new, MobCategory.MISC, b -> b.noLootTable().sized(0.25F, 0.25F).clientTrackingRange(4).updateInterval(10));
@@ -156,6 +166,9 @@ public final class ModEntities {
             "spore_shot", com.crazyalloy.revival.entity.projectile.SporeShot::new, MobCategory.MISC, b -> b.noLootTable().sized(0.3F, 0.3F).clientTrackingRange(4).updateInterval(10));
     public static final DeferredHolder<EntityType<?>, EntityType<com.crazyalloy.revival.entity.projectile.SpellBolt>> SPELL_BOLT = ENTITIES.registerEntityType(
             "spell_bolt", com.crazyalloy.revival.entity.projectile.SpellBolt::new, MobCategory.MISC, b -> b.noLootTable().sized(0.35F, 0.35F).clientTrackingRange(6).updateInterval(5));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<com.crazyalloy.revival.entity.projectile.ThrowingCardEntity>> THROWING_CARD = ENTITIES.registerEntityType(
+            "throwing_card", com.crazyalloy.revival.entity.projectile.ThrowingCardEntity::new, MobCategory.MISC, b -> b.noLootTable().sized(0.25F, 0.25F).clientTrackingRange(6).updateInterval(5));
 
     private ModEntities() {}
 }

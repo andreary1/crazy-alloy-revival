@@ -55,6 +55,7 @@ public class RevivalMobRenderer<T extends Mob, M extends EntityModel<RevivalRend
         state.offHandSwing = entity.swingingArm == InteractionHand.OFF_HAND;
         state.aggressive = entity.isAggressive();
         state.onGround = entity.onGround();
+        state.seed = entity.getId();
         state.variant = entity instanceof FlavoredMob flavored ? flavored.flavor().ordinal()
                 : entity instanceof com.crazyalloy.revival.entity.VariantMob v ? v.textureVariant() : 0;
         if (entity instanceof AnimatedMob animated) {
@@ -64,6 +65,7 @@ public class RevivalMobRenderer<T extends Mob, M extends EntityModel<RevivalRend
             state.extra = animated.extra(partialTick);
             state.sitting = animated.sitting();
             state.phase = animated.phase();
+            state.counter = animated.counter();
             state.tint = animated.tint(partialTick);
             state.stance = animated.stance(partialTick);
             state.roll = animated.roll(partialTick);

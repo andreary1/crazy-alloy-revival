@@ -73,5 +73,8 @@ public class ExportMeshes {
         dump("cloud_fighter", CloudFighterModel::createBodyLayer, CloudFighterModel::new, RevivalRenderState::new, out);
         dump("cloud_fighter_champion", CloudFighterModel::createChampionLayer, CloudFighterModel::new, RevivalRenderState::new, out);
         dump("cloud_dog", CloudDogModel::createBodyLayer, CloudDogModel::new, RevivalRenderState::new, out);
+        dump("living_card", LivingCardModel::createBodyLayer, LivingCardModel::new, RevivalRenderState::new, out);
+        dump("living_dice", LivingDiceModel::createBodyLayer, LivingDiceModel::new, RevivalRenderState::new, out);
+        dump("slot_machine", SlotMachineModel::createBodyLayer, SlotMachineModel::new, RevivalRenderState::new, out);
     }
 }

@@ -104,6 +104,9 @@ public final class CrazyAlloyRevivalClient {
         event.registerLayerDefinition(ModModelLayers.CLOUD_DOG, com.crazyalloy.revival.client.model.CloudDogModel::createBodyLayer);
         event.registerLayerDefinition(ModModelLayers.MUSHROOM_CYCLOPS, com.crazyalloy.revival.client.model.MushroomCyclopsModel::createBodyLayer);
         event.registerLayerDefinition(ModModelLayers.MUSHROOMCOPTER, com.crazyalloy.revival.client.model.MushroomcopterModel::createBodyLayer);
+        event.registerLayerDefinition(ModModelLayers.LIVING_CARD, com.crazyalloy.revival.client.model.LivingCardModel::createBodyLayer);
+        event.registerLayerDefinition(ModModelLayers.LIVING_DICE, com.crazyalloy.revival.client.model.LivingDiceModel::createBodyLayer);
+        event.registerLayerDefinition(ModModelLayers.SLOT_MACHINE, com.crazyalloy.revival.client.model.SlotMachineModel::createBodyLayer);
     }
 
     @SubscribeEvent
@@ -207,6 +210,24 @@ public final class CrazyAlloyRevivalClient {
                 new com.crazyalloy.revival.client.model.MushroomcopterModel(c.bakeLayer(ModModelLayers.MUSHROOMCOPTER)), 0.4F, "mushroomcopter", 1.0F), "mushroomcopter"));
         event.registerEntityRenderer(ModEntities.SPORE_SHOT.get(), c -> new ThrownItemRenderer<>(c, 0.75F, false));
         event.registerEntityRenderer(ModEntities.SPELL_BOLT.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
+        registerCasino(event);
+    }
+
+    /** 0.9.0 Casino creatures and the thrown card and die. */
+    private static void registerCasino(EntityRenderersEvent.RegisterRenderers event) {
+        String[] suits = java.util.Arrays.stream(com.crazyalloy.revival.entity.CardSuit.values()).map(s -> "living_card_" + s.id()).toArray(String[]::new);
+        event.registerEntityRenderer(ModEntities.LIVING_CARD.get(), c -> new RevivalMobRenderer<>(c,
+                new com.crazyalloy.revival.client.model.LivingCardModel(c.bakeLayer(ModModelLayers.LIVING_CARD)), 0.4F, suits, 1.0F));
+        event.registerEntityRenderer(ModEntities.LIVING_DICE.get(), c -> new com.crazyalloy.revival.client.renderer.CasinoMobRenderer<>(c,
+                new com.crazyalloy.revival.client.model.LivingDiceModel(c.bakeLayer(ModModelLayers.LIVING_DICE)), 0.5F, "living_dice", 1.0F));
+        event.registerEntityRenderer(ModEntities.SLOT_MACHINE.get(), c -> {
+            var renderer = new com.crazyalloy.revival.client.renderer.CasinoMobRenderer<>(c,
+                    new com.crazyalloy.revival.client.model.SlotMachineModel(c.bakeLayer(ModModelLayers.SLOT_MACHINE)), 0.6F, "slot_machine", 1.0F);
+            renderer.addLayer(new com.crazyalloy.revival.client.renderer.LightsLayer<>(renderer, "slot_machine"));
+            return renderer;
+        });
+        event.registerEntityRenderer(ModEntities.THROWING_CARD.get(), com.crazyalloy.revival.client.renderer.ThrowingCardRenderer::new);
+        event.registerEntityRenderer(ModEntities.RANDOM_DICE.get(), com.crazyalloy.revival.client.renderer.RandomDiceRenderer::new);
     }
 
     @SubscribeEvent

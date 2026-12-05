@@ -33,6 +33,7 @@ public record StructureFrequencyCondition(RevivalConfig.StructureFrequency frequ
             case "mushroom_base" -> RevivalConfig.MUSHROOM_BASE_FREQUENCY;
             case "cloud_arena" -> RevivalConfig.CLOUD_ARENA_FREQUENCY;
             case "champion_arena" -> RevivalConfig.CHAMPION_ARENA_FREQUENCY;
+            case "casino" -> RevivalConfig.CASINO_FREQUENCY;
             default -> RevivalConfig.COOKIE_HUT_FREQUENCY;
         };
         return setting.get() == frequency;

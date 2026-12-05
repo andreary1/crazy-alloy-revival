@@ -89,6 +89,28 @@ public final class ModSounds {
     /** Gusts of wind heard now and then in the Cloud Dimension. */
     public static final DeferredHolder<SoundEvent, SoundEvent> CLOUDS_WIND = register("ambient.clouds.wind");
 
+    // 0.9.0: the Casino (provisional re-pitched vanilla sounds).
+    public static final MobSounds LIVING_CARD = mob("living_card");
+    public static final DeferredHolder<SoundEvent, SoundEvent> LIVING_CARD_FLICK = register("entity.living_card.flick");
+    public static final DeferredHolder<SoundEvent, SoundEvent> LIVING_CARD_DASH = register("entity.living_card.dash");
+    public static final MobSounds LIVING_DICE = mob("living_dice");
+    public static final DeferredHolder<SoundEvent, SoundEvent> LIVING_DICE_TUMBLE = register("entity.living_dice.tumble");
+    public static final DeferredHolder<SoundEvent, SoundEvent> LIVING_DICE_SLAM = register("entity.living_dice.slam");
+    public static final MobSounds SLOT_MACHINE = mob("slot_machine");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SLOT_MACHINE_WAKE = register("entity.slot_machine.wake");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SLOT_MACHINE_HOP = register("entity.slot_machine.hop");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SLOT_MACHINE_SLAM = register("entity.slot_machine.slam");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SLOT_MACHINE_SPIN = register("entity.slot_machine.spin");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SLOT_MACHINE_WIN = register("entity.slot_machine.win");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SLOT_MACHINE_JACKPOT = register("entity.slot_machine.jackpot");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SLOT_MACHINE_THREAT = register("entity.slot_machine.threat");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SLOT_MACHINE_EMPTY = register("entity.slot_machine.empty");
+    public static final DeferredHolder<SoundEvent, SoundEvent> THROWING_CARD_THROW = register("item.throwing_card.throw");
+    public static final DeferredHolder<SoundEvent, SoundEvent> THROWING_CARD_HIT = register("item.throwing_card.hit");
+    public static final DeferredHolder<SoundEvent, SoundEvent> RANDOM_DICE_THROW = register("item.random_dice.throw");
+    public static final DeferredHolder<SoundEvent, SoundEvent> RANDOM_DICE_BOUNCE = register("item.random_dice.bounce");
+    public static final DeferredHolder<SoundEvent, SoundEvent> RANDOM_DICE_RESULT = register("item.random_dice.result");
+
     public record MobSounds(DeferredHolder<SoundEvent, SoundEvent> ambient, DeferredHolder<SoundEvent, SoundEvent> hurt,
                             DeferredHolder<SoundEvent, SoundEvent> death) {}
 

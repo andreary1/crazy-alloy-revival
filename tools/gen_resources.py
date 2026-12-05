@@ -592,6 +592,9 @@ def gen_lang():
     import lang_stage10b  # tools/lang_stage10b.py: 0.9.0 part 2 (Cloud Fighter, Cloud Dog, updrafts, Charged Clouds, condenser)
     EN = EN | lang_stage10b.EN
     PT = PT | lang_stage10b.PT
+    import lang_stage10c  # tools/lang_stage10c.py: 0.9.0 part 3 (the Casino, cards, dice, Slot Machine)
+    EN = EN | lang_stage10c.EN
+    PT = PT | lang_stage10c.PT
     for code, data in [("en_us", EN), ("pt_br", PT)]:
         missing = set(EN) - set(data)
         if missing:
@@ -628,5 +631,7 @@ if __name__ == "__main__":
     gen_stage10.generate()
     import gen_stage10b  # tools/gen_stage10b.py: Cloud Fighter and Champion, Cloud Dog, updrafts, Charged Clouds, condenser, arenas (0.9.0)
     gen_stage10b.generate()
+    import gen_stage10c  # tools/gen_stage10c.py: the Casino, Living Cards, Living Dice, Slot Machine, cards and dice (0.9.0)
+    gen_stage10c.generate()
     gen_lang()
     print("resources generated")

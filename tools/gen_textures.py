@@ -485,4 +485,6 @@ if __name__ == "__main__":
     gen_textures_v10.main()
     import gen_textures_v10b  # tools/gen_textures_v10b.py: 0.9.0 part 2 (fighters, cloud dog, updrafts, storm, condenser)
     gen_textures_v10b.main()
+    import gen_textures_v10c  # tools/gen_textures_v10c.py: 0.9.0 part 3 (Casino creatures, cards, dice, Slot Machine)
+    gen_textures_v10c.main()
     print("textures generated")

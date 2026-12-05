@@ -311,6 +311,24 @@ public final class ModItems {
     public static final DeferredItem<SpawnEggItem> CLOUD_DOG_SPAWN_EGG = enchanted(ITEMS.registerItem("cloud_dog_spawn_egg",
             p -> new SpawnEggItem(p.spawnEgg(ModEntities.CLOUD_DOG.get()))));
 
+    // --- Overworld tab: the Casino (0.9.0) -------------------------------------------------------
+    public static final DeferredItem<com.crazyalloy.revival.item.ThrowingCardItem> THROWING_CARD_SPADES = overworld(ITEMS.registerItem("throwing_card_spades",
+            p -> new com.crazyalloy.revival.item.ThrowingCardItem(com.crazyalloy.revival.entity.CardSuit.SPADES, p)));
+    public static final DeferredItem<com.crazyalloy.revival.item.ThrowingCardItem> THROWING_CARD_CLUBS = overworld(ITEMS.registerItem("throwing_card_clubs",
+            p -> new com.crazyalloy.revival.item.ThrowingCardItem(com.crazyalloy.revival.entity.CardSuit.CLUBS, p)));
+    public static final DeferredItem<com.crazyalloy.revival.item.ThrowingCardItem> THROWING_CARD_HEARTS = overworld(ITEMS.registerItem("throwing_card_hearts",
+            p -> new com.crazyalloy.revival.item.ThrowingCardItem(com.crazyalloy.revival.entity.CardSuit.HEARTS, p)));
+    public static final DeferredItem<com.crazyalloy.revival.item.ThrowingCardItem> THROWING_CARD_DIAMONDS = overworld(ITEMS.registerItem("throwing_card_diamonds",
+            p -> new com.crazyalloy.revival.item.ThrowingCardItem(com.crazyalloy.revival.entity.CardSuit.DIAMONDS, p)));
+    public static final DeferredItem<com.crazyalloy.revival.item.RandomDiceItem> RANDOM_DICE = overworld(ITEMS.registerItem("random_dice",
+            com.crazyalloy.revival.item.RandomDiceItem::new, p -> p.stacksTo(16).rarity(Rarity.UNCOMMON)));
+    public static final DeferredItem<SpawnEggItem> LIVING_CARD_SPAWN_EGG = overworld(ITEMS.registerItem("living_card_spawn_egg",
+            p -> new SpawnEggItem(p.spawnEgg(ModEntities.LIVING_CARD.get()))));
+    public static final DeferredItem<SpawnEggItem> LIVING_DICE_SPAWN_EGG = overworld(ITEMS.registerItem("living_dice_spawn_egg",
+            p -> new SpawnEggItem(p.spawnEgg(ModEntities.LIVING_DICE.get()))));
+    public static final DeferredItem<SpawnEggItem> SLOT_MACHINE_SPAWN_EGG = overworld(ITEMS.registerItem("slot_machine_spawn_egg",
+            p -> new SpawnEggItem(p.spawnEgg(ModEntities.SLOT_MACHINE.get()))));
+
     private static DeferredItem<com.crazyalloy.revival.item.ElementalBookItem> book(com.crazyalloy.revival.item.ElementalBookItem.Element element) {
         return enchanted(ITEMS.registerItem(element.id() + "_book", p -> new com.crazyalloy.revival.item.ElementalBookItem(element, p),
                 p -> p.stacksTo(16).rarity(Rarity.RARE)));

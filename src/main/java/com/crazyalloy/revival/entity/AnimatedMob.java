@@ -40,6 +40,11 @@ public interface AnimatedMob {
         return 0;
     }
 
+    /** A creature-specific counter for the model (Living Die: tumbles made, so it shows another face each time). */
+    default int counter() {
+        return 0;
+    }
+
     /** True while the creature sits (tamed pets). */
     default boolean sitting() {
         return false;

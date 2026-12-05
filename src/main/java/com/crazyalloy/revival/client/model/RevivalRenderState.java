@@ -24,6 +24,10 @@ public class RevivalRenderState extends LivingEntityRenderState {
     public float extra;
     public boolean sitting;
     public int phase;
+    /** See AnimatedMob#counter. */
+    public int counter;
+    /** The entity's network id (Slot Machine: varies the losing reel lines). */
+    public int seed;
     /** ARGB colour the model is multiplied by (white = unchanged). */
     public int tint = -1;
 

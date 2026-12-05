@@ -513,7 +513,7 @@ public final class RevivalGameTests {
         helper.succeed();
     }
 
-    private static List<net.minecraft.world.entity.Entity> placeTemplate(GameTestHelper helper, String name, BlockPos where) {
+    static List<net.minecraft.world.entity.Entity> placeTemplate(GameTestHelper helper, String name, BlockPos where) {
         var level = helper.getLevel();
         var template = level.getStructureManager().get(CrazyAlloyRevival.id(name)).orElseThrow();
         var settings = new net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings().setFinalizeEntities(true);
@@ -596,7 +596,7 @@ public final class RevivalGameTests {
     }
 
     /** {@link GameTestHelper#makeMockServerPlayerInLevel()} always reports creative mode, which the cake ignores. */
-    private static ServerPlayer survivalMockPlayer(GameTestHelper helper) {
+    static ServerPlayer survivalMockPlayer(GameTestHelper helper) {
         var cookie = net.minecraft.server.network.CommonListenerCookie.createInitial(
                 new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(), "test-survival-player"), false);
         ServerPlayer player = new ServerPlayer(helper.getLevel().getServer(), helper.getLevel(), cookie.gameProfile(), cookie.clientInformation()) {

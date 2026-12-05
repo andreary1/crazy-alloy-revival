@@ -1,0 +1,27 @@
+{
+  "display": {
+    "icon": {
+      "id": "crazyalloy_revival:slot_machine_spawn_egg",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancements.crazyalloy_revival.jackpot.title"
+    },
+    "description": {
+      "translate": "advancements.crazyalloy_revival.jackpot.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "jackpot": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "crazyalloy_revival:visit_casino",
+  "rewards": {
+    "experience": 100
+  }
+}

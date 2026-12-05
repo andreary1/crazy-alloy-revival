@@ -90,6 +90,12 @@ public final class RevivalConfig {
     public static final ModConfigSpec.BooleanValue CLOUD_FIGHTER_GALE_PUNCH;
     public static final ModConfigSpec.EnumValue<StructureFrequency> CLOUD_ARENA_FREQUENCY;
     public static final ModConfigSpec.EnumValue<StructureFrequency> CHAMPION_ARENA_FREQUENCY;
+    // 0.9.0: the Casino (Overworld tab)
+    public static final ModConfigSpec.EnumValue<StructureFrequency> CASINO_FREQUENCY;
+    public static final ModConfigSpec.BooleanValue CASINO_MOBS;
+    public static final ModConfigSpec.BooleanValue SLOT_MACHINE_DRAW;
+    public static final ModConfigSpec.BooleanValue SLOT_MACHINE_THREATS;
+    public static final ModConfigSpec.BooleanValue RANDOM_DICE_SUMMONS;
     public static final ModConfigSpec.DoubleValue CLOUD_FIGHTER_SPAWN_CHANCE;
     public static final ModConfigSpec.DoubleValue CLOUD_DOG_SPAWN_CHANCE;
     public static final ModConfigSpec.DoubleValue GIANT_SPAWN_CHANCE;
@@ -322,6 +328,31 @@ public final class RevivalConfig {
                 .translation("crazyalloy_revival.configuration.championArenaFrequency")
                 .worldRestart()
                 .defineEnum("championArenaFrequency", StructureFrequency.NORMAL);
+        b.pop();
+
+        b.comment("The Casino, a dungeon in deserts and badlands, and its creatures.")
+                .translation("crazyalloy_revival.configuration.casino").push("casino");
+        CASINO_FREQUENCY = b
+                .comment("How often Casinos appear in Deserts and Badlands. DISABLED removes them from new chunks.")
+                .translation("crazyalloy_revival.configuration.casinoFrequency")
+                .worldRestart()
+                .defineEnum("casinoFrequency", StructureFrequency.NORMAL);
+        CASINO_MOBS = b
+                .comment("Each newly generated Casino has Living Cards, Living Dice and Slot Machines placed in its halls (its two spawners are separate and always generate). If false, creatures placed by casinos vanish when first loaded.")
+                .translation("crazyalloy_revival.configuration.casinoMobs")
+                .define("casinoMobs", true);
+        SLOT_MACHINE_DRAW = b
+                .comment("Revival proposal: a defeated Slot Machine spins its reels once and the result triggers an event (reward, buff, threat, confetti, nothing, or a rare jackpot). If false it just breaks apart with its normal drops.")
+                .translation("crazyalloy_revival.configuration.slotMachineDraw")
+                .define("slotMachineDraw", true);
+        SLOT_MACHINE_THREATS = b
+                .comment("The Slot Machine draw can come up skulls: a warned short-range discharge or one Living Card or Living Die released next to the machine. If false skulls only puff smoke.")
+                .translation("crazyalloy_revival.configuration.slotMachineThreats")
+                .define("slotMachineThreats", true);
+        RANDOM_DICE_SUMMONS = b
+                .comment("Face 3 of the Random Die summons one weak Living Card where the die stopped (after a short warning). If false face 3 makes a cloud of smoke instead.")
+                .translation("crazyalloy_revival.configuration.randomDiceSummons")
+                .define("randomDiceSummons", true);
         b.pop();
 
         b.comment("Creature spawning. Each value is the chance (0 to 1) that a natural spawn attempt is allowed.").translation("crazyalloy_revival.configuration.spawns").push("spawns");

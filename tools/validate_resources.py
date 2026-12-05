@@ -28,7 +28,7 @@ BLOCK_NAMED = {"sweetwood_door", "mystic_door"}
 items = (blocks - NO_ITEM) | items_simple
 entities = ids("ModEntities.java", r'registerEntityType\(\s*"([a-z_]+)"')
 # Thrown items: drawn by ThrownItemRenderer from their item, and they drop nothing.
-PROJECTILES = {"brown_sugar_brick", "gumdrop_shot", "jelly_snake_shot", "bullet"}
+PROJECTILES = {"brown_sugar_brick", "gumdrop_shot", "jelly_snake_shot", "bullet", "throwing_card", "random_dice"}
 print(f"{len(blocks)} blocks, {len(items)} items, {len(entities)} entities")
 
 def exists(rel):
@@ -82,7 +82,7 @@ for p in glob.glob(f"{D}/recipe/**/*.json", recursive=True) + glob.glob(f"{D}/lo
     text = re.sub(r'"parent": "[^"]+"', "", open(p).read())
     for ref in re.findall(rf'"({NS}:[a-z_/]+)"', text):
         path = ref.split(":")[1]
-        if "/" in path or path in entities or path in ("sweet_forest", "jelly_bean_fields", "candy_cave", "cookie_hut", "gingerbread_tower", "gingerbread_fortress", "ice_cream_truck", "chocolate_factory", "ice_cream_machine", "ice_cream", "ice_cream_nest", "ice_cream_plains", "bank", "mystic_grove"):
+        if "/" in path or path in entities or path in ("sweet_forest", "jelly_bean_fields", "candy_cave", "cookie_hut", "gingerbread_tower", "gingerbread_fortress", "ice_cream_truck", "chocolate_factory", "ice_cream_machine", "ice_cream", "ice_cream_nest", "ice_cream_plains", "bank", "mystic_grove", "casino"):
             continue
         check_ref(os.path.relpath(p, D), ref)
 
