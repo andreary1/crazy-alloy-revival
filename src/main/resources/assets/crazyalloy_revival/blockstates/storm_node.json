@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "charge=0": {
+      "model": "crazyalloy_revival:block/storm_node"
+    },
+    "charge=1": {
+      "model": "crazyalloy_revival:block/storm_node_charging"
+    },
+    "charge=2": {
+      "model": "crazyalloy_revival:block/storm_node_charging"
+    },
+    "charge=3": {
+      "model": "crazyalloy_revival:block/storm_node_charged"
+    }
+  }
+}

@@ -89,6 +89,9 @@ public final class CommonEvents {
         event.put(ModEntities.SHADOW_WANDERER.get(), com.crazyalloy.revival.entity.ShadowWanderer.createAttributes().build());
         event.put(ModEntities.MUSHROOM_MAN.get(), com.crazyalloy.revival.entity.MushroomMan.createAttributes().build());
         event.put(ModEntities.GIANT.get(), com.crazyalloy.revival.entity.Giant.createAttributes().build());
+        event.put(ModEntities.CLOUD_FIGHTER.get(), com.crazyalloy.revival.entity.CloudFighter.createAttributes().build());
+        event.put(ModEntities.CLOUD_FIGHTER_CHAMPION.get(), com.crazyalloy.revival.entity.CloudFighterChampion.createAttributes().build());
+        event.put(ModEntities.CLOUD_DOG.get(), com.crazyalloy.revival.entity.CloudDog.createAttributes().build());
         event.put(ModEntities.MUSHROOM_CYCLOPS.get(), com.crazyalloy.revival.entity.MushroomCyclops.createAttributes().build());
         event.put(ModEntities.MUSHROOMCOPTER.get(), com.crazyalloy.revival.entity.Mushroomcopter.createAttributes().build());
     }
@@ -126,6 +129,9 @@ public final class CommonEvents {
         ground(event, ModEntities.SHADOW_WANDERER.get(), com.crazyalloy.revival.entity.ShadowWanderer::checkSpawnRules);
         ground(event, ModEntities.MUSHROOM_MAN.get(), com.crazyalloy.revival.entity.MushroomMan::checkSpawnRules);
         ground(event, ModEntities.GIANT.get(), com.crazyalloy.revival.entity.Giant::checkSpawnRules);
+        ground(event, ModEntities.CLOUD_FIGHTER.get(), com.crazyalloy.revival.entity.CloudFighter::checkSpawnRules);
+        ground(event, ModEntities.CLOUD_FIGHTER_CHAMPION.get(), com.crazyalloy.revival.entity.CloudFighter::checkSpawnRules);
+        ground(event, ModEntities.CLOUD_DOG.get(), com.crazyalloy.revival.entity.CloudDog::checkSpawnRules);
         ground(event, ModEntities.MUSHROOM_CYCLOPS.get(), com.crazyalloy.revival.entity.MushroomCyclops::checkSpawnRules);
         ground(event, ModEntities.MUSHROOMCOPTER.get(), com.crazyalloy.revival.entity.Mushroomcopter::checkSpawnRules);
         event.register(ModEntities.JELLY_SHARK.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
@@ -168,6 +174,32 @@ public final class CommonEvents {
      * Revival proposal (config {@code cloudFallReturn}): a player who falls out of the Cloud Dimension drops back into
      * the Overworld high above the same spot, with Slow Falling, instead of dying in the void.
      */
+    /** Blocks of a fall the Cloud-Lined Boots absorb completely; the rest of the fall does half damage. */
+    public static final float CLOUD_BOOTS_ABSORB = 4.0F;
+
+    /**
+     * Cloud-Lined Boots (0.9.0): the first {@link #CLOUD_BOOTS_ABSORB} blocks of every fall are absorbed and the rest
+     * does half damage; each fall they soften costs the boots 1 durability. A fixed limit: a long fall still hurts.
+     */
+    @SubscribeEvent
+    static void onLivingFall(net.neoforged.neoforge.event.entity.living.LivingFallEvent event) {
+        var entity = event.getEntity();
+        var boots = entity.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.FEET);
+        if (!boots.is(com.crazyalloy.revival.registry.ModItems.CLOUD_LINED_BOOTS.get())) {
+            return;
+        }
+        double distance = event.getDistance();
+        double safe = entity.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.SAFE_FALL_DISTANCE);
+        if (distance <= safe) {
+            return;
+        }
+        event.setDistance(Math.max(0.0, distance - CLOUD_BOOTS_ABSORB));
+        event.setDamageMultiplier(event.getDamageMultiplier() * 0.5F);
+        if (!entity.level().isClientSide()) {
+            boots.hurtAndBreak(1, entity, net.minecraft.world.entity.EquipmentSlot.FEET);
+        }
+    }
+
     @SubscribeEvent
     static void onPlayerTick(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post event) {
         if (event.getEntity() instanceof net.minecraft.server.level.ServerPlayer player

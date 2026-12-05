@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "crazyalloy_revival:block/cloud_cushion_top",
+    "side": "crazyalloy_revival:block/cloud_cushion_side"
+  }
+}

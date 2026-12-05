@@ -19,6 +19,13 @@ public class RevivalRenderState extends LivingEntityRenderState {
     public int variant;
     public final AnimationState actionA = new AnimationState();
     public final AnimationState actionB = new AnimationState();
+    public final AnimationState actionC = new AnimationState();
+    /** See AnimatedMob#extra. */
+    public float extra;
+    public boolean sitting;
+    public int phase;
+    /** ARGB colour the model is multiplied by (white = unchanged). */
+    public int tint = -1;
 
     /** Ticks since a one-shot animation started, or -1 when it is not running. */
     public float ticksSince(AnimationState state) {

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "C": "crazyalloy_revival:cloud_cushion"
+  },
+  "pattern": [
+    "CC"
+  ],
+  "result": {
+    "id": "crazyalloy_revival:cloud_carpet",
+    "count": 3
+  }
+}

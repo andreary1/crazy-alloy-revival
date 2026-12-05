@@ -79,6 +79,19 @@ public final class RevivalConfig {
     public static final ModConfigSpec.BooleanValue CLOUD_TELEPORT_ENABLED;
     public static final ModConfigSpec.IntValue CLOUD_TELEPORT_DELAY;
     public static final ModConfigSpec.BooleanValue CLOUD_FALL_RETURN;
+    public static final ModConfigSpec.BooleanValue UPDRAFTS_ENABLED;
+    public static final ModConfigSpec.IntValue UPDRAFTS;
+    public static final ModConfigSpec.IntValue UPDRAFT_CRAFTED_HEIGHT;
+    public static final ModConfigSpec.IntValue CHARGED_CLOUDS;
+    public static final ModConfigSpec.BooleanValue STORM_NODES_ACTIVE;
+    public static final ModConfigSpec.DoubleValue STORM_NODE_DAMAGE;
+    public static final ModConfigSpec.IntValue CONDENSER_TICKS_PER_BUCKET;
+    public static final ModConfigSpec.IntValue CLOUD_DOG_BRUSH_COOLDOWN;
+    public static final ModConfigSpec.BooleanValue CLOUD_FIGHTER_GALE_PUNCH;
+    public static final ModConfigSpec.EnumValue<StructureFrequency> CLOUD_ARENA_FREQUENCY;
+    public static final ModConfigSpec.EnumValue<StructureFrequency> CHAMPION_ARENA_FREQUENCY;
+    public static final ModConfigSpec.DoubleValue CLOUD_FIGHTER_SPAWN_CHANCE;
+    public static final ModConfigSpec.DoubleValue CLOUD_DOG_SPAWN_CHANCE;
     public static final ModConfigSpec.DoubleValue GIANT_SPAWN_CHANCE;
     public static final ModConfigSpec.DoubleValue MOB_HEALTH_MULTIPLIER;
     public static final ModConfigSpec.DoubleValue MOB_DAMAGE_MULTIPLIER;
@@ -261,6 +274,54 @@ public final class RevivalConfig {
                 .comment("Revival proposal: a player who falls off the clouds into the void is not killed but falls back to the Overworld, high above the same spot, with Slow Falling. If false the void kills as usual.")
                 .translation("crazyalloy_revival.configuration.cloudFallReturn")
                 .define("cloudFallReturn", true);
+        UPDRAFTS_ENABLED = b
+                .comment("Updrafts lift players and creatures. If false the vents only show their particles.")
+                .translation("crazyalloy_revival.configuration.updraftsEnabled")
+                .define("updraftsEnabled", true);
+        UPDRAFTS = b
+                .comment("Updrafts (a vent with a landing ring of cloud at the top) tried in each group of 3 chunks of the Cloud Dimension. Only new chunks.")
+                .translation("crazyalloy_revival.configuration.updrafts")
+                .worldRestart()
+                .defineInRange("updrafts", 1, 0, 4);
+        UPDRAFT_CRAFTED_HEIGHT = b
+                .comment("How many blocks high the updraft of a crafted Updraft Vent rises (natural ones have their own height).")
+                .translation("crazyalloy_revival.configuration.updraftCraftedHeight")
+                .defineInRange("updraftCraftedHeight", 16, 4, 48);
+        CHARGED_CLOUDS = b
+                .comment("Charged Cloud regions (dark storm cloud with Storm Nodes) tried in each group of 6 chunks of the Cloud Dimension. Only new chunks.")
+                .translation("crazyalloy_revival.configuration.chargedClouds")
+                .worldRestart()
+                .defineInRange("chargedClouds", 1, 0, 4);
+        STORM_NODES_ACTIVE = b
+                .comment("Storm Nodes charge and discharge. If false they stay quiet.")
+                .translation("crazyalloy_revival.configuration.stormNodesActive")
+                .define("stormNodesActive", true);
+        STORM_NODE_DAMAGE = b
+                .comment("Damage of a Storm Node discharge (2 = one heart) to everything within 3 blocks of it.")
+                .translation("crazyalloy_revival.configuration.stormNodeDamage")
+                .defineInRange("stormNodeDamage", 6.0, 0.0, 40.0);
+        CONDENSER_TICKS_PER_BUCKET = b
+                .comment("Ticks a Cloud Condenser needs to condense one bucket of water (20 ticks = 1 second).")
+                .translation("crazyalloy_revival.configuration.condenserTicksPerBucket")
+                .defineInRange("condenserTicksPerBucket", 600, 20, 24000);
+        CLOUD_DOG_BRUSH_COOLDOWN = b
+                .comment("Ticks a brushed Cloud Dog's cords take to grow back fully, before it can be brushed again (20 ticks = 1 second).")
+                .translation("crazyalloy_revival.configuration.cloudDogBrushCooldown")
+                .defineInRange("cloudDogBrushCooldown", 6000, 200, 48000);
+        CLOUD_FIGHTER_GALE_PUNCH = b
+                .comment("Cloud Fighters (and the Champion) use the gale punch: a telegraphed gust that hurts and pushes. If false they only punch.")
+                .translation("crazyalloy_revival.configuration.cloudFighterGalePunch")
+                .define("cloudFighterGalePunch", true);
+        CLOUD_ARENA_FREQUENCY = b
+                .comment("How often Cloud Arenas (ruins guarded by Cloud Fighters) appear in the Cloud Dimension. DISABLED removes them from new chunks.")
+                .translation("crazyalloy_revival.configuration.cloudArenaFrequency")
+                .worldRestart()
+                .defineEnum("cloudArenaFrequency", StructureFrequency.NORMAL);
+        CHAMPION_ARENA_FREQUENCY = b
+                .comment("How often the Champion's Arena (with a Cloud Fighter Champion) appears in the Cloud Dimension. DISABLED removes it from new chunks.")
+                .translation("crazyalloy_revival.configuration.championArenaFrequency")
+                .worldRestart()
+                .defineEnum("championArenaFrequency", StructureFrequency.NORMAL);
         b.pop();
 
         b.comment("Creature spawning. Each value is the chance (0 to 1) that a natural spawn attempt is allowed.").translation("crazyalloy_revival.configuration.spawns").push("spawns");
@@ -342,6 +403,12 @@ public final class RevivalConfig {
         GIANT_SPAWN_CHANCE = b
                 .translation("crazyalloy_revival.configuration.giantSpawnChance")
                 .defineInRange("giantSpawnChance", 1.0, 0.0, 1.0);
+        CLOUD_FIGHTER_SPAWN_CHANCE = b
+                .translation("crazyalloy_revival.configuration.cloudFighterSpawnChance")
+                .defineInRange("cloudFighterSpawnChance", 1.0, 0.0, 1.0);
+        CLOUD_DOG_SPAWN_CHANCE = b
+                .translation("crazyalloy_revival.configuration.cloudDogSpawnChance")
+                .defineInRange("cloudDogSpawnChance", 1.0, 0.0, 1.0);
         b.pop();
 
         b.comment("Difficulty of Crazy Alloy creatures, applied when they spawn.").translation("crazyalloy_revival.configuration.difficulty").push("difficulty");

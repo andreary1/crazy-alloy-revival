@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "crazyalloy_revival:block/updraft_vent_top",
+    "side": "crazyalloy_revival:block/updraft_vent_side",
+    "bottom": "crazyalloy_revival:block/cloud_block"
+  }
+}

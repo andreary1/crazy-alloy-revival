@@ -83,6 +83,9 @@ public final class ModSounds {
 
     // 0.9.0: the Cloud Dimension (provisional re-pitched vanilla sounds).
     public static final MobSounds GIANT = mob("giant");
+    public static final MobSounds CLOUD_FIGHTER = mob("cloud_fighter");
+    public static final MobSounds CLOUD_DOG = mob("cloud_dog");
+    public static final DeferredHolder<SoundEvent, SoundEvent> UPDRAFT_WIND = register("block.updraft.wind");
     /** Gusts of wind heard now and then in the Cloud Dimension. */
     public static final DeferredHolder<SoundEvent, SoundEvent> CLOUDS_WIND = register("ambient.clouds.wind");
 

@@ -291,6 +291,26 @@ public final class ModItems {
     public static final DeferredItem<SpawnEggItem> GIANT_SPAWN_EGG = enchanted(ITEMS.registerItem("giant_spawn_egg",
             p -> new SpawnEggItem(p.spawnEgg(ModEntities.GIANT.get()))));
 
+    // 0.9.0 part 2: the Cloud Fighter, the Cloud Dog, updrafts, Charged Clouds, Cloud Fiber, the Cloud Condenser
+    public static final DeferredItem<Item> CLOUD_FIBER = enchanted(ITEMS.registerSimpleItem("cloud_fiber"));
+    public static final DeferredItem<?> CLOUD_CUSHION = enchanted(ITEMS.registerSimpleBlockItem(ModBlocks.CLOUD_CUSHION));
+    public static final DeferredItem<?> CLOUD_CARPET = enchanted(ITEMS.registerSimpleBlockItem(ModBlocks.CLOUD_CARPET));
+    public static final DeferredItem<Item> CLOUD_LINED_BOOTS = enchanted(ITEMS.registerItem("cloud_lined_boots", Item::new,
+            p -> p.humanoidArmor(com.crazyalloy.revival.item.ModMaterials.CLOUD_LINED_ARMOR, ArmorType.BOOTS)));
+    public static final DeferredItem<?> CHARGED_CLOUD = enchanted(ITEMS.registerSimpleBlockItem(ModBlocks.CHARGED_CLOUD));
+    public static final DeferredItem<?> STORM_NODE = enchanted(ITEMS.registerSimpleBlockItem(ModBlocks.STORM_NODE));
+    public static final DeferredItem<Item> STORM_SHARD = enchanted(ITEMS.registerSimpleItem("storm_shard", p -> p.rarity(Rarity.UNCOMMON)));
+    public static final DeferredItem<?> CLOUD_CONDENSER = enchanted(ITEMS.registerSimpleBlockItem(ModBlocks.CLOUD_CONDENSER));
+    public static final DeferredItem<?> UPDRAFT_VENT = enchanted(ITEMS.registerSimpleBlockItem(ModBlocks.UPDRAFT_VENT, p -> p.rarity(Rarity.RARE)));
+    /** Dropped by the Cloud Fighter Champion; crafts an Updraft Vent. */
+    public static final DeferredItem<Item> GALE_CORE = enchanted(ITEMS.registerSimpleItem("gale_core", p -> p.rarity(Rarity.EPIC)));
+    public static final DeferredItem<SpawnEggItem> CLOUD_FIGHTER_SPAWN_EGG = enchanted(ITEMS.registerItem("cloud_fighter_spawn_egg",
+            p -> new SpawnEggItem(p.spawnEgg(ModEntities.CLOUD_FIGHTER.get()))));
+    public static final DeferredItem<SpawnEggItem> CLOUD_FIGHTER_CHAMPION_SPAWN_EGG = enchanted(ITEMS.registerItem("cloud_fighter_champion_spawn_egg",
+            p -> new SpawnEggItem(p.spawnEgg(ModEntities.CLOUD_FIGHTER_CHAMPION.get()))));
+    public static final DeferredItem<SpawnEggItem> CLOUD_DOG_SPAWN_EGG = enchanted(ITEMS.registerItem("cloud_dog_spawn_egg",
+            p -> new SpawnEggItem(p.spawnEgg(ModEntities.CLOUD_DOG.get()))));
+
     private static DeferredItem<com.crazyalloy.revival.item.ElementalBookItem> book(com.crazyalloy.revival.item.ElementalBookItem.Element element) {
         return enchanted(ITEMS.registerItem(element.id() + "_book", p -> new com.crazyalloy.revival.item.ElementalBookItem(element, p),
                 p -> p.stacksTo(16).rarity(Rarity.RARE)));

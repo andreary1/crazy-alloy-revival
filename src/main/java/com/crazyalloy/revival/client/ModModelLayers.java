@@ -39,6 +39,9 @@ public final class ModModelLayers {
     public static final ModelLayerLocation MUSHROOM_MAN = layer("mushroom_man");
     public static final ModelLayerLocation MUSHROOM_CYCLOPS = layer("mushroom_cyclops");
     public static final ModelLayerLocation GIANT = layer("giant");
+    public static final ModelLayerLocation CLOUD_FIGHTER = layer("cloud_fighter");
+    public static final ModelLayerLocation CLOUD_FIGHTER_CHAMPION = layer("cloud_fighter_champion");
+    public static final ModelLayerLocation CLOUD_DOG = layer("cloud_dog");
     public static final ModelLayerLocation MUSHROOMCOPTER = layer("mushroomcopter");
 
     private static ModelLayerLocation layer(String name) {

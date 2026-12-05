@@ -132,6 +132,14 @@ public final class ModEntities {
     /** Rendered at 2.4x a player-sized model: about 4.4 blocks tall. */
     public static final DeferredHolder<EntityType<?>, EntityType<com.crazyalloy.revival.entity.Giant>> GIANT = ENTITIES.registerEntityType(
             "giant", com.crazyalloy.revival.entity.Giant::new, MobCategory.CREATURE, b -> b.sized(1.5F, 4.4F).eyeHeight(3.9F).clientTrackingRange(12));
+    public static final DeferredHolder<EntityType<?>, EntityType<com.crazyalloy.revival.entity.CloudFighter>> CLOUD_FIGHTER = ENTITIES.registerEntityType(
+            "cloud_fighter", com.crazyalloy.revival.entity.CloudFighter::new, MobCategory.MONSTER, b -> b.sized(1.2F, 2.5F).eyeHeight(2.05F).clientTrackingRange(10));
+    /** The Champion: the Cloud Fighter model rendered 1.5x bigger. */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.crazyalloy.revival.entity.CloudFighterChampion>> CLOUD_FIGHTER_CHAMPION = ENTITIES.registerEntityType(
+            "cloud_fighter_champion", com.crazyalloy.revival.entity.CloudFighterChampion::new, MobCategory.MONSTER,
+            b -> b.sized(1.8F, 3.75F).eyeHeight(3.1F).clientTrackingRange(12).fireImmune());
+    public static final DeferredHolder<EntityType<?>, EntityType<com.crazyalloy.revival.entity.CloudDog>> CLOUD_DOG = ENTITIES.registerEntityType(
+            "cloud_dog", com.crazyalloy.revival.entity.CloudDog::new, MobCategory.CREATURE, b -> b.sized(0.85F, 0.9F).eyeHeight(0.7F).clientTrackingRange(10));
 
     // --- Projectiles ------------------------------------------------------------------------
     public static final DeferredHolder<EntityType<?>, EntityType<BrownSugarBrickEntity>> BROWN_SUGAR_BRICK = ENTITIES.registerEntityType(

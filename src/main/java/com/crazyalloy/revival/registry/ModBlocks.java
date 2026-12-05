@@ -281,6 +281,32 @@ public final class ModBlocks {
             p -> p.mapColor(MapColor.COLOR_LIGHT_BLUE).noCollision().strength(-1.0F, 3600000.0F).lightLevel(s -> 12)
                     .sound(SoundType.AMETHYST).noLootTable().pushReaction(PushReaction.BLOCK));
 
+    /** 0.9.0 part 2: the base of an updraft (see UpdraftBlock). */
+    public static final DeferredBlock<com.crazyalloy.revival.block.UpdraftBlock> UPDRAFT_VENT = BLOCKS.registerBlock("updraft_vent",
+            com.crazyalloy.revival.block.UpdraftBlock::new,
+            p -> p.mapColor(MapColor.SNOW).strength(0.6F).sound(SoundType.WOOL).lightLevel(s -> 4));
+    /** Dark storm cloud of the Charged Cloud regions. */
+    public static final DeferredBlock<com.crazyalloy.revival.block.ChargedCloudBlock> CHARGED_CLOUD = BLOCKS.registerBlock("charged_cloud",
+            com.crazyalloy.revival.block.ChargedCloudBlock::new,
+            p -> p.mapColor(MapColor.COLOR_GRAY).strength(0.5F).sound(SoundType.WOOL).instrument(NoteBlockInstrument.GUITAR));
+    /** Where a Charged Cloud strikes, after a visible charge (see StormNodeBlock). */
+    public static final DeferredBlock<com.crazyalloy.revival.block.StormNodeBlock> STORM_NODE = BLOCKS.registerBlock("storm_node",
+            com.crazyalloy.revival.block.StormNodeBlock::new,
+            p -> p.mapColor(MapColor.COLOR_PURPLE).strength(1.0F).sound(SoundType.WOOL)
+                    .lightLevel(s -> 3 + 4 * s.getValue(com.crazyalloy.revival.block.StormNodeBlock.CHARGE)));
+    /** Padded block woven from Cloud Fiber: takes 90% of the fall damage away. */
+    public static final DeferredBlock<com.crazyalloy.revival.block.CloudCushionBlock> CLOUD_CUSHION = BLOCKS.registerBlock("cloud_cushion",
+            com.crazyalloy.revival.block.CloudCushionBlock::new,
+            p -> p.mapColor(MapColor.SNOW).strength(0.8F).sound(SoundType.WOOL).ignitedByLava());
+    /** Thick, soft rug of Cloud Fiber. */
+    public static final DeferredBlock<net.minecraft.world.level.block.CarpetBlock> CLOUD_CARPET = BLOCKS.registerBlock("cloud_carpet",
+            net.minecraft.world.level.block.CarpetBlock::new,
+            p -> p.mapColor(MapColor.SNOW).strength(0.1F).sound(SoundType.WOOL).ignitedByLava());
+    /** Condenses vapour into water (see CloudCondenserBlock). */
+    public static final DeferredBlock<com.crazyalloy.revival.block.CloudCondenserBlock> CLOUD_CONDENSER = BLOCKS.registerBlock("cloud_condenser",
+            com.crazyalloy.revival.block.CloudCondenserBlock::new,
+            p -> p.mapColor(MapColor.METAL).strength(3.5F).sound(SoundType.METAL).requiresCorrectToolForDrops().noOcclusion());
+
     private static BlockBehaviour.Properties mysticWood(BlockBehaviour.Properties p) {
         return p.mapColor(MapColor.TERRACOTTA_CYAN).instrument(NoteBlockInstrument.BASS).strength(2.0F, 3.0F).sound(SoundType.WOOD).ignitedByLava();
     }

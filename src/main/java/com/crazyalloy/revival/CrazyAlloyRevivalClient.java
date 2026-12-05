@@ -99,6 +99,9 @@ public final class CrazyAlloyRevivalClient {
         event.registerLayerDefinition(ModModelLayers.SHADOW_WANDERER, com.crazyalloy.revival.client.model.ShadowWandererModel::createBodyLayer);
         event.registerLayerDefinition(ModModelLayers.MUSHROOM_MAN, com.crazyalloy.revival.client.model.MushroomManModel::createBodyLayer);
         event.registerLayerDefinition(ModModelLayers.GIANT, com.crazyalloy.revival.client.model.GiantModel::createBodyLayer);
+        event.registerLayerDefinition(ModModelLayers.CLOUD_FIGHTER, com.crazyalloy.revival.client.model.CloudFighterModel::createBodyLayer);
+        event.registerLayerDefinition(ModModelLayers.CLOUD_FIGHTER_CHAMPION, com.crazyalloy.revival.client.model.CloudFighterModel::createChampionLayer);
+        event.registerLayerDefinition(ModModelLayers.CLOUD_DOG, com.crazyalloy.revival.client.model.CloudDogModel::createBodyLayer);
         event.registerLayerDefinition(ModModelLayers.MUSHROOM_CYCLOPS, com.crazyalloy.revival.client.model.MushroomCyclopsModel::createBodyLayer);
         event.registerLayerDefinition(ModModelLayers.MUSHROOMCOPTER, com.crazyalloy.revival.client.model.MushroomcopterModel::createBodyLayer);
     }
@@ -191,6 +194,13 @@ public final class CrazyAlloyRevivalClient {
                 new com.crazyalloy.revival.client.model.MushroomManModel(c.bakeLayer(ModModelLayers.MUSHROOM_MAN)), 0.5F, "mushroom_man", 1.0F), "mushroom_man"));
         event.registerEntityRenderer(ModEntities.GIANT.get(), c -> new RevivalMobRenderer<>(c,
                 new com.crazyalloy.revival.client.model.GiantModel(c.bakeLayer(ModModelLayers.GIANT)), 0.6F, "giant", 2.4F));
+        event.registerEntityRenderer(ModEntities.CLOUD_FIGHTER.get(), c -> new RevivalMobRenderer<>(c,
+                new com.crazyalloy.revival.client.model.CloudFighterModel(c.bakeLayer(ModModelLayers.CLOUD_FIGHTER)), 0.7F, "cloud_fighter", 1.0F));
+        event.registerEntityRenderer(ModEntities.CLOUD_FIGHTER_CHAMPION.get(), c -> new RevivalMobRenderer<>(c,
+                new com.crazyalloy.revival.client.model.CloudFighterModel(c.bakeLayer(ModModelLayers.CLOUD_FIGHTER_CHAMPION)), 0.7F, "cloud_fighter_champion", 1.5F));
+        event.registerEntityRenderer(ModEntities.CLOUD_DOG.get(), c -> new RevivalMobRenderer<>(c,
+                new com.crazyalloy.revival.client.model.CloudDogModel(c.bakeLayer(ModModelLayers.CLOUD_DOG)), 0.5F,
+                new String[] {"cloud_dog", "cloud_dog_charged"}, 1.0F));
         event.registerEntityRenderer(ModEntities.MUSHROOM_CYCLOPS.get(), c -> RevivalMobRenderer.withGlowingEyes(new RevivalMobRenderer<>(c,
                 new com.crazyalloy.revival.client.model.MushroomCyclopsModel(c.bakeLayer(ModModelLayers.MUSHROOM_CYCLOPS)), 0.6F, "mushroom_cyclops", 1.1F), "mushroom_cyclops"));
         event.registerEntityRenderer(ModEntities.MUSHROOMCOPTER.get(), c -> RevivalMobRenderer.withGlowingEyes(new RevivalMobRenderer<>(c,

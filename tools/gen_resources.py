@@ -589,6 +589,9 @@ def gen_lang():
     import lang_stage10  # tools/lang_stage10.py: 0.9.0 keys (Cloud Dimension, Mysterious Bean, Giant Beanstalk, Giant)
     EN = EN | lang_stage10.EN
     PT = PT | lang_stage10.PT
+    import lang_stage10b  # tools/lang_stage10b.py: 0.9.0 part 2 (Cloud Fighter, Cloud Dog, updrafts, Charged Clouds, condenser)
+    EN = EN | lang_stage10b.EN
+    PT = PT | lang_stage10b.PT
     for code, data in [("en_us", EN), ("pt_br", PT)]:
         missing = set(EN) - set(data)
         if missing:
@@ -623,5 +626,7 @@ if __name__ == "__main__":
     gen_alloy.generate()
     import gen_stage10  # tools/gen_stage10.py: the Cloud Dimension, the Giant Beanstalk, the Cloud Teleport and the Giant (0.9.0)
     gen_stage10.generate()
+    import gen_stage10b  # tools/gen_stage10b.py: Cloud Fighter and Champion, Cloud Dog, updrafts, Charged Clouds, condenser, arenas (0.9.0)
+    gen_stage10b.generate()
     gen_lang()
     print("resources generated")

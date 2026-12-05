@@ -25,6 +25,14 @@ public final class ModFeatures {
     public static final DeferredHolder<Feature<?>, com.crazyalloy.revival.worldgen.WallMushroomFeature> WALL_MUSHROOM = FEATURES.register("wall_mushroom",
             () -> new com.crazyalloy.revival.worldgen.WallMushroomFeature(NoneFeatureConfiguration.CODEC));
 
+    /** Updraft vents with a landing ring of cloud in the Cloud Dimension (0.9.0). */
+    public static final DeferredHolder<Feature<?>, com.crazyalloy.revival.worldgen.UpdraftFeature> UPDRAFT = FEATURES.register("updraft",
+            () -> new com.crazyalloy.revival.worldgen.UpdraftFeature(NoneFeatureConfiguration.CODEC));
+
+    /** Small Charged Cloud regions with Storm Nodes in the Cloud Dimension (0.9.0). */
+    public static final DeferredHolder<Feature<?>, com.crazyalloy.revival.worldgen.ChargedCloudFeature> CHARGED_CLOUD = FEATURES.register("charged_cloud",
+            () -> new com.crazyalloy.revival.worldgen.ChargedCloudFeature(NoneFeatureConfiguration.CODEC));
+
     public static final DeferredRegister<StructureType<?>> STRUCTURE_TYPES = DeferredRegister.create(Registries.STRUCTURE_TYPE, CrazyAlloyRevival.MOD_ID);
 
     /** The Ice Cream Nest: placed on the lowest point of a not-too-steep footprint (stage 6). */
@@ -34,6 +42,10 @@ public final class ModFeatures {
     /** Mushroom Outpost and Mushroom Base: a template standing on a cave floor in the Mushroom Depths (0.8.0). */
     public static final DeferredHolder<StructureType<?>, StructureType<com.crazyalloy.revival.worldgen.MushroomCaveStructure>> MUSHROOM_CAVE_STRUCTURE =
             STRUCTURE_TYPES.register("mushroom_cave_structure", () -> () -> com.crazyalloy.revival.worldgen.MushroomCaveStructure.CODEC);
+
+    /** Cloud Arena and Champion's Arena: a template with its own platform, on cloud terrain or floating (0.9.0). */
+    public static final DeferredHolder<StructureType<?>, StructureType<com.crazyalloy.revival.worldgen.CloudArenaStructure>> CLOUD_ARENA =
+            STRUCTURE_TYPES.register("cloud_arena", () -> () -> com.crazyalloy.revival.worldgen.CloudArenaStructure.CODEC);
 
     private ModFeatures() {}
 }

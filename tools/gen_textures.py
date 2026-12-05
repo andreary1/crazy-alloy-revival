@@ -483,4 +483,6 @@ if __name__ == "__main__":
     gen_textures_alloy.main()
     import gen_textures_v10  # tools/gen_textures_v10.py: 0.9.0 textures (Cloud Dimension blocks, bean, fertilizer, Giant)
     gen_textures_v10.main()
+    import gen_textures_v10b  # tools/gen_textures_v10b.py: 0.9.0 part 2 (fighters, cloud dog, updrafts, storm, condenser)
+    gen_textures_v10b.main()
     print("textures generated")

@@ -2,6 +2,7 @@
   "replace": false,
   "values": [
     "crazyalloy_revival:cloud_teleport",
-    "crazyalloy_revival:giant_beanstalk_root"
+    "crazyalloy_revival:giant_beanstalk_root",
+    "crazyalloy_revival:storm_node"
   ]
 }

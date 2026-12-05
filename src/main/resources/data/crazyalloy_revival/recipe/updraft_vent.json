@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "K": "crazyalloy_revival:cloud_block",
+    "C": "crazyalloy_revival:gale_core"
+  },
+  "pattern": [
+    " K ",
+    "KCK",
+    " K "
+  ],
+  "result": {
+    "id": "crazyalloy_revival:updraft_vent",
+    "count": 1
+  }
+}

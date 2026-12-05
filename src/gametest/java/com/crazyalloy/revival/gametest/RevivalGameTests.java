@@ -169,6 +169,18 @@ public final class RevivalGameTests {
         TESTS.put("cloud_block_cushions_falls", RevivalGameTests::cloudCushions);
         TESTS.put("wizard_tower_chest_has_mysterious_bean", RevivalGameTests::wizardTowerBean);
         TESTS.put("cloud_dimension_registry_and_recipe", RevivalGameTests::cloudRegistry);
+        TESTS.put("cloud_fighter_punch_pushes_target", RevivalGameTests::fighterPunch);
+        TESTS.put("cloud_fighter_threat_combo_recovery", RevivalGameTests::fighterPhases);
+        TESTS.put("cloud_fighter_gale_weaker_near_drop", RevivalGameTests::fighterGaleNearDrop);
+        TESTS.put("cloud_fighter_champion_wave_and_dash", RevivalGameTests::championMoves);
+        TESTS.put("cloud_dog_tame_and_brush", RevivalGameTests::dogBrush);
+        TESTS.put("cloud_dog_shows_updraft", RevivalGameTests::dogShowsUpdraft);
+        TESTS.put("updraft_lifts_and_hovers", RevivalGameTests::updraftLifts);
+        TESTS.put("storm_node_warns_then_strikes", RevivalGameTests::stormNode);
+        TESTS.put("cloud_condenser_makes_water", RevivalGameTests::condenserWater);
+        TESTS.put("cloud_cushion_and_boots_soften_falls", RevivalGameTests::cushionAndBoots);
+        TESTS.put("cloud_part2_recipes_and_loot", RevivalGameTests::cloudPart2Recipes);
+        TESTS.put("cloud_arena_templates", RevivalGameTests::arenaTemplates);
     }
 
     private RevivalGameTests() {}
@@ -2349,7 +2361,11 @@ public final class RevivalGameTests {
                 "no cloud_dimension noise settings");
         var biome = access.lookupOrThrow(Registries.BIOME).getValueOrThrow(com.crazyalloy.revival.worldgen.ModWorldgen.CLOUDS);
         var creatures = biome.getMobSettings().getMobs(net.minecraft.world.entity.MobCategory.CREATURE).unwrap();
-        helper.assertTrue(creatures.size() == 1 && creatures.get(0).value().type() == ModEntities.GIANT.get(), "the Giant should be the only creature of the clouds");
+        var creatureTypes = creatures.stream().map(w -> w.value().type()).toList();
+        helper.assertTrue(creatureTypes.size() == 2 && creatureTypes.contains(ModEntities.GIANT.get()) && creatureTypes.contains(ModEntities.CLOUD_DOG.get()),
+                "the clouds' creatures should be the Giant and the Cloud Dog: " + creatureTypes);
+        var monsters = biome.getMobSettings().getMobs(net.minecraft.world.entity.MobCategory.MONSTER).unwrap();
+        helper.assertTrue(monsters.size() == 1 && monsters.get(0).value().type() == ModEntities.CLOUD_FIGHTER.get(), "the Cloud Fighter should be the clouds' only monster");
         // Special Fertilizer: blue mushrooms in the corners, bone meal on the edges, an Ent Heart in the middle.
         ItemStack m = new ItemStack(ModItems.BLUE_MUSHROOM.get()), b = new ItemStack(net.minecraft.world.item.Items.BONE_MEAL), h = new ItemStack(ModItems.ENT_HEART.get());
         var input = net.minecraft.world.item.crafting.CraftingInput.of(3, 3, List.of(m.copy(), b.copy(), m.copy(), b.copy(), h.copy(), b.copy(), m.copy(), b.copy(), m.copy()));
@@ -2359,6 +2375,368 @@ public final class RevivalGameTests {
         var enchanted = ModItems.ENCHANTED_TAB_ORDER.stream().map(d -> (net.minecraft.world.item.Item) d.get()).toList();
         for (var item : List.of(ModItems.MYSTERIOUS_BEAN.get(), ModItems.SPECIAL_FERTILIZER.get(), ModItems.CLOUD_BLOCK.get(), ModItems.GIANT_SPAWN_EGG.get())) {
             helper.assertTrue(enchanted.contains(item), item + " is missing from the Enchanted tab");
+        }
+        helper.succeed();
+    }
+
+    // ================================================================== 0.9.0 part 2: life in the clouds
+
+    private static Pig toughPig(GameTestHelper helper, int x, int y, int z) {
+        Pig pig = helper.spawn(EntityType.PIG, x, y, z);
+        pig.setNoAi(true);
+        pig.getAttribute(Attributes.MAX_HEALTH).setBaseValue(200.0);
+        pig.setHealth(200.0F);
+        return pig;
+    }
+
+    /** One punch hurts the target in front and pushes it away (here with ground behind it). */
+    private static void fighterPunch(GameTestHelper helper) {
+        helper.getLevel().getServer().setDifficulty(Difficulty.NORMAL, true);
+        var fighter = helper.spawn(ModEntities.CLOUD_FIGHTER.get(), 4, 1, 2);
+        fighter.setNoAi(true);
+        fighter.setYRot(0.0F);
+        fighter.yBodyRot = 0.0F;
+        Pig pig = toughPig(helper, 4, 1, 4);
+        fighter.setTarget(pig);
+        float before = pig.getHealth();
+        int hits = fighter.punch(helper.getLevel(), true);
+        helper.assertTrue(hits == 1, "the punch should hit the pig in front, hits: " + hits);
+        helper.assertTrue(pig.getHealth() < before, "the punch did no damage");
+        helper.assertTrue(pig.getDeltaMovement().z > 0.1, "the punch did not push the pig away: " + pig.getDeltaMovement());
+        // Behind it: nothing is hit.
+        Pig behind = toughPig(helper, 4, 1, 0);
+        fighter.setTarget(behind);
+        helper.assertTrue(fighter.punch(helper.getLevel(), false) == 0, "the punch hit something behind the fighter");
+        helper.succeed();
+    }
+
+    /** With a target: the threat gesture first, then the two-punch combo, then the recovery pause. */
+    private static void fighterPhases(GameTestHelper helper) {
+        helper.getLevel().getServer().setDifficulty(Difficulty.NORMAL, true);
+        var fighter = helper.spawn(ModEntities.CLOUD_FIGHTER.get(), 4, 1, 2);
+        Pig pig = toughPig(helper, 4, 1, 4);
+        fighter.setTarget(pig);
+        java.util.List<Integer> order = new java.util.ArrayList<>();
+        helper.succeedWhen(() -> {
+            int phase = fighter.phase();
+            if (order.isEmpty() || order.get(order.size() - 1) != phase) {
+                order.add(phase);
+            }
+            int threat = order.indexOf(com.crazyalloy.revival.entity.CloudFighter.PHASE_THREAT);
+            int combo = order.indexOf(com.crazyalloy.revival.entity.CloudFighter.PHASE_COMBO);
+            int recover = order.lastIndexOf(com.crazyalloy.revival.entity.CloudFighter.PHASE_RECOVER);
+            helper.assertTrue(threat >= 0 && combo > threat && recover > combo, "phases so far: " + order);
+            helper.assertTrue(pig.getHealth() < 200.0F, "the combo did not hurt the pig");
+        });
+    }
+
+    /** The gale punch pushes hard on solid ground and much less with a drop behind the target. */
+    private static void fighterGaleNearDrop(GameTestHelper helper) {
+        helper.getLevel().getServer().setDifficulty(Difficulty.NORMAL, true);
+        var level = helper.getLevel();
+        double[] speed = new double[2];
+        for (int i = 0; i < 2; i++) {
+            BlockPos base = helper.absolutePos(new BlockPos(2 + i * 4, 230, 0));
+            int length = i == 0 ? 14 : 6; // the second strip ends just behind the pig
+            for (int z = 0; z < length; z++) {
+                level.setBlockAndUpdate(base.offset(0, 0, z), net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());
+            }
+            var fighter = ModEntities.CLOUD_FIGHTER.get().create(level, EntitySpawnReason.MOB_SUMMONED);
+            fighter.snapTo(base.getX() + 0.5, base.getY() + 1, base.getZ() + 0.5, 0.0F, 0.0F);
+            fighter.setNoAi(true);
+            fighter.yBodyRot = 0.0F;
+            level.addFreshEntity(fighter);
+            Pig pig = EntityType.PIG.create(level, EntitySpawnReason.MOB_SUMMONED);
+            pig.snapTo(base.getX() + 0.5, base.getY() + 1, base.getZ() + 4.5, 0.0F, 0.0F);
+            pig.setNoAi(true);
+            pig.setOnGround(true);
+            level.addFreshEntity(pig);
+            fighter.setTarget(pig);
+            helper.assertTrue(com.crazyalloy.revival.entity.CloudFighter.nearDrop(pig, new Vec3(0, 0, 1)) == (i == 1),
+                    "nearDrop wrong on strip " + i);
+            int hits = fighter.galePunch(level);
+            helper.assertTrue(hits == 1, "the gale did not hit the pig on strip " + i);
+            speed[i] = pig.getDeltaMovement().horizontalDistance();
+            helper.assertTrue(pig.getDeltaMovement().z > 0.0, "the gale pushed the pig the wrong way: " + pig.getDeltaMovement());
+        }
+        helper.assertTrue(speed[0] > 0.6, "the gale should push hard on solid ground: " + speed[0]);
+        helper.assertTrue(speed[1] < speed[0] * 0.5, "near a drop the push should be much weaker: " + speed[1] + " vs " + speed[0]);
+        helper.succeed();
+    }
+
+    /** The Champion's ground wave hits what stands in its ring once; the dash starts from range and ends in recovery. */
+    private static void championMoves(GameTestHelper helper) {
+        helper.getLevel().getServer().setDifficulty(Difficulty.NORMAL, true);
+        var level = helper.getLevel();
+        var champ = helper.spawn(ModEntities.CLOUD_FIGHTER_CHAMPION.get(), 2, 1, 2);
+        champ.setNoAi(true);
+        Pig near = toughPig(helper, 5, 1, 2);
+        int first = champ.waveRing(level, 3.0);
+        helper.assertTrue(first == 1 && near.getHealth() < 200.0F, "the wave did not hit the pig in its ring: " + first);
+        helper.assertTrue(champ.waveRing(level, 3.0) == 0, "the wave hit the same pig twice");
+        Pig far = toughPig(helper, 2, 1, 7);
+        helper.assertTrue(champ.waveRing(level, 1.0) == 0, "the wave hit something outside its ring");
+        // The dash, driven by its own AI from 5+ blocks away (neither can walk, so the distance stays 6).
+        near.discard();
+        far.discard();
+        Pig target = helper.spawn(EntityType.PIG, 2, 1, 8);
+        target.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.0);
+        target.getAttribute(Attributes.MAX_HEALTH).setBaseValue(200.0);
+        target.setHealth(200.0F);
+        champ.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.0);
+        champ.setNoAi(false);
+        champ.setTarget(target);
+        java.util.List<Integer> order = new java.util.ArrayList<>();
+        helper.succeedWhen(() -> {
+            int phase = champ.phase();
+            if (order.isEmpty() || order.get(order.size() - 1) != phase) {
+                order.add(phase);
+            }
+            int windup = order.indexOf(com.crazyalloy.revival.entity.CloudFighter.PHASE_DASH_WINDUP);
+            int dash = order.indexOf(com.crazyalloy.revival.entity.CloudFighter.PHASE_DASH);
+            int recover = order.lastIndexOf(com.crazyalloy.revival.entity.CloudFighter.PHASE_RECOVER);
+            helper.assertTrue(windup >= 0 && dash > windup && recover > dash, "champion phases so far: " + order);
+        });
+    }
+
+    /** Tame with bones, brush once for fiber, then the cords must grow back before the next brushing. */
+    private static void dogBrush(GameTestHelper helper) {
+        var dog = helper.spawn(ModEntities.CLOUD_DOG.get(), 4, 1, 4);
+        ServerPlayer player = survivalMockPlayer(helper);
+        player.snapTo(helper.absoluteVec(new Vec3(4.5, 1, 2.5)));
+        helper.assertTrue(dog.furLevel() == com.crazyalloy.revival.entity.CloudDog.FUR_FULL, "a new dog should have full cords");
+        // An untamed dog cannot be brushed.
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BRUSH));
+        dog.mobInteract(player, InteractionHand.MAIN_HAND);
+        helper.assertTrue(dog.furLevel() == com.crazyalloy.revival.entity.CloudDog.FUR_FULL, "an untamed dog was brushed");
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BONE, 64));
+        for (int i = 0; i < 60 && !dog.isTame(); i++) {
+            dog.mobInteract(player, InteractionHand.MAIN_HAND);
+        }
+        helper.assertTrue(dog.isTame() && dog.isOwnedBy(player), "60 bones did not tame the dog");
+        ItemStack brush = new ItemStack(Items.BRUSH);
+        player.setItemInHand(InteractionHand.MAIN_HAND, brush);
+        var first = dog.mobInteract(player, InteractionHand.MAIN_HAND);
+        helper.assertTrue(first.consumesAction(), "brushing the tamed dog did nothing: " + first);
+        helper.assertTrue(dog.furLevel() == 0, "the cords should be brushed off: " + dog.furLevel());
+        helper.assertTrue(player.getMainHandItem().getDamageValue() == 1, "the brush should lose one use");
+        var second = dog.mobInteract(player, InteractionHand.MAIN_HAND);
+        helper.assertFalse(second.consumesAction(), "the dog was brushed again before its cords grew back");
+        helper.succeedWhen(() -> {
+            helper.assertItemEntityPresent(ModItems.CLOUD_FIBER.get());
+            player.discard();
+        });
+    }
+
+    /** A tamed dog finds an Updraft Vent nearby, walks to the edge of its column (not into it) and barks. */
+    private static void dogShowsUpdraft(GameTestHelper helper) {
+        var level = helper.getLevel();
+        helper.setBlock(new BlockPos(7, 0, 7), ModBlocks.UPDRAFT_VENT.get());
+        BlockPos vent = helper.absolutePos(new BlockPos(7, 0, 7));
+        var dog = helper.spawn(ModEntities.CLOUD_DOG.get(), 1, 1, 1);
+        ServerPlayer player = survivalMockPlayer(helper);
+        player.snapTo(helper.absoluteVec(new Vec3(1.5, 1, 3.5)));
+        dog.tame(player);
+        helper.assertTrue(level.getPoiManager().getType(vent).map(h -> h.is(com.crazyalloy.revival.registry.ModPoiTypes.UPDRAFT.getKey())).orElse(false),
+                "the Updraft Vent is not a point of interest");
+        helper.assertTrue(dog.findUpdraft(level).map(vent::equals).orElse(false), "the dog does not find the vent");
+        Vec3 spot = com.crazyalloy.revival.entity.CloudDog.edgeSpot(dog, vent);
+        double fromCentre = spot.subtract(Vec3.atBottomCenterOf(vent)).horizontalDistance();
+        helper.assertTrue(fromCentre > com.crazyalloy.revival.block.entity.UpdraftBlockEntity.RADIUS + 0.5, "the dog's spot is inside the column: " + fromCentre);
+        // Its own goal: once it has barked at the vent, the vent counts as shown and is not found again.
+        helper.succeedWhen(() -> {
+            helper.assertTrue(dog.findUpdraft(level).isEmpty(), "the dog has not shown the vent yet (at " + dog.position() + ")");
+            helper.assertTrue(dog.position().distanceTo(Vec3.atBottomCenterOf(vent.above())) < 4.5, "the dog barked far from the vent");
+            helper.assertTrue(dog.getY() < vent.getY() + 2.0, "the dog was lifted by the updraft");
+            player.discard();
+        });
+    }
+
+    /** A pig in the column rises gradually and hovers near the top instead of flying off. */
+    private static void updraftLifts(GameTestHelper helper) {
+        var level = helper.getLevel();
+        helper.setBlock(new BlockPos(4, 1, 4), ModBlocks.UPDRAFT_VENT.get());
+        BlockPos vent = helper.absolutePos(new BlockPos(4, 1, 4));
+        var be = (com.crazyalloy.revival.block.entity.UpdraftBlockEntity) level.getBlockEntity(vent);
+        be.setHeight(8);
+        helper.assertTrue(be.reach() == 8, "the column should reach 8 blocks: " + be.reach());
+        Pig pig = helper.spawn(EntityType.PIG, 4, 2, 4);
+        pig.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.0); // keeps its physics (NoAI mobs do not move at all)
+        double[] firstRise = {Double.NaN};
+        helper.runAfterDelay(10, () -> {
+            firstRise[0] = pig.getY() - (vent.getY() + 1);
+            helper.assertTrue(firstRise[0] > 0.3 && firstRise[0] < 4.0, "the rise should be gradual, after 10 ticks: " + firstRise[0]);
+        });
+        helper.runAfterDelay(120, () -> {
+            double top = be.topY();
+            helper.assertTrue(pig.getY() > top - 2.0 && pig.getY() < top + 0.6, "the pig should hover just under the top (" + top + "), is at " + pig.getY());
+            helper.assertTrue(Math.abs(pig.getDeltaMovement().y) < 0.12, "the pig is not hovering: " + pig.getDeltaMovement());
+            helper.assertTrue(pig.fallDistance < 1.0, "fall distance builds up in the column: " + pig.fallDistance);
+            helper.succeed();
+        });
+    }
+
+    /** The node glows and sparks (charge 1-3) for 3 seconds before it strikes; only the strike hurts. */
+    private static void stormNode(GameTestHelper helper) {
+        var level = helper.getLevel();
+        helper.setBlock(new BlockPos(4, 1, 4), ModBlocks.STORM_NODE.get());
+        BlockPos pos = helper.absolutePos(new BlockPos(4, 1, 4));
+        var be = (com.crazyalloy.revival.block.entity.StormNodeBlockEntity) level.getBlockEntity(pos);
+        Pig pig = toughPig(helper, 5, 2, 4);
+        helper.setBlock(new BlockPos(5, 1, 4), net.minecraft.world.level.block.Blocks.STONE);
+        Pig outside = toughPig(helper, 4, 1, 8);
+        be.startCharging();
+        helper.runAfterDelay(5, () -> {
+            int charge = level.getBlockState(pos).getValue(com.crazyalloy.revival.block.StormNodeBlock.CHARGE);
+            helper.assertTrue(charge >= 1, "no warning glow while charging: charge " + charge);
+            helper.assertTrue(pig.getHealth() == 200.0F, "hurt before the strike");
+        });
+        helper.runAfterDelay(50, () -> {
+            helper.assertTrue(level.getBlockState(pos).getValue(com.crazyalloy.revival.block.StormNodeBlock.CHARGE) == 3, "not at full charge just before striking");
+            helper.assertTrue(pig.getHealth() == 200.0F, "hurt before the strike");
+        });
+        helper.runAfterDelay(70, () -> {
+            helper.assertTrue(pig.getHealth() < 200.0F, "the strike did not hurt the pig next to the node");
+            helper.assertTrue(outside.getHealth() == 200.0F, "the strike hurt a pig 4 blocks away");
+            helper.assertTrue(level.getBlockState(pos).getValue(com.crazyalloy.revival.block.StormNodeBlock.CHARGE) == 0, "the node should go quiet after striking");
+            helper.assertFalse(be.isCharging(), "still charging after the strike");
+            helper.succeed();
+        });
+    }
+
+    /** Outside the Cloud Dimension the condenser needs Cloud Blocks as vapour: idle, then working, then full; a bucket takes water. */
+    private static void condenserWater(GameTestHelper helper) {
+        var level = helper.getLevel();
+        int saved = com.crazyalloy.revival.config.RevivalConfig.CONDENSER_TICKS_PER_BUCKET.get();
+        com.crazyalloy.revival.config.RevivalConfig.CONDENSER_TICKS_PER_BUCKET.set(20);
+        helper.setBlock(new BlockPos(4, 1, 4), ModBlocks.CLOUD_CONDENSER.get());
+        BlockPos pos = helper.absolutePos(new BlockPos(4, 1, 4));
+        var block = com.crazyalloy.revival.block.CloudCondenserBlock.class;
+        ServerPlayer player = survivalMockPlayer(helper);
+        player.snapTo(helper.absoluteVec(new Vec3(4.5, 1, 2.5)));
+        var hit = new net.minecraft.world.phys.BlockHitResult(Vec3.atCenterOf(pos), net.minecraft.core.Direction.NORTH, pos, false);
+        helper.runAfterDelay(5, () -> {
+            helper.assertTrue(level.getBlockState(pos).getValue(com.crazyalloy.revival.block.CloudCondenserBlock.STATUS)
+                    == com.crazyalloy.revival.block.CloudCondenserBlock.Status.IDLE, "without vapour the condenser should be idle");
+            ItemStack clouds = new ItemStack(ModItems.CLOUD_BLOCK.get(), 8);
+            player.setItemInHand(InteractionHand.MAIN_HAND, clouds);
+            for (int i = 0; i < 6; i++) {
+                level.getBlockState(pos).useItemOn(player.getMainHandItem(), level, player, InteractionHand.MAIN_HAND, hit);
+            }
+            helper.assertTrue(player.getMainHandItem().getCount() == 8 - com.crazyalloy.revival.block.entity.CloudCondenserBlockEntity.MAX_VAPOR,
+                    "it should take at most " + com.crazyalloy.revival.block.entity.CloudCondenserBlockEntity.MAX_VAPOR + " Cloud Blocks, left " + player.getMainHandItem().getCount());
+        });
+        helper.runAfterDelay(10, () -> helper.assertTrue(level.getBlockState(pos).getValue(com.crazyalloy.revival.block.CloudCondenserBlock.STATUS)
+                == com.crazyalloy.revival.block.CloudCondenserBlock.Status.WORKING, "with vapour the condenser should be working"));
+        helper.runAfterDelay(80, () -> {
+            BlockState state = level.getBlockState(pos);
+            helper.assertTrue(state.getValue(com.crazyalloy.revival.block.CloudCondenserBlock.WATER) == 3, "3 buckets after 60+ ticks, has " + state.getValue(com.crazyalloy.revival.block.CloudCondenserBlock.WATER));
+            helper.assertTrue(state.getValue(com.crazyalloy.revival.block.CloudCondenserBlock.STATUS) == com.crazyalloy.revival.block.CloudCondenserBlock.Status.FULL, "should show full");
+            player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BUCKET));
+            state.useItemOn(player.getMainHandItem(), level, player, InteractionHand.MAIN_HAND, hit);
+            helper.assertTrue(player.getMainHandItem().is(Items.WATER_BUCKET), "the bucket was not filled: " + player.getMainHandItem());
+            helper.assertTrue(level.getBlockState(pos).getValue(com.crazyalloy.revival.block.CloudCondenserBlock.WATER) == 2, "taking a bucket should lower the water");
+            com.crazyalloy.revival.config.RevivalConfig.CONDENSER_TICKS_PER_BUCKET.set(saved);
+            player.discard();
+            helper.succeed();
+        });
+    }
+
+    private static void cushionAndBoots(GameTestHelper helper) {
+        var level = helper.getLevel();
+        Pig a = helper.spawn(EntityType.PIG, 2, 1, 2);
+        Pig b = helper.spawn(EntityType.PIG, 6, 1, 6);
+        BlockState cushion = ModBlocks.CLOUD_CUSHION.get().defaultBlockState();
+        cushion.getBlock().fallOn(level, cushion, a.blockPosition().below(), a, 20.0);
+        net.minecraft.world.level.block.Blocks.STONE.fallOn(level, net.minecraft.world.level.block.Blocks.STONE.defaultBlockState(), b.blockPosition().below(), b, 6.0);
+        float onCushion = a.getMaxHealth() - a.getHealth(), onStone = b.getMaxHealth() - b.getHealth();
+        helper.assertTrue(onStone > 0 && onCushion < onStone, "a 20-block fall on a Cloud Cushion should hurt less than 6 blocks on stone: " + onCushion + " vs " + onStone);
+        // Cloud-Lined Boots: a 12-block fall hurts much less, and the boots wear a little.
+        var plain = helper.spawn(EntityType.ZOMBIE, 2, 1, 6);
+        var booted = helper.spawn(EntityType.ZOMBIE, 6, 1, 2);
+        plain.setNoAi(true);
+        booted.setNoAi(true);
+        booted.setItemSlot(EquipmentSlot.FEET, new ItemStack(ModItems.CLOUD_LINED_BOOTS.get()));
+        plain.causeFallDamage(12.0, 1.0F, level.damageSources().fall());
+        booted.causeFallDamage(12.0, 1.0F, level.damageSources().fall());
+        float lostPlain = plain.getMaxHealth() - plain.getHealth(), lostBooted = booted.getMaxHealth() - booted.getHealth();
+        helper.assertTrue(lostPlain > 0 && lostBooted < lostPlain * 0.5F, "the boots should take most of the fall: " + lostBooted + " vs " + lostPlain);
+        helper.assertTrue(booted.getItemBySlot(EquipmentSlot.FEET).getDamageValue() == 1, "the boots should lose one use per softened fall");
+        helper.succeed();
+    }
+
+    private static ItemStack craft(GameTestHelper helper, int w, int h, net.minecraft.world.item.Item... grid) {
+        var level = helper.getLevel();
+        var items = java.util.Arrays.stream(grid).map(i -> i == null ? ItemStack.EMPTY : new ItemStack(i)).toList();
+        var input = net.minecraft.world.item.crafting.CraftingInput.of(w, h, items);
+        return level.getServer().getRecipeManager().getRecipeFor(net.minecraft.world.item.crafting.RecipeType.CRAFTING, input, level)
+                .map(r -> r.value().assemble(input)).orElse(ItemStack.EMPTY);
+    }
+
+    private static void cloudPart2Recipes(GameTestHelper helper) {
+        var F = ModItems.CLOUD_FIBER.get();
+        ItemStack cushion = craft(helper, 2, 2, F, F, F, F);
+        helper.assertTrue(cushion.is(ModItems.CLOUD_CUSHION.get()), "4 Cloud Fiber should make a Cloud Cushion: " + cushion);
+        ItemStack carpet = craft(helper, 2, 1, ModItems.CLOUD_CUSHION.get(), ModItems.CLOUD_CUSHION.get());
+        helper.assertTrue(carpet.is(ModItems.CLOUD_CARPET.get()) && carpet.getCount() == 3, "2 cushions should make 3 Cloud Carpet: " + carpet);
+        var I = ModItems.COBALT_INGOT.get();
+        ItemStack boots = craft(helper, 3, 3, null, F, null, F, Items.IRON_BOOTS, F, I, F, I);
+        helper.assertTrue(boots.is(ModItems.CLOUD_LINED_BOOTS.get()), "Cloud-Lined Boots recipe failed: " + boots);
+        ItemStack condenser = craft(helper, 3, 3, I, ModItems.STORM_SHARD.get(), I, Items.GLASS, ModItems.CLOUD_BLOCK.get(), Items.GLASS, I, Items.BUCKET, I);
+        helper.assertTrue(condenser.is(ModItems.CLOUD_CONDENSER.get()), "Cloud Condenser recipe failed: " + condenser);
+        var K = ModItems.CLOUD_BLOCK.get();
+        ItemStack vent = craft(helper, 3, 3, null, K, null, K, ModItems.GALE_CORE.get(), K, null, K, null);
+        helper.assertTrue(vent.is(ModItems.UPDRAFT_VENT.get()), "Updraft Vent recipe failed: " + vent);
+        // The Champion always drops its Gale Core.
+        helper.getLevel().getServer().setDifficulty(Difficulty.NORMAL, true);
+        var champ = helper.spawn(ModEntities.CLOUD_FIGHTER_CHAMPION.get(), 4, 1, 4);
+        champ.setNoAi(true);
+        var tables = helper.getLevel().getServer().reloadableRegistries();
+        var table = tables.getLootTable(champ.getLootTable().orElseThrow());
+        for (int i = 0; i < 5; i++) {
+            var params = new net.minecraft.world.level.storage.loot.LootParams.Builder(helper.getLevel())
+                    .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.THIS_ENTITY, champ)
+                    .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.ORIGIN, champ.position())
+                    .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.DAMAGE_SOURCE, helper.getLevel().damageSources().generic())
+                    .create(net.minecraft.world.level.storage.loot.parameters.LootContextParamSets.ENTITY);
+            long cores = table.getRandomItems(params).stream().filter(st -> st.is(ModItems.GALE_CORE.get())).mapToInt(ItemStack::getCount).sum();
+            helper.assertTrue(cores == 1, "the Champion should drop exactly one Gale Core, roll " + i + " had " + cores);
+        }
+        champ.discard();
+        var enchanted = ModItems.ENCHANTED_TAB_ORDER.stream().map(d -> (net.minecraft.world.item.Item) d.get()).toList();
+        for (var item : List.of(F, ModItems.CLOUD_CONDENSER.get(), ModItems.UPDRAFT_VENT.get(), ModItems.CLOUD_DOG_SPAWN_EGG.get(), ModItems.GALE_CORE.get())) {
+            helper.assertTrue(enchanted.contains(item), item + " is missing from the Enchanted tab");
+        }
+        helper.succeed();
+    }
+
+    /** Arena templates: fighters inside, a reward chest at the back, the entrance pillars at the front. */
+    private static void arenaTemplates(GameTestHelper helper) {
+        helper.getLevel().getServer().setDifficulty(Difficulty.NORMAL, true);
+        var level = helper.getLevel();
+        String[] names = {"cloud_arena", "champion_arena"};
+        for (int i = 0; i < 2; i++) {
+            BlockPos where = helper.absolutePos(new BlockPos(0, 160 + i * 30, 0));
+            var found = placeTemplate(helper, names[i], where);
+            long fighters = found.stream().filter(e -> e.getType() == ModEntities.CLOUD_FIGHTER.get()).count();
+            long champs = found.stream().filter(e -> e.getType() == ModEntities.CLOUD_FIGHTER_CHAMPION.get()).count();
+            if (i == 0) {
+                helper.assertTrue(fighters == 2 && champs == 0, "cloud_arena should hold 2 fighters: " + fighters + "/" + champs);
+            } else {
+                helper.assertTrue(champs == 1 && fighters == 0, "champion_arena should hold 1 champion: " + fighters + "/" + champs);
+            }
+            var size = level.getStructureManager().get(CrazyAlloyRevival.id(names[i])).orElseThrow().getSize();
+            int chests = 0, chestZ = -1;
+            for (BlockPos p : BlockPos.betweenClosed(where, where.offset(size.getX() - 1, size.getY() - 1, size.getZ() - 1))) {
+                if (level.getBlockEntity(p) instanceof net.minecraft.world.level.block.entity.ChestBlockEntity chest
+                        && chest.getLootTable() != null && chest.getLootTable().identifier().equals(CrazyAlloyRevival.id("chests/" + names[i]))) {
+                    chests++;
+                    chestZ = p.getZ() - where.getZ();
+                }
+            }
+            helper.assertTrue(chests == 1, names[i] + " should have one reward chest, has " + chests);
+            helper.assertTrue(chestZ > size.getZ() * 3 / 4, names[i] + ": the reward niche should be at the back, chest z " + chestZ);
+            found.forEach(net.minecraft.world.entity.Entity::discard);
         }
         helper.succeed();
     }

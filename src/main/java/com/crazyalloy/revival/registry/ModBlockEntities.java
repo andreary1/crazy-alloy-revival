@@ -24,6 +24,12 @@ public final class ModBlockEntities {
     /** 0.9.0: grows a Giant Beanstalk from its root, one layer at a time. */
     public static final Supplier<BlockEntityType<com.crazyalloy.revival.block.entity.GiantBeanstalkBlockEntity>> GIANT_BEANSTALK = BLOCK_ENTITIES.register("giant_beanstalk",
             () -> new BlockEntityType<>(com.crazyalloy.revival.block.entity.GiantBeanstalkBlockEntity::new, ModBlocks.GIANT_BEANSTALK_ROOT.get()));
+    public static final Supplier<BlockEntityType<com.crazyalloy.revival.block.entity.UpdraftBlockEntity>> UPDRAFT = BLOCK_ENTITIES.register("updraft",
+            () -> new BlockEntityType<>(com.crazyalloy.revival.block.entity.UpdraftBlockEntity::new, ModBlocks.UPDRAFT_VENT.get()));
+    public static final Supplier<BlockEntityType<com.crazyalloy.revival.block.entity.StormNodeBlockEntity>> STORM_NODE = BLOCK_ENTITIES.register("storm_node",
+            () -> new BlockEntityType<>(com.crazyalloy.revival.block.entity.StormNodeBlockEntity::new, ModBlocks.STORM_NODE.get()));
+    public static final Supplier<BlockEntityType<com.crazyalloy.revival.block.entity.CloudCondenserBlockEntity>> CLOUD_CONDENSER = BLOCK_ENTITIES.register("cloud_condenser",
+            () -> new BlockEntityType<>(com.crazyalloy.revival.block.entity.CloudCondenserBlockEntity::new, ModBlocks.CLOUD_CONDENSER.get()));
 
     private ModBlockEntities() {}
 }

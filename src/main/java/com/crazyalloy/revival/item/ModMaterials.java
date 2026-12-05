@@ -40,6 +40,21 @@ public final class ModMaterials {
         map.put(ArmorType.BODY, 6);
     }), 18, SoundEvents.ARMOR_EQUIP_IRON, 1.0F, 0.0F, ModTags.Items.TOURMALINE_REPAIR, TOURMALINE_ASSET);
 
+    public static final ResourceKey<EquipmentAsset> CLOUD_LINED_ASSET =
+            ResourceKey.create(EquipmentAssets.ROOT_ID, CrazyAlloyRevival.id("cloud_lined"));
+
+    /**
+     * Cloud-Lined Boots (0.9.0): iron boots lined with Cloud Fiber and braced with Cobalt. Armor like iron boots (2), a
+     * little less durable (factor 13); the lining softens falls (see CommonEvents#onLivingFall). Repaired with Cloud Fiber.
+     */
+    public static final ArmorMaterial CLOUD_LINED_ARMOR = new ArmorMaterial(13, Util.make(new EnumMap<>(ArmorType.class), map -> {
+        map.put(ArmorType.BOOTS, 2);
+        map.put(ArmorType.LEGGINGS, 5);
+        map.put(ArmorType.CHESTPLATE, 6);
+        map.put(ArmorType.HELMET, 2);
+        map.put(ArmorType.BODY, 5);
+    }), 12, SoundEvents.ARMOR_EQUIP_LEATHER, 0.0F, 0.0F, ModTags.Items.CLOUD_FIBER_REPAIR, CLOUD_LINED_ASSET);
+
     /** Brown Sugar Sword: brittle (110 uses, like the original) but hits hard enough to knock enemies back. */
     public static final ToolMaterial BROWN_SUGAR_TOOL = new ToolMaterial(
             BlockTags.INCORRECT_FOR_WOODEN_TOOL, 110, 4.0F, 1.0F, 10, ModTags.Items.BROWN_SUGAR_REPAIR);

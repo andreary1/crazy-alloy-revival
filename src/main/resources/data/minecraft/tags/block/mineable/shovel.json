@@ -15,6 +15,9 @@
     "crazyalloy_revival:mint_ice_cream_block",
     "crazyalloy_revival:mystic_dirt",
     "crazyalloy_revival:mystic_grass_block",
-    "crazyalloy_revival:cloud_block"
+    "crazyalloy_revival:cloud_block",
+    "crazyalloy_revival:charged_cloud",
+    "crazyalloy_revival:storm_node",
+    "crazyalloy_revival:updraft_vent"
   ]
 }

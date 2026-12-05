@@ -18,5 +18,9 @@ public final class ModPoiTypes {
     public static final DeferredHolder<PoiType, PoiType> CLOUD_TELEPORT = POI_TYPES.register("cloud_teleport",
             () -> new PoiType(ImmutableSet.copyOf(ModBlocks.CLOUD_TELEPORT.get().getStateDefinition().getPossibleStates()), 0, 1));
 
+    /** 0.9.0: lets the Cloud Dog find updrafts. */
+    public static final DeferredHolder<PoiType, PoiType> UPDRAFT = POI_TYPES.register("updraft",
+            () -> new PoiType(ImmutableSet.copyOf(ModBlocks.UPDRAFT_VENT.get().getStateDefinition().getPossibleStates()), 0, 1));
+
     private ModPoiTypes() {}
 }

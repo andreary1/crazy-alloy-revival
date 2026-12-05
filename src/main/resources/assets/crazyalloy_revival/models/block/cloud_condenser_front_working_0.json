@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "crazyalloy_revival:block/cloud_condenser_top",
+    "front": "crazyalloy_revival:block/cloud_condenser_front_working_0",
+    "side": "crazyalloy_revival:block/cloud_condenser_side"
+  }
+}

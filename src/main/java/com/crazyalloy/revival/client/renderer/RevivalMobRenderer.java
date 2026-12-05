@@ -55,13 +55,25 @@ public class RevivalMobRenderer<T extends Mob, M extends EntityModel<RevivalRend
         state.offHandSwing = entity.swingingArm == InteractionHand.OFF_HAND;
         state.aggressive = entity.isAggressive();
         state.onGround = entity.onGround();
-        state.variant = entity instanceof FlavoredMob flavored ? flavored.flavor().ordinal() : 0;
+        state.variant = entity instanceof FlavoredMob flavored ? flavored.flavor().ordinal()
+                : entity instanceof com.crazyalloy.revival.entity.VariantMob v ? v.textureVariant() : 0;
         if (entity instanceof AnimatedMob animated) {
             state.actionA.copyFrom(animated.actionA());
             state.actionB.copyFrom(animated.actionB());
+            state.actionC.copyFrom(animated.actionC());
+            state.extra = animated.extra(partialTick);
+            state.sitting = animated.sitting();
+            state.phase = animated.phase();
+            state.tint = animated.tint(partialTick);
             state.stance = animated.stance(partialTick);
             state.roll = animated.roll(partialTick);
         }
+    }
+
+    /** Darkens the whole model while a Cloud Fighter charges its gale punch. */
+    @Override
+    protected int getModelTint(RevivalRenderState state) {
+        return state.tint;
     }
 
     @Override
