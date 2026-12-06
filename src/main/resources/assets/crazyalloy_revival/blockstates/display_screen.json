@@ -1,0 +1,484 @@
+{
+  "variants": {
+    "facing=north,mode=off,part=0": {
+      "model": "crazyalloy_revival:block/display_screen_off_0"
+    },
+    "facing=east,mode=off,part=0": {
+      "model": "crazyalloy_revival:block/display_screen_off_0",
+      "y": 90
+    },
+    "facing=south,mode=off,part=0": {
+      "model": "crazyalloy_revival:block/display_screen_off_0",
+      "y": 180
+    },
+    "facing=west,mode=off,part=0": {
+      "model": "crazyalloy_revival:block/display_screen_off_0",
+      "y": 270
+    },
+    "facing=north,mode=off,part=1": {
+      "model": "crazyalloy_revival:block/display_screen_off_1"
+    },
+    "facing=east,mode=off,part=1": {
+      "model": "crazyalloy_revival:block/display_screen_off_1",
+      "y": 90
+    },
+    "facing=south,mode=off,part=1": {
+      "model": "crazyalloy_revival:block/display_screen_off_1",
+      "y": 180
+    },
+    "facing=west,mode=off,part=1": {
+      "model": "crazyalloy_revival:block/display_screen_off_1",
+      "y": 270
+    },
+    "facing=north,mode=off,part=2": {
+      "model": "crazyalloy_revival:block/display_screen_off_2"
+    },
+    "facing=east,mode=off,part=2": {
+      "model": "crazyalloy_revival:block/display_screen_off_2",
+      "y": 90
+    },
+    "facing=south,mode=off,part=2": {
+      "model": "crazyalloy_revival:block/display_screen_off_2",
+      "y": 180
+    },
+    "facing=west,mode=off,part=2": {
+      "model": "crazyalloy_revival:block/display_screen_off_2",
+      "y": 270
+    },
+    "facing=north,mode=off,part=3": {
+      "model": "crazyalloy_revival:block/display_screen_off_3"
+    },
+    "facing=east,mode=off,part=3": {
+      "model": "crazyalloy_revival:block/display_screen_off_3",
+      "y": 90
+    },
+    "facing=south,mode=off,part=3": {
+      "model": "crazyalloy_revival:block/display_screen_off_3",
+      "y": 180
+    },
+    "facing=west,mode=off,part=3": {
+      "model": "crazyalloy_revival:block/display_screen_off_3",
+      "y": 270
+    },
+    "facing=north,mode=off,part=4": {
+      "model": "crazyalloy_revival:block/display_screen_off_4"
+    },
+    "facing=east,mode=off,part=4": {
+      "model": "crazyalloy_revival:block/display_screen_off_4",
+      "y": 90
+    },
+    "facing=south,mode=off,part=4": {
+      "model": "crazyalloy_revival:block/display_screen_off_4",
+      "y": 180
+    },
+    "facing=west,mode=off,part=4": {
+      "model": "crazyalloy_revival:block/display_screen_off_4",
+      "y": 270
+    },
+    "facing=north,mode=off,part=5": {
+      "model": "crazyalloy_revival:block/display_screen_off_5"
+    },
+    "facing=east,mode=off,part=5": {
+      "model": "crazyalloy_revival:block/display_screen_off_5",
+      "y": 90
+    },
+    "facing=south,mode=off,part=5": {
+      "model": "crazyalloy_revival:block/display_screen_off_5",
+      "y": 180
+    },
+    "facing=west,mode=off,part=5": {
+      "model": "crazyalloy_revival:block/display_screen_off_5",
+      "y": 270
+    },
+    "facing=north,mode=off,part=6": {
+      "model": "crazyalloy_revival:block/display_screen_off_6"
+    },
+    "facing=east,mode=off,part=6": {
+      "model": "crazyalloy_revival:block/display_screen_off_6",
+      "y": 90
+    },
+    "facing=south,mode=off,part=6": {
+      "model": "crazyalloy_revival:block/display_screen_off_6",
+      "y": 180
+    },
+    "facing=west,mode=off,part=6": {
+      "model": "crazyalloy_revival:block/display_screen_off_6",
+      "y": 270
+    },
+    "facing=north,mode=off,part=7": {
+      "model": "crazyalloy_revival:block/display_screen_off_7"
+    },
+    "facing=east,mode=off,part=7": {
+      "model": "crazyalloy_revival:block/display_screen_off_7",
+      "y": 90
+    },
+    "facing=south,mode=off,part=7": {
+      "model": "crazyalloy_revival:block/display_screen_off_7",
+      "y": 180
+    },
+    "facing=west,mode=off,part=7": {
+      "model": "crazyalloy_revival:block/display_screen_off_7",
+      "y": 270
+    },
+    "facing=north,mode=glitch,part=0": {
+      "model": "crazyalloy_revival:block/display_screen_glitch_0"
+    },
+    "facing=east,mode=glitch,part=0": {
+      "model": "crazyalloy_revival:block/display_screen_glitch_0",
+      "y": 90
+    },
+    "facing=south,mode=glitch,part=0": {
+      "model": "crazyalloy_revival:block/display_screen_glitch_0",
+      "y": 180
+    },
+    "facing=west,mode=glitch,part=0": {
+      "model": "crazyalloy_revival:block/display_screen_glitch_0",
+      "y": 270
+    },
+    "facing=north,mode=glitch,part=1": {
+      "model": "crazyalloy_revival:block/display_screen_glitch_1"
+    },
+    "facing=east,mode=glitch,part=1": {
+      "model": "crazyalloy_revival:block/display_screen_glitch_1",
+      "y": 90
+    },
+    "facing=south,mode=glitch,part=1": {
+      "model": "crazyalloy_revival:block/display_screen_glitch_1",
+      "y": 180
+    },
+    "facing=west,mode=glitch,part=1": {
+      "model": "crazyalloy_revival:block/display_screen_glitch_1",
+      "y": 270
+    },
+    "facing=north,mode=glitch,part=2": {
+      "model": "crazyalloy_revival:block/display_screen_glitch_2"
+    },
+    "facing=east,mode=glitch,part=2": {
+      "model": "crazyalloy_revival:block/display_screen_glitch_2",
+      "y": 90
+    },
+    "facing=south,mode=glitch,part=2": {
+      "model": "crazyalloy_revival:block/display_screen_glitch_2",
+      "y": 180
+    },
+    "facing=west,mode=glitch,part=2": {
+      "model": "crazyalloy_revival:block/display_screen_glitch_2",
+      "y": 270
+    },
+    "facing=north,mode=glitch,part=3": {
+      "model": "crazyalloy_revival:block/display_screen_glitch_3"
+    },
+    "facing=east,mode=glitch,part=3": {
+      "model": "crazyalloy_revival:block/display_screen_glitch_3",
+      "y": 90
+    },
+    "facing=south,mode=glitch,part=3": {
+      "model": "crazyalloy_revival:block/display_screen_glitch_3",
+      "y": 180
+    },
+    "facing=west,mode=glitch,part=3": {
+      "model": "crazyalloy_revival:block/display_screen_glitch_3",
+      "y": 270
+    },
+    "facing=north,mode=glitch,part=4": {
+      "model": "crazyalloy_revival:block/display_screen_glitch_4"
+    },
+    "facing=east,mode=glitch,part=4": {
+      "model": "crazyalloy_revival:block/display_screen_glitch_4",
+      "y": 90
+    },
+    "facing=south,mode=glitch,part=4": {
+      "model": "crazyalloy_revival:block/display_screen_glitch_4",
+      "y": 180
+    },
+    "facing=west,mode=glitch,part=4": {
+      "model": "crazyalloy_revival:block/display_screen_glitch_4",
+      "y": 270
+    },
+    "facing=north,mode=glitch,part=5": {
+      "model": "crazyalloy_revival:block/display_screen_glitch_5"
+    },
+    "facing=east,mode=glitch,part=5": {
+      "model": "crazyalloy_revival:block/display_screen_glitch_5",
+      "y": 90
+    },
+    "facing=south,mode=glitch,part=5": {
+      "model": "crazyalloy_revival:block/display_screen_glitch_5",
+      "y": 180
+    },
+    "facing=west,mode=glitch,part=5": {
+      "model": "crazyalloy_revival:block/display_screen_glitch_5",
+      "y": 270
+    },
+    "facing=north,mode=glitch,part=6": {
+      "model": "crazyalloy_revival:block/display_screen_glitch_6"
+    },
+    "facing=east,mode=glitch,part=6": {
+      "model": "crazyalloy_revival:block/display_screen_glitch_6",
+      "y": 90
+    },
+    "facing=south,mode=glitch,part=6": {
+      "model": "crazyalloy_revival:block/display_screen_glitch_6",
+      "y": 180
+    },
+    "facing=west,mode=glitch,part=6": {
+      "model": "crazyalloy_revival:block/display_screen_glitch_6",
+      "y": 270
+    },
+    "facing=north,mode=glitch,part=7": {
+      "model": "crazyalloy_revival:block/display_screen_glitch_7"
+    },
+    "facing=east,mode=glitch,part=7": {
+      "model": "crazyalloy_revival:block/display_screen_glitch_7",
+      "y": 90
+    },
+    "facing=south,mode=glitch,part=7": {
+      "model": "crazyalloy_revival:block/display_screen_glitch_7",
+      "y": 180
+    },
+    "facing=west,mode=glitch,part=7": {
+      "model": "crazyalloy_revival:block/display_screen_glitch_7",
+      "y": 270
+    },
+    "facing=north,mode=aero,part=0": {
+      "model": "crazyalloy_revival:block/display_screen_aero_0"
+    },
+    "facing=east,mode=aero,part=0": {
+      "model": "crazyalloy_revival:block/display_screen_aero_0",
+      "y": 90
+    },
+    "facing=south,mode=aero,part=0": {
+      "model": "crazyalloy_revival:block/display_screen_aero_0",
+      "y": 180
+    },
+    "facing=west,mode=aero,part=0": {
+      "model": "crazyalloy_revival:block/display_screen_aero_0",
+      "y": 270
+    },
+    "facing=north,mode=aero,part=1": {
+      "model": "crazyalloy_revival:block/display_screen_aero_1"
+    },
+    "facing=east,mode=aero,part=1": {
+      "model": "crazyalloy_revival:block/display_screen_aero_1",
+      "y": 90
+    },
+    "facing=south,mode=aero,part=1": {
+      "model": "crazyalloy_revival:block/display_screen_aero_1",
+      "y": 180
+    },
+    "facing=west,mode=aero,part=1": {
+      "model": "crazyalloy_revival:block/display_screen_aero_1",
+      "y": 270
+    },
+    "facing=north,mode=aero,part=2": {
+      "model": "crazyalloy_revival:block/display_screen_aero_2"
+    },
+    "facing=east,mode=aero,part=2": {
+      "model": "crazyalloy_revival:block/display_screen_aero_2",
+      "y": 90
+    },
+    "facing=south,mode=aero,part=2": {
+      "model": "crazyalloy_revival:block/display_screen_aero_2",
+      "y": 180
+    },
+    "facing=west,mode=aero,part=2": {
+      "model": "crazyalloy_revival:block/display_screen_aero_2",
+      "y": 270
+    },
+    "facing=north,mode=aero,part=3": {
+      "model": "crazyalloy_revival:block/display_screen_aero_3"
+    },
+    "facing=east,mode=aero,part=3": {
+      "model": "crazyalloy_revival:block/display_screen_aero_3",
+      "y": 90
+    },
+    "facing=south,mode=aero,part=3": {
+      "model": "crazyalloy_revival:block/display_screen_aero_3",
+      "y": 180
+    },
+    "facing=west,mode=aero,part=3": {
+      "model": "crazyalloy_revival:block/display_screen_aero_3",
+      "y": 270
+    },
+    "facing=north,mode=aero,part=4": {
+      "model": "crazyalloy_revival:block/display_screen_aero_4"
+    },
+    "facing=east,mode=aero,part=4": {
+      "model": "crazyalloy_revival:block/display_screen_aero_4",
+      "y": 90
+    },
+    "facing=south,mode=aero,part=4": {
+      "model": "crazyalloy_revival:block/display_screen_aero_4",
+      "y": 180
+    },
+    "facing=west,mode=aero,part=4": {
+      "model": "crazyalloy_revival:block/display_screen_aero_4",
+      "y": 270
+    },
+    "facing=north,mode=aero,part=5": {
+      "model": "crazyalloy_revival:block/display_screen_aero_5"
+    },
+    "facing=east,mode=aero,part=5": {
+      "model": "crazyalloy_revival:block/display_screen_aero_5",
+      "y": 90
+    },
+    "facing=south,mode=aero,part=5": {
+      "model": "crazyalloy_revival:block/display_screen_aero_5",
+      "y": 180
+    },
+    "facing=west,mode=aero,part=5": {
+      "model": "crazyalloy_revival:block/display_screen_aero_5",
+      "y": 270
+    },
+    "facing=north,mode=aero,part=6": {
+      "model": "crazyalloy_revival:block/display_screen_aero_6"
+    },
+    "facing=east,mode=aero,part=6": {
+      "model": "crazyalloy_revival:block/display_screen_aero_6",
+      "y": 90
+    },
+    "facing=south,mode=aero,part=6": {
+      "model": "crazyalloy_revival:block/display_screen_aero_6",
+      "y": 180
+    },
+    "facing=west,mode=aero,part=6": {
+      "model": "crazyalloy_revival:block/display_screen_aero_6",
+      "y": 270
+    },
+    "facing=north,mode=aero,part=7": {
+      "model": "crazyalloy_revival:block/display_screen_aero_7"
+    },
+    "facing=east,mode=aero,part=7": {
+      "model": "crazyalloy_revival:block/display_screen_aero_7",
+      "y": 90
+    },
+    "facing=south,mode=aero,part=7": {
+      "model": "crazyalloy_revival:block/display_screen_aero_7",
+      "y": 180
+    },
+    "facing=west,mode=aero,part=7": {
+      "model": "crazyalloy_revival:block/display_screen_aero_7",
+      "y": 270
+    },
+    "facing=north,mode=link,part=0": {
+      "model": "crazyalloy_revival:block/display_screen_link_0"
+    },
+    "facing=east,mode=link,part=0": {
+      "model": "crazyalloy_revival:block/display_screen_link_0",
+      "y": 90
+    },
+    "facing=south,mode=link,part=0": {
+      "model": "crazyalloy_revival:block/display_screen_link_0",
+      "y": 180
+    },
+    "facing=west,mode=link,part=0": {
+      "model": "crazyalloy_revival:block/display_screen_link_0",
+      "y": 270
+    },
+    "facing=north,mode=link,part=1": {
+      "model": "crazyalloy_revival:block/display_screen_link_1"
+    },
+    "facing=east,mode=link,part=1": {
+      "model": "crazyalloy_revival:block/display_screen_link_1",
+      "y": 90
+    },
+    "facing=south,mode=link,part=1": {
+      "model": "crazyalloy_revival:block/display_screen_link_1",
+      "y": 180
+    },
+    "facing=west,mode=link,part=1": {
+      "model": "crazyalloy_revival:block/display_screen_link_1",
+      "y": 270
+    },
+    "facing=north,mode=link,part=2": {
+      "model": "crazyalloy_revival:block/display_screen_link_2"
+    },
+    "facing=east,mode=link,part=2": {
+      "model": "crazyalloy_revival:block/display_screen_link_2",
+      "y": 90
+    },
+    "facing=south,mode=link,part=2": {
+      "model": "crazyalloy_revival:block/display_screen_link_2",
+      "y": 180
+    },
+    "facing=west,mode=link,part=2": {
+      "model": "crazyalloy_revival:block/display_screen_link_2",
+      "y": 270
+    },
+    "facing=north,mode=link,part=3": {
+      "model": "crazyalloy_revival:block/display_screen_link_3"
+    },
+    "facing=east,mode=link,part=3": {
+      "model": "crazyalloy_revival:block/display_screen_link_3",
+      "y": 90
+    },
+    "facing=south,mode=link,part=3": {
+      "model": "crazyalloy_revival:block/display_screen_link_3",
+      "y": 180
+    },
+    "facing=west,mode=link,part=3": {
+      "model": "crazyalloy_revival:block/display_screen_link_3",
+      "y": 270
+    },
+    "facing=north,mode=link,part=4": {
+      "model": "crazyalloy_revival:block/display_screen_link_4"
+    },
+    "facing=east,mode=link,part=4": {
+      "model": "crazyalloy_revival:block/display_screen_link_4",
+      "y": 90
+    },
+    "facing=south,mode=link,part=4": {
+      "model": "crazyalloy_revival:block/display_screen_link_4",
+      "y": 180
+    },
+    "facing=west,mode=link,part=4": {
+      "model": "crazyalloy_revival:block/display_screen_link_4",
+      "y": 270
+    },
+    "facing=north,mode=link,part=5": {
+      "model": "crazyalloy_revival:block/display_screen_link_5"
+    },
+    "facing=east,mode=link,part=5": {
+      "model": "crazyalloy_revival:block/display_screen_link_5",
+      "y": 90
+    },
+    "facing=south,mode=link,part=5": {
+      "model": "crazyalloy_revival:block/display_screen_link_5",
+      "y": 180
+    },
+    "facing=west,mode=link,part=5": {
+      "model": "crazyalloy_revival:block/display_screen_link_5",
+      "y": 270
+    },
+    "facing=north,mode=link,part=6": {
+      "model": "crazyalloy_revival:block/display_screen_link_6"
+    },
+    "facing=east,mode=link,part=6": {
+      "model": "crazyalloy_revival:block/display_screen_link_6",
+      "y": 90
+    },
+    "facing=south,mode=link,part=6": {
+      "model": "crazyalloy_revival:block/display_screen_link_6",
+      "y": 180
+    },
+    "facing=west,mode=link,part=6": {
+      "model": "crazyalloy_revival:block/display_screen_link_6",
+      "y": 270
+    },
+    "facing=north,mode=link,part=7": {
+      "model": "crazyalloy_revival:block/display_screen_link_7"
+    },
+    "facing=east,mode=link,part=7": {
+      "model": "crazyalloy_revival:block/display_screen_link_7",
+      "y": 90
+    },
+    "facing=south,mode=link,part=7": {
+      "model": "crazyalloy_revival:block/display_screen_link_7",
+      "y": 180
+    },
+    "facing=west,mode=link,part=7": {
+      "model": "crazyalloy_revival:block/display_screen_link_7",
+      "y": 270
+    }
+  }
+}

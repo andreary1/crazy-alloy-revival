@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "S": "crazyalloy_revival:scrap_metal"
+  },
+  "pattern": [
+    "S S",
+    " S ",
+    "S S"
+  ],
+  "result": {
+    "id": "crazyalloy_revival:metal_grating",
+    "count": 4
+  }
+}

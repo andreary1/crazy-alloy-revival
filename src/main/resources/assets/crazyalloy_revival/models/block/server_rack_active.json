@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable_with_bottom",
+  "textures": {
+    "front": "crazyalloy_revival:block/server_rack_front_active",
+    "side": "crazyalloy_revival:block/server_rack_side",
+    "top": "crazyalloy_revival:block/server_rack_top",
+    "bottom": "crazyalloy_revival:block/server_rack_top"
+  }
+}

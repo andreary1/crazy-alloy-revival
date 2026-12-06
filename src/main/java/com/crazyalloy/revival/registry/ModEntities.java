@@ -160,6 +160,10 @@ public final class ModEntities {
             "security_drone", com.crazyalloy.revival.entity.tech.SecurityDrone::new, MobCategory.MONSTER, b -> b.sized(0.8F, 0.55F).eyeHeight(0.2F).clientTrackingRange(10));
     public static final DeferredHolder<EntityType<?>, EntityType<com.crazyalloy.revival.entity.tech.ScrapCrab>> SCRAP_CRAB = ENTITIES.registerEntityType(
             "scrap_crab", com.crazyalloy.revival.entity.tech.ScrapCrab::new, MobCategory.CREATURE, b -> b.sized(0.85F, 0.7F).eyeHeight(0.5F).clientTrackingRange(10));
+    public static final DeferredHolder<EntityType<?>, EntityType<com.crazyalloy.revival.entity.tech.CableWorm>> CABLE_WORM = ENTITIES.registerEntityType(
+            "cable_worm", com.crazyalloy.revival.entity.tech.CableWorm::new, MobCategory.MONSTER, b -> b.sized(0.7F, 0.5F).eyeHeight(0.3F).clientTrackingRange(10));
+    public static final DeferredHolder<EntityType<?>, EntityType<com.crazyalloy.revival.entity.tech.ScrapCompactor>> SCRAP_COMPACTOR = ENTITIES.registerEntityType(
+            "scrap_compactor", com.crazyalloy.revival.entity.tech.ScrapCompactor::new, MobCategory.MONSTER, b -> b.sized(1.5F, 1.7F).eyeHeight(1.3F).clientTrackingRange(10));
     public static final DeferredHolder<EntityType<?>, EntityType<com.crazyalloy.revival.entity.projectile.EnergyPulse>> ENERGY_PULSE = ENTITIES.registerEntityType(
             "energy_pulse", com.crazyalloy.revival.entity.projectile.EnergyPulse::new, MobCategory.MISC, b -> b.noLootTable().sized(0.3F, 0.3F).clientTrackingRange(6).updateInterval(2));
 

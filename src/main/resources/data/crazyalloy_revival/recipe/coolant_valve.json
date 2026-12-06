@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "W": "minecraft:iron_ingot",
+    "C": "minecraft:copper_ingot",
+    "P": "minecraft:bucket",
+    "S": "crazyalloy_revival:scrap_metal"
+  },
+  "pattern": [
+    " W ",
+    "CPC",
+    " S "
+  ],
+  "result": {
+    "id": "crazyalloy_revival:coolant_valve",
+    "count": 1
+  }
+}

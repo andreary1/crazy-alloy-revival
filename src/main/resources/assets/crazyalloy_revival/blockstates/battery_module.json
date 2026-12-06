@@ -1,0 +1,184 @@
+{
+  "variants": {
+    "charge=charged,facing=north,warning=0": {
+      "model": "crazyalloy_revival:block/battery_module_charged"
+    },
+    "charge=charged,facing=east,warning=0": {
+      "model": "crazyalloy_revival:block/battery_module_charged",
+      "y": 90
+    },
+    "charge=charged,facing=south,warning=0": {
+      "model": "crazyalloy_revival:block/battery_module_charged",
+      "y": 180
+    },
+    "charge=charged,facing=west,warning=0": {
+      "model": "crazyalloy_revival:block/battery_module_charged",
+      "y": 270
+    },
+    "charge=charged,facing=north,warning=1": {
+      "model": "crazyalloy_revival:block/battery_module_charged"
+    },
+    "charge=charged,facing=east,warning=1": {
+      "model": "crazyalloy_revival:block/battery_module_charged",
+      "y": 90
+    },
+    "charge=charged,facing=south,warning=1": {
+      "model": "crazyalloy_revival:block/battery_module_charged",
+      "y": 180
+    },
+    "charge=charged,facing=west,warning=1": {
+      "model": "crazyalloy_revival:block/battery_module_charged",
+      "y": 270
+    },
+    "charge=charged,facing=north,warning=2": {
+      "model": "crazyalloy_revival:block/battery_module_charged"
+    },
+    "charge=charged,facing=east,warning=2": {
+      "model": "crazyalloy_revival:block/battery_module_charged",
+      "y": 90
+    },
+    "charge=charged,facing=south,warning=2": {
+      "model": "crazyalloy_revival:block/battery_module_charged",
+      "y": 180
+    },
+    "charge=charged,facing=west,warning=2": {
+      "model": "crazyalloy_revival:block/battery_module_charged",
+      "y": 270
+    },
+    "charge=charged,facing=north,warning=3": {
+      "model": "crazyalloy_revival:block/battery_module_charged"
+    },
+    "charge=charged,facing=east,warning=3": {
+      "model": "crazyalloy_revival:block/battery_module_charged",
+      "y": 90
+    },
+    "charge=charged,facing=south,warning=3": {
+      "model": "crazyalloy_revival:block/battery_module_charged",
+      "y": 180
+    },
+    "charge=charged,facing=west,warning=3": {
+      "model": "crazyalloy_revival:block/battery_module_charged",
+      "y": 270
+    },
+    "charge=unstable,facing=north,warning=0": {
+      "model": "crazyalloy_revival:block/battery_module_unstable_0"
+    },
+    "charge=unstable,facing=east,warning=0": {
+      "model": "crazyalloy_revival:block/battery_module_unstable_0",
+      "y": 90
+    },
+    "charge=unstable,facing=south,warning=0": {
+      "model": "crazyalloy_revival:block/battery_module_unstable_0",
+      "y": 180
+    },
+    "charge=unstable,facing=west,warning=0": {
+      "model": "crazyalloy_revival:block/battery_module_unstable_0",
+      "y": 270
+    },
+    "charge=unstable,facing=north,warning=1": {
+      "model": "crazyalloy_revival:block/battery_module_unstable_1"
+    },
+    "charge=unstable,facing=east,warning=1": {
+      "model": "crazyalloy_revival:block/battery_module_unstable_1",
+      "y": 90
+    },
+    "charge=unstable,facing=south,warning=1": {
+      "model": "crazyalloy_revival:block/battery_module_unstable_1",
+      "y": 180
+    },
+    "charge=unstable,facing=west,warning=1": {
+      "model": "crazyalloy_revival:block/battery_module_unstable_1",
+      "y": 270
+    },
+    "charge=unstable,facing=north,warning=2": {
+      "model": "crazyalloy_revival:block/battery_module_unstable_2"
+    },
+    "charge=unstable,facing=east,warning=2": {
+      "model": "crazyalloy_revival:block/battery_module_unstable_2",
+      "y": 90
+    },
+    "charge=unstable,facing=south,warning=2": {
+      "model": "crazyalloy_revival:block/battery_module_unstable_2",
+      "y": 180
+    },
+    "charge=unstable,facing=west,warning=2": {
+      "model": "crazyalloy_revival:block/battery_module_unstable_2",
+      "y": 270
+    },
+    "charge=unstable,facing=north,warning=3": {
+      "model": "crazyalloy_revival:block/battery_module_unstable_3"
+    },
+    "charge=unstable,facing=east,warning=3": {
+      "model": "crazyalloy_revival:block/battery_module_unstable_3",
+      "y": 90
+    },
+    "charge=unstable,facing=south,warning=3": {
+      "model": "crazyalloy_revival:block/battery_module_unstable_3",
+      "y": 180
+    },
+    "charge=unstable,facing=west,warning=3": {
+      "model": "crazyalloy_revival:block/battery_module_unstable_3",
+      "y": 270
+    },
+    "charge=depleted,facing=north,warning=0": {
+      "model": "crazyalloy_revival:block/battery_module_depleted"
+    },
+    "charge=depleted,facing=east,warning=0": {
+      "model": "crazyalloy_revival:block/battery_module_depleted",
+      "y": 90
+    },
+    "charge=depleted,facing=south,warning=0": {
+      "model": "crazyalloy_revival:block/battery_module_depleted",
+      "y": 180
+    },
+    "charge=depleted,facing=west,warning=0": {
+      "model": "crazyalloy_revival:block/battery_module_depleted",
+      "y": 270
+    },
+    "charge=depleted,facing=north,warning=1": {
+      "model": "crazyalloy_revival:block/battery_module_depleted"
+    },
+    "charge=depleted,facing=east,warning=1": {
+      "model": "crazyalloy_revival:block/battery_module_depleted",
+      "y": 90
+    },
+    "charge=depleted,facing=south,warning=1": {
+      "model": "crazyalloy_revival:block/battery_module_depleted",
+      "y": 180
+    },
+    "charge=depleted,facing=west,warning=1": {
+      "model": "crazyalloy_revival:block/battery_module_depleted",
+      "y": 270
+    },
+    "charge=depleted,facing=north,warning=2": {
+      "model": "crazyalloy_revival:block/battery_module_depleted"
+    },
+    "charge=depleted,facing=east,warning=2": {
+      "model": "crazyalloy_revival:block/battery_module_depleted",
+      "y": 90
+    },
+    "charge=depleted,facing=south,warning=2": {
+      "model": "crazyalloy_revival:block/battery_module_depleted",
+      "y": 180
+    },
+    "charge=depleted,facing=west,warning=2": {
+      "model": "crazyalloy_revival:block/battery_module_depleted",
+      "y": 270
+    },
+    "charge=depleted,facing=north,warning=3": {
+      "model": "crazyalloy_revival:block/battery_module_depleted"
+    },
+    "charge=depleted,facing=east,warning=3": {
+      "model": "crazyalloy_revival:block/battery_module_depleted",
+      "y": 90
+    },
+    "charge=depleted,facing=south,warning=3": {
+      "model": "crazyalloy_revival:block/battery_module_depleted",
+      "y": 180
+    },
+    "charge=depleted,facing=west,warning=3": {
+      "model": "crazyalloy_revival:block/battery_module_depleted",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "display": {
+    "icon": {
+      "id": "crazyalloy_revival:cable_scrap",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancements.crazyalloy_revival.enter_scrap_caverns.title"
+    },
+    "description": {
+      "translate": "advancements.crazyalloy_revival.enter_scrap_caverns.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "enter": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "crazyalloy_revival:scrap_caverns"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "parent": "crazyalloy_revival:enter_techville"
+}

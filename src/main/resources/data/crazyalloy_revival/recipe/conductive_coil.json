@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": "crazyalloy_revival:recovered_cable",
+    "I": "minecraft:copper_ingot"
+  },
+  "pattern": [
+    "CCC",
+    "CIC",
+    " C "
+  ],
+  "result": {
+    "id": "crazyalloy_revival:conductive_coil",
+    "count": 1
+  }
+}

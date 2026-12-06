@@ -114,6 +114,19 @@ public final class RevivalConfig {
     public static final ModConfigSpec.IntValue CHARGING_STATION_REGEN_TICKS;
     public static final ModConfigSpec.IntValue SIGNAL_TOWER_MAP_ENTRIES;
     public static final ModConfigSpec.IntValue SIGNAL_TOWER_MAP_RADIUS;
+    public static final ModConfigSpec.BooleanValue SCRAP_CAVERNS_ENABLED;
+    public static final ModConfigSpec.EnumValue<StructureFrequency> SCRAP_DEPOT_FREQUENCY;
+    public static final ModConfigSpec.EnumValue<StructureFrequency> COOLANT_RESERVOIR_FREQUENCY;
+    public static final ModConfigSpec.EnumValue<StructureFrequency> BURIED_SECTION_FREQUENCY;
+    public static final ModConfigSpec.EnumValue<StructureFrequency> ABANDONED_COMPANY_FREQUENCY;
+    public static final ModConfigSpec.BooleanValue CABLE_WORM_DISCHARGE;
+    public static final ModConfigSpec.BooleanValue SCRAP_COMPACTOR_COLLECTS;
+    public static final ModConfigSpec.DoubleValue BATTERY_DISCHARGE_DAMAGE;
+    public static final ModConfigSpec.BooleanValue COOLANT_CHILL;
+    public static final ModConfigSpec.IntValue COMPONENT_PROCESSOR_TICKS;
+    public static final ModConfigSpec.DoubleValue CABLE_WORM_SPAWN_CHANCE;
+    public static final ModConfigSpec.DoubleValue SCRAP_COMPACTOR_SPAWN_CHANCE;
+    public static final OreSettings NEXITE_ORE;
     public static final ModConfigSpec.DoubleValue MAINTENANCE_ROBOT_SPAWN_CHANCE;
     public static final ModConfigSpec.DoubleValue GARDENER_ROBOT_SPAWN_CHANCE;
     public static final ModConfigSpec.DoubleValue SCRAP_CRAB_SPAWN_CHANCE;
@@ -273,6 +286,7 @@ public final class RevivalConfig {
         LEAD_ORE = new OreSettings(b, "lead", "Lead", List.of("minecraft:taiga", "minecraft:snowy_taiga", "minecraft:snowy_plains"), 8, 6, -20, 16, -50, 8);
         TOURMALINE_ORE = new OreSettings(b, "tourmaline", "Tourmaline", List.of("crazyalloy_revival:candy_cave"), 10, 8, -25, 15, -25, 15);
         JADE_ORE = new OreSettings(b, "jade", "Jade", List.of("crazyalloy_revival:mushroom_depths"), 8, 8, -45, 5, -45, 5);
+        NEXITE_ORE = new OreSettings(b, "nexite", "Nexite", List.of("crazyalloy_revival:scrap_caverns"), 7, 6, -30, 30, -60, 0);
         b.pop();
 
         b.comment("The Cloud Dimension: the Giant Beanstalk grown from a Mysterious Bean with the Special Fertilizer, and the Cloud Teleport on top of it.")
@@ -446,6 +460,46 @@ public final class RevivalConfig {
                 .comment("How far (in chunks) a restored Signal Tower searches for points of interest.")
                 .translation("crazyalloy_revival.configuration.signalTowerMapRadius")
                 .defineInRange("signalTowerMapRadius", 32, 4, 100);
+        SCRAP_CAVERNS_ENABLED = b
+                .comment("Generate the Scrap Caverns (1.0.0) under Techville in new chunks.")
+                .translation("crazyalloy_revival.configuration.scrapCavernsEnabled").worldRestart()
+                .define("scrapCavernsEnabled", true);
+        SCRAP_DEPOT_FREQUENCY = b
+                .comment("How often Scrap Depots (organized dumps with conveyors and a compactor) appear in the Scrap Caverns.")
+                .translation("crazyalloy_revival.configuration.scrapDepotFrequency").worldRestart()
+                .defineEnum("scrapDepotFrequency", StructureFrequency.NORMAL);
+        COOLANT_RESERVOIR_FREQUENCY = b
+                .comment("How often Coolant Reservoirs (a tank, channels and a valve) appear in the Scrap Caverns.")
+                .translation("crazyalloy_revival.configuration.coolantReservoirFrequency").worldRestart()
+                .defineEnum("coolantReservoirFrequency", StructureFrequency.NORMAL);
+        BURIED_SECTION_FREQUENCY = b
+                .comment("How often buried sections of the tech company appear in the Scrap Caverns.")
+                .translation("crazyalloy_revival.configuration.buriedSectionFrequency").worldRestart()
+                .defineEnum("buriedSectionFrequency", StructureFrequency.NORMAL);
+        ABANDONED_COMPANY_FREQUENCY = b
+                .comment("How often the Abandoned Tech Company (offices, labs, server rooms and the Gateway Computer) appears in Techville.")
+                .translation("crazyalloy_revival.configuration.abandonedCompanyFrequency").worldRestart()
+                .defineEnum("abandonedCompanyFrequency", StructureFrequency.NORMAL);
+        CABLE_WORM_DISCHARGE = b
+                .comment("Cable Worms sometimes build up an electric discharge (lights run along the body first) and are left stunned after it.")
+                .translation("crazyalloy_revival.configuration.cableWormDischarge")
+                .define("cableWormDischarge", true);
+        SCRAP_COMPACTOR_COLLECTS = b
+                .comment("Scrap Compactors take scrap heap blocks (only the mod's scrap heaps) and leave Compacted Scrap at their dump. If false they only inspect the heaps.")
+                .translation("crazyalloy_revival.configuration.scrapCompactorCollects")
+                .define("scrapCompactorCollects", true);
+        BATTERY_DISCHARGE_DAMAGE = b
+                .comment("Damage of an unstable Battery Module's discharge (2 = one heart).")
+                .translation("crazyalloy_revival.configuration.batteryDischargeDamage")
+                .defineInRange("batteryDischargeDamage", 4.0, 0.0, 40.0);
+        COOLANT_CHILL = b
+                .comment("Staying in coolant slows and chills (frost) the player.")
+                .translation("crazyalloy_revival.configuration.coolantChill")
+                .define("coolantChill", true);
+        COMPONENT_PROCESSOR_TICKS = b
+                .comment("Ticks the Component Processor needs per item (20 ticks = 1 second).")
+                .translation("crazyalloy_revival.configuration.componentProcessorTicks")
+                .defineInRange("componentProcessorTicks", 100, 10, 2400);
         b.pop();
 
         b.comment("Creature spawning. Each value is the chance (0 to 1) that a natural spawn attempt is allowed.").translation("crazyalloy_revival.configuration.spawns").push("spawns");
@@ -539,6 +593,14 @@ public final class RevivalConfig {
                 .comment("Chance that a natural Scrap Crab spawn attempt in Techville is allowed.")
                 .translation("crazyalloy_revival.configuration.scrapCrabSpawnChance")
                 .defineInRange("scrapCrabSpawnChance", 1.0, 0.0, 1.0);
+        CABLE_WORM_SPAWN_CHANCE = b
+                .comment("Chance that a natural Cable Worm spawn attempt in the Scrap Caverns is allowed.")
+                .translation("crazyalloy_revival.configuration.cableWormSpawnChance")
+                .defineInRange("cableWormSpawnChance", 1.0, 0.0, 1.0);
+        SCRAP_COMPACTOR_SPAWN_CHANCE = b
+                .comment("Chance that a natural Scrap Compactor spawn attempt in the Scrap Caverns is allowed.")
+                .translation("crazyalloy_revival.configuration.scrapCompactorSpawnChance")
+                .defineInRange("scrapCompactorSpawnChance", 1.0, 0.0, 1.0);
         CLOUD_FIGHTER_SPAWN_CHANCE = b
                 .translation("crazyalloy_revival.configuration.cloudFighterSpawnChance")
                 .defineInRange("cloudFighterSpawnChance", 1.0, 0.0, 1.0);

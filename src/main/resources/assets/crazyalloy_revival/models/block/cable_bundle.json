@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "crazyalloy_revival:block/cable_bundle_end",
+    "side": "crazyalloy_revival:block/cable_bundle"
+  }
+}

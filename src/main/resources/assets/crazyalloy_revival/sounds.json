@@ -2933,5 +2933,330 @@
         "volume": 0.35
       }
     ]
+  },
+  "entity.cable_worm.ambient": {
+    "subtitle": "subtitles.crazyalloy_revival.cable_worm.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:mob/silverfish/say1",
+        "pitch": 0.6,
+        "volume": 0.5
+      },
+      {
+        "name": "minecraft:mob/silverfish/say2",
+        "pitch": 0.6,
+        "volume": 0.5
+      },
+      {
+        "name": "minecraft:mob/silverfish/say3",
+        "pitch": 0.6,
+        "volume": 0.5
+      },
+      {
+        "name": "minecraft:mob/silverfish/say4",
+        "pitch": 0.6,
+        "volume": 0.5
+      }
+    ]
+  },
+  "entity.cable_worm.hurt": {
+    "subtitle": "subtitles.crazyalloy_revival.cable_worm.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:mob/silverfish/hit1",
+        "pitch": 0.7,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/silverfish/hit2",
+        "pitch": 0.7,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:mob/silverfish/hit3",
+        "pitch": 0.7,
+        "volume": 1.0
+      }
+    ]
+  },
+  "entity.cable_worm.death": {
+    "subtitle": "subtitles.crazyalloy_revival.cable_worm.death",
+    "sounds": [
+      {
+        "name": "minecraft:mob/silverfish/kill",
+        "pitch": 0.6,
+        "volume": 1.0
+      }
+    ]
+  },
+  "entity.cable_worm.wake": {
+    "subtitle": "subtitles.crazyalloy_revival.cable_worm.wake",
+    "sounds": [
+      {
+        "name": "minecraft:block/copper_bulb/toggle1",
+        "pitch": 0.8,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:block/copper_bulb/toggle2",
+        "pitch": 0.8,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:block/copper_bulb/toggle3",
+        "pitch": 0.8,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:block/copper_bulb/toggle4",
+        "pitch": 0.8,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:block/copper_bulb/toggle5",
+        "pitch": 0.8,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:block/copper_bulb/toggle6",
+        "pitch": 0.8,
+        "volume": 1.0
+      }
+    ]
+  },
+  "entity.cable_worm.bite": {
+    "subtitle": "subtitles.crazyalloy_revival.cable_worm.bite",
+    "sounds": [
+      {
+        "name": "minecraft:block/trial_spawner/detect_player1",
+        "pitch": 1.6,
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:block/trial_spawner/detect_player2",
+        "pitch": 1.6,
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:block/trial_spawner/detect_player3",
+        "pitch": 1.6,
+        "volume": 0.8
+      }
+    ]
+  },
+  "entity.cable_worm.charge": {
+    "subtitle": "subtitles.crazyalloy_revival.cable_worm.charge",
+    "sounds": [
+      {
+        "name": "minecraft:block/respawn_anchor/charge1",
+        "pitch": 1.2,
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:block/respawn_anchor/charge2",
+        "pitch": 1.2,
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:block/respawn_anchor/charge3",
+        "pitch": 1.2,
+        "volume": 0.8
+      }
+    ]
+  },
+  "entity.cable_worm.discharge": {
+    "subtitle": "subtitles.crazyalloy_revival.cable_worm.discharge",
+    "sounds": [
+      {
+        "name": "minecraft:block/conduit/attack1",
+        "pitch": 0.8,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:block/conduit/attack2",
+        "pitch": 0.8,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:block/conduit/attack3",
+        "pitch": 0.8,
+        "volume": 1.0
+      }
+    ]
+  },
+  "entity.scrap_compactor.ambient": {
+    "subtitle": "subtitles.crazyalloy_revival.scrap_compactor.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:block/piston/out",
+        "pitch": 0.5,
+        "volume": 0.5
+      }
+    ]
+  },
+  "entity.scrap_compactor.hurt": {
+    "subtitle": "subtitles.crazyalloy_revival.scrap_compactor.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:block/anvil/land",
+        "pitch": 1.3,
+        "volume": 0.6
+      }
+    ]
+  },
+  "entity.scrap_compactor.death": {
+    "subtitle": "subtitles.crazyalloy_revival.scrap_compactor.death",
+    "sounds": [
+      {
+        "name": "minecraft:random/anvil_break",
+        "pitch": 0.6,
+        "volume": 1.0
+      }
+    ]
+  },
+  "entity.scrap_compactor.rev": {
+    "subtitle": "subtitles.crazyalloy_revival.scrap_compactor.rev",
+    "sounds": [
+      {
+        "name": "minecraft:block/vault/activate",
+        "pitch": 0.5,
+        "volume": 1.0
+      }
+    ]
+  },
+  "entity.scrap_compactor.crush": {
+    "subtitle": "subtitles.crazyalloy_revival.scrap_compactor.crush",
+    "sounds": [
+      {
+        "name": "minecraft:block/anvil/land",
+        "pitch": 0.7,
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:random/explode1",
+        "pitch": 0.7,
+        "volume": 0.8
+      }
+    ]
+  },
+  "entity.scrap_compactor.plate": {
+    "subtitle": "subtitles.crazyalloy_revival.scrap_compactor.plate",
+    "sounds": [
+      {
+        "name": "minecraft:block/copper/place1",
+        "pitch": 0.8,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:block/copper/place2",
+        "pitch": 0.8,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:block/copper/place3",
+        "pitch": 0.8,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:block/copper/place4",
+        "pitch": 0.8,
+        "volume": 1.0
+      }
+    ]
+  },
+  "entity.scrap_compactor.plate_break": {
+    "subtitle": "subtitles.crazyalloy_revival.scrap_compactor.plate_break",
+    "sounds": [
+      {
+        "name": "minecraft:block/copper/break1",
+        "pitch": 0.6,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:block/copper/break2",
+        "pitch": 0.6,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:block/copper/break3",
+        "pitch": 0.6,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:block/copper/break4",
+        "pitch": 0.6,
+        "volume": 1.0
+      }
+    ]
+  },
+  "entity.scrap_compactor.tracks": {
+    "subtitle": "subtitles.crazyalloy_revival.scrap_compactor.tracks",
+    "sounds": [
+      {
+        "name": "minecraft:block/chain/step1",
+        "pitch": 0.6,
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:block/chain/step2",
+        "pitch": 0.6,
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:block/chain/step3",
+        "pitch": 0.6,
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:block/chain/step4",
+        "pitch": 0.6,
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:block/chain/step5",
+        "pitch": 0.6,
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:block/chain/step6",
+        "pitch": 0.6,
+        "volume": 0.6
+      }
+    ]
+  },
+  "ambient.scrap_caverns.additions": {
+    "subtitle": "subtitles.crazyalloy_revival.scrap_caverns.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:block/vault/ambient1",
+        "pitch": 0.6,
+        "volume": 0.4
+      },
+      {
+        "name": "minecraft:block/vault/ambient2",
+        "pitch": 0.6,
+        "volume": 0.4
+      },
+      {
+        "name": "minecraft:block/copper/step1",
+        "pitch": 0.6,
+        "volume": 0.4
+      },
+      {
+        "name": "minecraft:block/chain/break1",
+        "pitch": 0.6,
+        "volume": 0.4
+      },
+      {
+        "name": "minecraft:block/crafter/craft",
+        "pitch": 0.6,
+        "volume": 0.4
+      },
+      {
+        "name": "minecraft:block/beacon/ambient",
+        "pitch": 0.6,
+        "volume": 0.4
+      }
+    ]
   }
 }

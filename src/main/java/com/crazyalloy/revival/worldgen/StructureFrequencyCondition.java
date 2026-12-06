@@ -37,6 +37,10 @@ public record StructureFrequencyCondition(RevivalConfig.StructureFrequency frequ
             case "service_outpost" -> RevivalConfig.SERVICE_OUTPOST_FREQUENCY;
             case "signal_tower" -> RevivalConfig.SIGNAL_TOWER_FREQUENCY;
             case "utility_access" -> RevivalConfig.UTILITY_ACCESS_FREQUENCY;
+            case "scrap_depot" -> RevivalConfig.SCRAP_DEPOT_FREQUENCY;
+            case "coolant_reservoir" -> RevivalConfig.COOLANT_RESERVOIR_FREQUENCY;
+            case "buried_section" -> RevivalConfig.BURIED_SECTION_FREQUENCY;
+            case "abandoned_company" -> RevivalConfig.ABANDONED_COMPANY_FREQUENCY;
             default -> RevivalConfig.COOKIE_HUT_FREQUENCY;
         };
         return setting.get() == frequency;

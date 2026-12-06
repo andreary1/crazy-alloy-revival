@@ -111,6 +111,8 @@ public final class CrazyAlloyRevivalClient {
         event.registerLayerDefinition(ModModelLayers.GARDENER_ROBOT, com.crazyalloy.revival.client.model.GardenerRobotModel::createBodyLayer);
         event.registerLayerDefinition(ModModelLayers.SECURITY_DRONE, com.crazyalloy.revival.client.model.SecurityDroneModel::createBodyLayer);
         event.registerLayerDefinition(ModModelLayers.SCRAP_CRAB, com.crazyalloy.revival.client.model.ScrapCrabModel::createBodyLayer);
+        event.registerLayerDefinition(ModModelLayers.CABLE_WORM, com.crazyalloy.revival.client.model.CableWormModel::createBodyLayer);
+        event.registerLayerDefinition(ModModelLayers.SCRAP_COMPACTOR, com.crazyalloy.revival.client.model.ScrapCompactorModel::createBodyLayer);
     }
 
     @SubscribeEvent
@@ -258,6 +260,20 @@ public final class CrazyAlloyRevivalClient {
         event.registerEntityRenderer(ModEntities.SCRAP_CRAB.get(), c -> new RevivalMobRenderer<>(c,
                 new com.crazyalloy.revival.client.model.ScrapCrabModel(c.bakeLayer(ModModelLayers.SCRAP_CRAB)), 0.45F,
                 new String[] {"scrap_crab_metal_box", "scrap_crab_monitor", "scrap_crab_computer_case"}, 1.0F));
+        event.registerEntityRenderer(ModEntities.CABLE_WORM.get(), c -> {
+            var renderer = new RevivalMobRenderer<>(c,
+                    new com.crazyalloy.revival.client.model.CableWormModel(c.bakeLayer(ModModelLayers.CABLE_WORM)), 0.35F, "cable_worm", 1.0F);
+            renderer.addLayer(new com.crazyalloy.revival.client.renderer.PhaseLightsLayer<>(renderer, "cable_worm", 5,
+                    "off", "head", "charge1", "charge2", "charge3", "head"));
+            return renderer;
+        });
+        event.registerEntityRenderer(ModEntities.SCRAP_COMPACTOR.get(), c -> {
+            var renderer = new RevivalMobRenderer<>(c,
+                    new com.crazyalloy.revival.client.model.ScrapCompactorModel(c.bakeLayer(ModModelLayers.SCRAP_COMPACTOR)), 0.9F, "scrap_compactor", 1.0F);
+            renderer.addLayer(new com.crazyalloy.revival.client.renderer.PhaseLightsLayer<>(renderer, "scrap_compactor", 3,
+                    "amber", "red", "red", "amber", "amber"));
+            return renderer;
+        });
         event.registerEntityRenderer(ModEntities.ENERGY_PULSE.get(), c -> new ThrownItemRenderer<>(c, 1.0F, true));
     }
 
@@ -267,6 +283,8 @@ public final class CrazyAlloyRevivalClient {
                 new Material(CrazyAlloyRevival.id("block/melted_chocolate_flow")), null, null), ModFluids.MELTED_CHOCOLATE, ModFluids.FLOWING_MELTED_CHOCOLATE);
         event.register(new FluidModel.Unbaked(new Material(CrazyAlloyRevival.id("block/bubbaloo_still")),
                 new Material(CrazyAlloyRevival.id("block/bubbaloo_flow")), null, null), ModFluids.BUBBALOO, ModFluids.FLOWING_BUBBALOO);
+        event.register(new FluidModel.Unbaked(new Material(CrazyAlloyRevival.id("block/coolant_still")),
+                new Material(CrazyAlloyRevival.id("block/coolant_flow")), null, null), ModFluids.COOLANT, ModFluids.FLOWING_COOLANT);
     }
 
     /** Thick, coloured fog when the camera is inside a candy liquid. */
@@ -274,6 +292,7 @@ public final class CrazyAlloyRevivalClient {
     static void onClientExtensions(RegisterClientExtensionsEvent event) {
         event.registerFluidType(thickFog(0.30F, 0.17F, 0.09F), ModFluids.MELTED_CHOCOLATE_TYPE.get());
         event.registerFluidType(thickFog(0.95F, 0.45F, 0.70F), ModFluids.BUBBALOO_TYPE.get());
+        event.registerFluidType(thickFog(0.20F, 0.85F, 0.75F), ModFluids.COOLANT_TYPE.get());
         // The AK47 is held up in both hands, like a loaded crossbow.
         event.registerItem(new net.neoforged.neoforge.client.extensions.common.IClientItemExtensions() {
             @Override

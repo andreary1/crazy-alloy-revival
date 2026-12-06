@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "crazyalloy_revival:cable_bundle"
+  ],
+  "result": {
+    "id": "crazyalloy_revival:recovered_cable",
+    "count": 4
+  }
+}

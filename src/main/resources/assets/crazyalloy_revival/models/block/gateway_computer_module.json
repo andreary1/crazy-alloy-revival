@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable_with_bottom",
+  "textures": {
+    "front": "crazyalloy_revival:block/gateway_computer_module",
+    "side": "crazyalloy_revival:block/gateway_computer_side",
+    "top": "crazyalloy_revival:block/gateway_computer_top",
+    "bottom": "crazyalloy_revival:block/gateway_computer_top"
+  }
+}

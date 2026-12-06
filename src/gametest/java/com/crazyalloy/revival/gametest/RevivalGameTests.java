@@ -2104,7 +2104,8 @@ public final class RevivalGameTests {
         helper.assertTrue(counts.get('C') == 9 && counts.get('L') == 7 && counts.get('X') == 6 && counts.get('G') == 13,
                 "the Alloy Picker takes 9 Cobalt, 7 Lead, 6 Chromite, 13 Sticks; got " + counts);
         long alloyRecipes = server.getRecipeManager().getRecipes().stream().filter(h -> h.value().getType() == com.crazyalloy.revival.registry.ModRecipes.ALLOY_TABLE_TYPE.get()).count();
-        helper.assertTrue(alloyRecipes == 1, "the Alloy Picker should be the only Alloy Table recipe, found " + alloyRecipes);
+        // 1.0.0 part 2 adds the Memory Circuit and the Interface Module (Abandoned Tech Company).
+        helper.assertTrue(alloyRecipes == 3, "Alloy Picker, Memory Circuit and Interface Module should be the Alloy Table recipes, found " + alloyRecipes);
         var overworld = ModItems.OVERWORLD_TAB_ORDER.stream().map(d -> (net.minecraft.world.item.Item) d.get()).toList();
         for (var item : List.of(ModItems.ALLOY_TABLE.get(), ModItems.ALLOY_PICKER.get(), ModItems.COBALT_INGOT.get(), ModItems.LEAD_INGOT.get(),
                 ModItems.CHROMITE.get(), ModItems.COBALT_ORE.get(), ModItems.DEEPSLATE_LEAD_ORE.get())) {

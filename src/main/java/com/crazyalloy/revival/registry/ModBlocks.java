@@ -389,5 +389,79 @@ public final class ModBlocks {
             com.crazyalloy.revival.block.tech.SignalTowerControlBlock::new,
             p -> metal(p).strength(5.0F, 9.0F).lightLevel(com.crazyalloy.revival.block.tech.SignalTowerControlBlock::light));
 
+    // --- Scrap Caverns and the Abandoned Tech Company (1.0.0, part 2) -----------------------
+    private static BlockBehaviour.Properties scrap(BlockBehaviour.Properties p) {
+        return p.mapColor(MapColor.COLOR_GRAY).strength(1.0F, 2.0F).sound(SoundType.METAL);
+    }
+
+    /** Heap of green circuit boards and chips: Damaged Components, sometimes a Circuit Board. */
+    public static final DeferredBlock<Block> CIRCUIT_SCRAP = BLOCKS.registerSimpleBlock("circuit_scrap", p -> scrap(p).mapColor(MapColor.COLOR_GREEN));
+    /** Tangle of old cables: Recovered Cables. */
+    public static final DeferredBlock<Block> CABLE_SCRAP = BLOCKS.registerSimpleBlock("cable_scrap", p -> scrap(p).mapColor(MapColor.COLOR_BLACK).sound(SoundType.HANGING_ROOTS));
+    /** Scrap pressed into a dense block by a Scrap Compactor (or by hand from nine Scrap Metal). */
+    public static final DeferredBlock<Block> COMPACTED_SCRAP = BLOCKS.registerSimpleBlock("compacted_scrap", p -> metal(p).strength(2.5F, 6.0F).mapColor(MapColor.COLOR_BROWN));
+    public static final DeferredBlock<com.crazyalloy.revival.block.tech.DiscardedMonitorBlock> DISCARDED_MONITOR = BLOCKS.registerBlock("discarded_monitor",
+            com.crazyalloy.revival.block.tech.DiscardedMonitorBlock::new,
+            p -> p.mapColor(MapColor.SAND).strength(1.0F, 2.0F).sound(SoundType.METAL).noOcclusion().lightLevel(com.crazyalloy.revival.block.tech.DiscardedMonitorBlock::light));
+    public static final DeferredBlock<com.crazyalloy.revival.block.tech.DecorFacingBlock> COMPUTER_CARCASS = BLOCKS.registerBlock("computer_carcass",
+            com.crazyalloy.revival.block.tech.DecorFacingBlock::full, p -> p.mapColor(MapColor.COLOR_GRAY).strength(1.5F, 3.0F).sound(SoundType.METAL));
+    /** A thick bundle of industrial cables (along an axis), on cavern walls and ceilings. */
+    public static final DeferredBlock<RotatedPillarBlock> CABLE_BUNDLE = BLOCKS.registerBlock("cable_bundle", RotatedPillarBlock::new,
+            p -> p.mapColor(MapColor.COLOR_BLACK).strength(1.2F, 3.0F).sound(SoundType.HANGING_ROOTS));
+    /** See-through steel grating for catwalks and platforms. */
+    public static final DeferredBlock<net.minecraft.world.level.block.TransparentBlock> METAL_GRATING = BLOCKS.registerBlock("metal_grating",
+            net.minecraft.world.level.block.TransparentBlock::new,
+            p -> metal(p).noOcclusion().isValidSpawn((s, l, pos, t) -> false).isRedstoneConductor((s, l, pos) -> false)
+                    .isSuffocating((s, l, pos) -> false).isViewBlocking((s, l, pos) -> false));
+    public static final DeferredBlock<com.crazyalloy.revival.block.tech.DecorFacingBlock> BROKEN_CONVEYOR = BLOCKS.registerBlock("broken_conveyor",
+            com.crazyalloy.revival.block.tech.DecorFacingBlock::conveyor, p -> metal(p).noOcclusion());
+    public static final DeferredBlock<com.crazyalloy.revival.block.tech.CoolantBlock> COOLANT = BLOCKS.registerBlock("coolant",
+            p -> new com.crazyalloy.revival.block.tech.CoolantBlock(ModFluids.COOLANT.get(), p),
+            p -> p.mapColor(MapColor.COLOR_CYAN).replaceable().noCollision().strength(100.0F).lightLevel(s -> 6).pushReaction(PushReaction.DESTROY).noLootTable().liquid().sound(SoundType.EMPTY));
+    public static final DeferredBlock<com.crazyalloy.revival.block.tech.CoolantValveBlock> COOLANT_VALVE = BLOCKS.registerBlock("coolant_valve",
+            com.crazyalloy.revival.block.tech.CoolantValveBlock::new, p -> metal(p).mapColor(MapColor.COLOR_ORANGE));
+    public static final DeferredBlock<com.crazyalloy.revival.block.tech.BatteryModuleBlock> BATTERY_MODULE = BLOCKS.registerBlock("battery_module",
+            com.crazyalloy.revival.block.tech.BatteryModuleBlock::new,
+            p -> metal(p).strength(2.0F, 4.0F).noOcclusion().lightLevel(com.crazyalloy.revival.block.tech.BatteryModuleBlock::light));
+    public static final DeferredBlock<com.crazyalloy.revival.block.tech.CircuitBreakerBlock> CIRCUIT_BREAKER = BLOCKS.registerBlock("circuit_breaker",
+            com.crazyalloy.revival.block.tech.CircuitBreakerBlock::new, p -> metal(p).strength(2.0F, 4.0F).noOcclusion());
+    /** Nexite (provisional name): dark rock with angular cyan inclusions that hold patterns of energy. */
+    public static final DeferredBlock<DropExperienceBlock> NEXITE_ORE = BLOCKS.registerBlock("nexite_ore",
+            p -> new DropExperienceBlock(UniformInt.of(2, 5), p),
+            p -> p.mapColor(MapColor.COLOR_CYAN).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(3.5F, 3.0F).lightLevel(s -> 3));
+    public static final DeferredBlock<DropExperienceBlock> DEEPSLATE_NEXITE_ORE = BLOCKS.registerBlock("deepslate_nexite_ore",
+            p -> new DropExperienceBlock(UniformInt.of(2, 5), p),
+            p -> p.mapColor(MapColor.DEEPSLATE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(5.0F, 3.0F).sound(SoundType.DEEPSLATE).lightLevel(s -> 3));
+    public static final DeferredBlock<Block> NEXITE_BLOCK = BLOCKS.registerSimpleBlock("nexite_block",
+            p -> p.mapColor(MapColor.COLOR_CYAN).requiresCorrectToolForDrops().strength(5.0F, 6.0F).sound(SoundType.AMETHYST).lightLevel(s -> 5));
+    public static final DeferredBlock<com.crazyalloy.revival.block.tech.ComponentProcessorBlock> COMPONENT_PROCESSOR = BLOCKS.registerBlock("component_processor",
+            com.crazyalloy.revival.block.tech.ComponentProcessorBlock::new,
+            p -> metal(p).lightLevel(com.crazyalloy.revival.block.tech.ComponentProcessorBlock::light));
+    public static final DeferredBlock<com.crazyalloy.revival.block.tech.PowerJunctionBlock> POWER_JUNCTION = BLOCKS.registerBlock("power_junction",
+            com.crazyalloy.revival.block.tech.PowerJunctionBlock::new,
+            p -> metal(p).strength(5.0F, 9.0F).lightLevel(com.crazyalloy.revival.block.tech.PowerJunctionBlock::light));
+    public static final DeferredBlock<com.crazyalloy.revival.block.tech.SecurityShutterBlock> SECURITY_SHUTTER = BLOCKS.registerBlock("security_shutter",
+            com.crazyalloy.revival.block.tech.SecurityShutterBlock::new, p -> metal(p).strength(25.0F, 1200.0F).noOcclusion());
+    public static final DeferredBlock<com.crazyalloy.revival.block.tech.ServerRackBlock> SERVER_RACK = BLOCKS.registerBlock("server_rack",
+            com.crazyalloy.revival.block.tech.ServerRackBlock::new,
+            p -> metal(p).mapColor(MapColor.COLOR_BLACK).lightLevel(s -> s.getValue(com.crazyalloy.revival.block.tech.ServerRackBlock.ACTIVE) ? 5 : 0));
+    public static final DeferredBlock<com.crazyalloy.revival.block.tech.GuideLightBlock> GUIDE_LIGHT = BLOCKS.registerBlock("guide_light",
+            com.crazyalloy.revival.block.tech.GuideLightBlock::new,
+            p -> metal(p).lightLevel(s -> s.getValue(com.crazyalloy.revival.block.tech.GuideLightBlock.LIT) ? 10 : 0));
+    public static final DeferredBlock<com.crazyalloy.revival.block.tech.OfficeComputerBlock> OFFICE_COMPUTER = BLOCKS.registerBlock("office_computer",
+            com.crazyalloy.revival.block.tech.OfficeComputerBlock::new,
+            p -> p.mapColor(MapColor.QUARTZ).strength(1.5F, 3.0F).sound(SoundType.METAL).noOcclusion().lightLevel(s -> 3));
+    public static final DeferredBlock<com.crazyalloy.revival.block.tech.DisplayScreenBlock> DISPLAY_SCREEN = BLOCKS.registerBlock("display_screen",
+            com.crazyalloy.revival.block.tech.DisplayScreenBlock::new,
+            p -> p.mapColor(MapColor.COLOR_LIGHT_BLUE).strength(1.5F, 3.0F).sound(SoundType.GLASS).lightLevel(com.crazyalloy.revival.block.tech.DisplayScreenBlock::light));
+    public static final DeferredBlock<com.crazyalloy.revival.block.tech.GatewayComputerBlock> GATEWAY_COMPUTER = BLOCKS.registerBlock("gateway_computer",
+            com.crazyalloy.revival.block.tech.GatewayComputerBlock::new,
+            p -> metal(p).mapColor(MapColor.QUARTZ).strength(30.0F, 1200.0F).noOcclusion().lightLevel(com.crazyalloy.revival.block.tech.GatewayComputerBlock::light));
+    public static final DeferredBlock<com.crazyalloy.revival.block.tech.ServiceExitBlock> SERVICE_EXIT = BLOCKS.registerBlock("service_exit",
+            com.crazyalloy.revival.block.tech.ServiceExitBlock::new, p -> metal(p).strength(25.0F, 1200.0F).noOcclusion());
+    /** The company's emblem (it has no name yet), on a light panel. */
+    public static final DeferredBlock<com.crazyalloy.revival.block.tech.DecorFacingBlock> COMPANY_LOGO = BLOCKS.registerBlock("company_logo",
+            com.crazyalloy.revival.block.tech.DecorFacingBlock::full, p -> concrete(p).lightLevel(s -> 4));
+
     private ModBlocks() {}
 }

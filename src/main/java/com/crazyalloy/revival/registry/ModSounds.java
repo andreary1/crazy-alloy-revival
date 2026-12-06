@@ -129,6 +129,19 @@ public final class ModSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> SCRAP_CRAB_RUMMAGE = register("entity.scrap_crab.rummage");
     public static final DeferredHolder<SoundEvent, SoundEvent> SCRAP_CRAB_STEP = register("entity.scrap_crab.step");
     public static final DeferredHolder<SoundEvent, SoundEvent> TECHVILLE_AMBIENT = register("ambient.techville.additions");
+    // 1.0.0 part 2: Scrap Caverns.
+    public static final MobSounds CABLE_WORM = mob("cable_worm");
+    public static final DeferredHolder<SoundEvent, SoundEvent> CABLE_WORM_WAKE = register("entity.cable_worm.wake");
+    public static final DeferredHolder<SoundEvent, SoundEvent> CABLE_WORM_BITE = register("entity.cable_worm.bite");
+    public static final DeferredHolder<SoundEvent, SoundEvent> CABLE_WORM_CHARGE = register("entity.cable_worm.charge");
+    public static final DeferredHolder<SoundEvent, SoundEvent> CABLE_WORM_DISCHARGE = register("entity.cable_worm.discharge");
+    public static final MobSounds SCRAP_COMPACTOR = mob("scrap_compactor");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SCRAP_COMPACTOR_REV = register("entity.scrap_compactor.rev");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SCRAP_COMPACTOR_CRUSH = register("entity.scrap_compactor.crush");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SCRAP_COMPACTOR_PLATE = register("entity.scrap_compactor.plate");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SCRAP_COMPACTOR_PLATE_BREAK = register("entity.scrap_compactor.plate_break");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SCRAP_COMPACTOR_TRACKS = register("entity.scrap_compactor.tracks");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SCRAP_CAVERNS_AMBIENT = register("ambient.scrap_caverns.additions");
 
     public record MobSounds(DeferredHolder<SoundEvent, SoundEvent> ambient, DeferredHolder<SoundEvent, SoundEvent> hurt,
                             DeferredHolder<SoundEvent, SoundEvent> death) {}

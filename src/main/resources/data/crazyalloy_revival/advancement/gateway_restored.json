@@ -1,0 +1,27 @@
+{
+  "display": {
+    "icon": {
+      "id": "crazyalloy_revival:gateway_computer",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancements.crazyalloy_revival.gateway_restored.title"
+    },
+    "description": {
+      "translate": "advancements.crazyalloy_revival.gateway_restored.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "crazyalloy_revival:server_room_restored",
+  "rewards": {
+    "experience": 100
+  }
+}

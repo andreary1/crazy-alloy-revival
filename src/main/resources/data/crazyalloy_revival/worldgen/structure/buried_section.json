@@ -1,0 +1,11 @@
+{
+  "type": "crazyalloy_revival:mushroom_cave_structure",
+  "biomes": "#crazyalloy_revival:has_structure/buried_section",
+  "step": "underground_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_box",
+  "template": "crazyalloy_revival:buried_section",
+  "min_y": -30,
+  "max_y": 20,
+  "clearance": 5
+}

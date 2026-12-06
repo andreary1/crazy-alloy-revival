@@ -1,0 +1,13 @@
+{
+  "feature": "crazyalloy_revival:ore_nexite_deepslate",
+  "placement": [
+    {
+      "type": "crazyalloy_revival:alloy_ore",
+      "ore": "nexite",
+      "variant": "deepslate"
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

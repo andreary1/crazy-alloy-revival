@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 1.0,
+  "ingredient": "#crazyalloy_revival:nexite_ores",
+  "result": {
+    "id": "crazyalloy_revival:nexite_crystal"
+  }
+}

@@ -213,7 +213,7 @@ public class ScrapCrab extends PathfinderMob implements AnimatedMob, VariantMob 
             if (self.hidden() || self.getTarget() != null || self.random.nextInt(80) != 0) {
                 return false;
             }
-            this.pile = BlockPos.findClosestMatch(self.blockPosition(), 10, 3, p -> self.level().getBlockState(p).is(ModBlocks.SCRAP_PILE.get()))
+            this.pile = BlockPos.findClosestMatch(self.blockPosition(), 10, 3, p -> self.level().getBlockState(p).is(com.crazyalloy.revival.registry.ModTags.Blocks.SCRAP_HEAPS))
                     .map(BlockPos::immutable).orElse(null);
             return this.pile != null;
         }

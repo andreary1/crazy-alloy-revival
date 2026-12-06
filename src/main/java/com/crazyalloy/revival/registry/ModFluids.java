@@ -32,10 +32,24 @@ public final class ModFluids {
                     .pathType(PathType.DAMAGING).adjacentPathType(PathType.DAMAGING_IN_NEIGHBOR)
                     .sound(SoundActions.BUCKET_FILL, SoundEvents.BUCKET_FILL).sound(SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY)));
 
+    /** Coolant (1.0.0): light, glowing, flows a little further than chocolate; no infinite sources. */
+    public static final DeferredHolder<FluidType, FluidType> COOLANT_TYPE = FLUID_TYPES.register("coolant", () -> new FluidType(
+            FluidType.Properties.create().descriptionId("block.crazyalloy_revival.coolant")
+                    .density(1100).viscosity(1400).temperature(250).lightLevel(6).motionScale(0.010).canSwim(true).canDrown(true)
+                    .pathType(PathType.WATER).adjacentPathType(null)
+                    .sound(SoundActions.BUCKET_FILL, SoundEvents.BUCKET_FILL).sound(SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY)));
+    public static final DeferredHolder<Fluid, FlowingFluid> COOLANT = FLUIDS.register("coolant", () -> new BaseFlowingFluid.Source(coolant()));
+    public static final DeferredHolder<Fluid, FlowingFluid> FLOWING_COOLANT = FLUIDS.register("flowing_coolant", () -> new BaseFlowingFluid.Flowing(coolant()));
+
     public static final DeferredHolder<Fluid, FlowingFluid> MELTED_CHOCOLATE = FLUIDS.register("melted_chocolate", () -> new BaseFlowingFluid.Source(chocolate()));
     public static final DeferredHolder<Fluid, FlowingFluid> FLOWING_MELTED_CHOCOLATE = FLUIDS.register("flowing_melted_chocolate", () -> new BaseFlowingFluid.Flowing(chocolate()));
     public static final DeferredHolder<Fluid, FlowingFluid> BUBBALOO = FLUIDS.register("bubbaloo", () -> new BaseFlowingFluid.Source(bubbaloo()));
     public static final DeferredHolder<Fluid, FlowingFluid> FLOWING_BUBBALOO = FLUIDS.register("flowing_bubbaloo", () -> new BaseFlowingFluid.Flowing(bubbaloo()));
+
+    private static BaseFlowingFluid.Properties coolant() {
+        return new BaseFlowingFluid.Properties(COOLANT_TYPE, COOLANT, FLOWING_COOLANT)
+                .bucket(ModItems.COOLANT_BUCKET).block(ModBlocks.COOLANT).slopeFindDistance(3).levelDecreasePerBlock(2).tickRate(10);
+    }
 
     private static BaseFlowingFluid.Properties chocolate() {
         return new BaseFlowingFluid.Properties(MELTED_CHOCOLATE_TYPE, MELTED_CHOCOLATE, FLOWING_MELTED_CHOCOLATE)

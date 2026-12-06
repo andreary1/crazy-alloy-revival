@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "crazyalloy_revival:scrap_metal",
+    "crazyalloy_revival:scrap_metal",
+    "crazyalloy_revival:scrap_metal",
+    "crazyalloy_revival:scrap_metal",
+    "crazyalloy_revival:scrap_metal",
+    "crazyalloy_revival:scrap_metal",
+    "crazyalloy_revival:scrap_metal",
+    "crazyalloy_revival:scrap_metal",
+    "crazyalloy_revival:scrap_metal"
+  ],
+  "result": {
+    "id": "crazyalloy_revival:compacted_scrap",
+    "count": 1
+  }
+}

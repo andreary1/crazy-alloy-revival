@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "crazyalloy_revival:compacted_scrap"
+  ],
+  "result": {
+    "id": "crazyalloy_revival:scrap_metal",
+    "count": 9
+  }
+}

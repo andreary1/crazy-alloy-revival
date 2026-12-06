@@ -14,6 +14,10 @@
     "crazyalloy_revival:hazard_floor",
     "crazyalloy_revival:maintenance_panel",
     "crazyalloy_revival:charging_station",
-    "crazyalloy_revival:signal_tower_control"
+    "crazyalloy_revival:signal_tower_control",
+    "crazyalloy_revival:compacted_scrap",
+    "crazyalloy_revival:battery_module",
+    "crazyalloy_revival:component_processor",
+    "crazyalloy_revival:power_junction"
   ]
 }

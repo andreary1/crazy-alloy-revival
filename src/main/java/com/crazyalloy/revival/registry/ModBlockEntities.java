@@ -32,6 +32,8 @@ public final class ModBlockEntities {
             () -> new BlockEntityType<>(com.crazyalloy.revival.block.entity.CloudCondenserBlockEntity::new, ModBlocks.CLOUD_CONDENSER.get()));
 
     /** 1.0.0 Techville: stored energy of a Charging Station. */
+    public static final Supplier<BlockEntityType<com.crazyalloy.revival.block.tech.ComponentProcessorBlockEntity>> COMPONENT_PROCESSOR = BLOCK_ENTITIES.register("component_processor",
+            () -> new BlockEntityType<>(com.crazyalloy.revival.block.tech.ComponentProcessorBlockEntity::new, ModBlocks.COMPONENT_PROCESSOR.get()));
     public static final Supplier<BlockEntityType<com.crazyalloy.revival.block.tech.ChargingStationBlockEntity>> CHARGING_STATION = BLOCK_ENTITIES.register("charging_station",
             () -> new BlockEntityType<>(com.crazyalloy.revival.block.tech.ChargingStationBlockEntity::new, ModBlocks.CHARGING_STATION.get()));
 

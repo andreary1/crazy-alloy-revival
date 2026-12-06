@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable_with_bottom",
+  "textures": {
+    "front": "crazyalloy_revival:block/service_exit_front",
+    "side": "crazyalloy_revival:block/metal_floor",
+    "top": "crazyalloy_revival:block/metal_floor",
+    "bottom": "crazyalloy_revival:block/metal_floor"
+  }
+}

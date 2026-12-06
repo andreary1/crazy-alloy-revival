@@ -1,0 +1,57 @@
+{
+  "type": "minecraft:simple_block",
+  "config": {
+    "to_place": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "crazyalloy_revival:scrap_pile"
+          },
+          "weight": 6
+        },
+        {
+          "data": {
+            "Name": "crazyalloy_revival:circuit_scrap"
+          },
+          "weight": 4
+        },
+        {
+          "data": {
+            "Name": "crazyalloy_revival:cable_scrap"
+          },
+          "weight": 4
+        },
+        {
+          "data": {
+            "Name": "crazyalloy_revival:discarded_monitor",
+            "Properties": {
+              "facing": "north",
+              "lit": "true"
+            }
+          },
+          "weight": 1
+        },
+        {
+          "data": {
+            "Name": "crazyalloy_revival:discarded_monitor",
+            "Properties": {
+              "facing": "east",
+              "lit": "false"
+            }
+          },
+          "weight": 1
+        },
+        {
+          "data": {
+            "Name": "crazyalloy_revival:computer_carcass",
+            "Properties": {
+              "facing": "south"
+            }
+          },
+          "weight": 1
+        }
+      ]
+    }
+  }
+}

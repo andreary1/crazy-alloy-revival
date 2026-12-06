@@ -101,6 +101,8 @@ public final class CommonEvents {
         event.put(ModEntities.GARDENER_ROBOT.get(), com.crazyalloy.revival.entity.tech.GardenerRobot.createAttributes().build());
         event.put(ModEntities.SECURITY_DRONE.get(), com.crazyalloy.revival.entity.tech.SecurityDrone.createAttributes().build());
         event.put(ModEntities.SCRAP_CRAB.get(), com.crazyalloy.revival.entity.tech.ScrapCrab.createAttributes().build());
+        event.put(ModEntities.CABLE_WORM.get(), com.crazyalloy.revival.entity.tech.CableWorm.createAttributes().build());
+        event.put(ModEntities.SCRAP_COMPACTOR.get(), com.crazyalloy.revival.entity.tech.ScrapCompactor.createAttributes().build());
     }
 
     @SubscribeEvent
@@ -148,6 +150,8 @@ public final class CommonEvents {
         ground(event, ModEntities.GARDENER_ROBOT.get(), com.crazyalloy.revival.entity.tech.GardenerRobot::checkSpawnRules);
         ground(event, ModEntities.SECURITY_DRONE.get(), com.crazyalloy.revival.entity.tech.SecurityDrone::checkSpawnRules);
         ground(event, ModEntities.SCRAP_CRAB.get(), com.crazyalloy.revival.entity.tech.ScrapCrab::checkSpawnRules);
+        ground(event, ModEntities.CABLE_WORM.get(), com.crazyalloy.revival.entity.tech.CableWorm::checkSpawnRules);
+        ground(event, ModEntities.SCRAP_COMPACTOR.get(), com.crazyalloy.revival.entity.tech.ScrapCompactor::checkSpawnRules);
         event.register(ModEntities.JELLY_SHARK.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 JellyShark::checkSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
     }

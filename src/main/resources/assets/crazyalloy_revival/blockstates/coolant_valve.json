@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "facing=north,open=false,primed=false": {
+      "model": "crazyalloy_revival:block/coolant_valve"
+    },
+    "facing=east,open=false,primed=false": {
+      "model": "crazyalloy_revival:block/coolant_valve",
+      "y": 90
+    },
+    "facing=south,open=false,primed=false": {
+      "model": "crazyalloy_revival:block/coolant_valve",
+      "y": 180
+    },
+    "facing=west,open=false,primed=false": {
+      "model": "crazyalloy_revival:block/coolant_valve",
+      "y": 270
+    },
+    "facing=north,open=false,primed=true": {
+      "model": "crazyalloy_revival:block/coolant_valve_primed"
+    },
+    "facing=east,open=false,primed=true": {
+      "model": "crazyalloy_revival:block/coolant_valve_primed",
+      "y": 90
+    },
+    "facing=south,open=false,primed=true": {
+      "model": "crazyalloy_revival:block/coolant_valve_primed",
+      "y": 180
+    },
+    "facing=west,open=false,primed=true": {
+      "model": "crazyalloy_revival:block/coolant_valve_primed",
+      "y": 270
+    },
+    "facing=north,open=true,primed=false": {
+      "model": "crazyalloy_revival:block/coolant_valve_open"
+    },
+    "facing=east,open=true,primed=false": {
+      "model": "crazyalloy_revival:block/coolant_valve_open",
+      "y": 90
+    },
+    "facing=south,open=true,primed=false": {
+      "model": "crazyalloy_revival:block/coolant_valve_open",
+      "y": 180
+    },
+    "facing=west,open=true,primed=false": {
+      "model": "crazyalloy_revival:block/coolant_valve_open",
+      "y": 270
+    },
+    "facing=north,open=true,primed=true": {
+      "model": "crazyalloy_revival:block/coolant_valve_open"
+    },
+    "facing=east,open=true,primed=true": {
+      "model": "crazyalloy_revival:block/coolant_valve_open",
+      "y": 90
+    },
+    "facing=south,open=true,primed=true": {
+      "model": "crazyalloy_revival:block/coolant_valve_open",
+      "y": 180
+    },
+    "facing=west,open=true,primed=true": {
+      "model": "crazyalloy_revival:block/coolant_valve_open",
+      "y": 270
+    }
+  }
+}

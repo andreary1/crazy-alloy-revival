@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable_with_bottom",
+  "textures": {
+    "front": "crazyalloy_revival:block/component_processor_front_working",
+    "side": "crazyalloy_revival:block/component_processor_side",
+    "top": "crazyalloy_revival:block/component_processor_top",
+    "bottom": "crazyalloy_revival:block/component_processor_bottom"
+  }
+}

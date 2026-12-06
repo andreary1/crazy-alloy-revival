@@ -1,0 +1,24 @@
+{
+  "display": {
+    "icon": {
+      "id": "crazyalloy_revival:component_processor",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancements.crazyalloy_revival.refurbished.title"
+    },
+    "description": {
+      "translate": "advancements.crazyalloy_revival.refurbished.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "crazyalloy_revival:raw_nexite"
+}

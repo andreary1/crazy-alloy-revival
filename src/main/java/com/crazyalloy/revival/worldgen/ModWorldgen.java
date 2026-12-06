@@ -32,6 +32,8 @@ public final class ModWorldgen {
 
     /** Techville (1.0.0), placed by {@link TechRegion}. */
     public static final ResourceKey<Biome> TECHVILLE = ResourceKey.create(Registries.BIOME, CrazyAlloyRevival.id("techville"));
+    /** The Scrap Caverns (1.0.0 part 2): the dumps under Techville, placed by {@link TechRegion}. */
+    public static final ResourceKey<Biome> SCRAP_CAVERNS = ResourceKey.create(Registries.BIOME, CrazyAlloyRevival.id("scrap_caverns"));
 
     private ModWorldgen() {}
 
@@ -54,13 +56,13 @@ public final class ModWorldgen {
         }
         int techWeight = RevivalConfig.TECH_REGION_WEIGHT.get();
         if (techWeight > 0 && RevivalConfig.TECHVILLE_ENABLED.get()) {
-            Regions.register(new TechRegion(CrazyAlloyRevival.id("overworld_tech"), techWeight));
+            Regions.register(new TechRegion(CrazyAlloyRevival.id("overworld_tech"), techWeight, RevivalConfig.SCRAP_CAVERNS_ENABLED.get()));
         } else {
             CrazyAlloyRevival.LOGGER.info("Crazy Alloy tech region disabled by config");
         }
         SurfaceRuleManager.addSurfaceRules(SurfaceRuleManager.RuleCategory.OVERWORLD, CrazyAlloyRevival.MOD_ID,
                 SurfaceRules.sequence(candyCaveSurface(), mushroomDepthsSurface(), sweetForestSurface(), jellyBeanFieldsSurface(), mysticGroveSurface(),
-                        techvilleSurface()));
+                        techvilleSurface(), scrapCavernsSurface()));
     }
 
     /**
@@ -149,6 +151,28 @@ public final class ModWorldgen {
                         SurfaceRules.ifTrue(aboveWater, SurfaceRules.sequence(SurfaceRules.ifTrue(SurfaceRules.not(SurfaceRules.steep()), paved), grass)),
                         dirt)),
                 SurfaceRules.ifTrue(SurfaceRules.UNDER_FLOOR, dirt)));
+    }
+
+    /**
+     * Scrap Caverns floors and ceilings: dark rock (tuff, deepslate) with stretches of rusted metal plates and
+     * greenish oxidized copper plates on the floors, tuff on the ceilings. Heaps, cables, screens and batteries come
+     * from features.
+     */
+    private static SurfaceRules.RuleSource scrapCavernsSurface() {
+        SurfaceRules.RuleSource rust = SurfaceRules.state(ModBlocks.RUSTY_METAL_FLOOR.get().defaultBlockState());
+        SurfaceRules.RuleSource green = SurfaceRules.state(net.minecraft.world.level.block.Blocks.WAXED_OXIDIZED_CUT_COPPER.defaultBlockState());
+        SurfaceRules.RuleSource tuff = SurfaceRules.state(net.minecraft.world.level.block.Blocks.TUFF.defaultBlockState());
+        SurfaceRules.RuleSource deep = SurfaceRules.state(net.minecraft.world.level.block.Blocks.COBBLED_DEEPSLATE.defaultBlockState());
+        SurfaceRules.RuleSource floor = SurfaceRules.sequence(
+                SurfaceRules.ifTrue(SurfaceRules.noiseCondition(Noises.CALCITE, 0.25D), rust),
+                SurfaceRules.ifTrue(SurfaceRules.noiseCondition(Noises.GRAVEL, 0.3D), green),
+                SurfaceRules.ifTrue(SurfaceRules.noiseCondition(Noises.PATCH, 0.0D), tuff),
+                SurfaceRules.ifTrue(SurfaceRules.noiseCondition(Noises.PATCH, -0.3D), deep));
+        SurfaceRules.RuleSource ceiling = SurfaceRules.ifTrue(SurfaceRules.noiseCondition(Noises.PATCH, -0.2D), tuff);
+        SurfaceRules.ConditionSource floorLayers = SurfaceRules.stoneDepthCheck(0, false, CaveSurface.FLOOR);
+        SurfaceRules.ConditionSource ceilingLayers = SurfaceRules.stoneDepthCheck(0, false, CaveSurface.CEILING);
+        return SurfaceRules.ifTrue(SurfaceRules.isBiome(SCRAP_CAVERNS), SurfaceRules.ifTrue(SurfaceRules.not(SurfaceRules.abovePreliminarySurface()),
+                SurfaceRules.sequence(SurfaceRules.ifTrue(floorLayers, floor), SurfaceRules.ifTrue(ceilingLayers, ceiling))));
     }
 
     /** Green jelly on top, a yellow layer below it, red jelly at the bottom of lakes and rivers. */

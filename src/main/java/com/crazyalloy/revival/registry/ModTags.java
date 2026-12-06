@@ -37,6 +37,9 @@ public final class ModTags {
         /** What the Alloy Picker cannot harvest (diamond-tier and netherite-tier blocks). */
         public static final TagKey<Block> INCORRECT_FOR_ALLOY_TOOL = TagKey.create(Registries.BLOCK, CrazyAlloyRevival.id("incorrect_for_alloy_tool"));
 
+        /** The mod's scrap heaps (Scrap Pile, Circuit Scrap, Cable Scrap): what Scrap Crabs rummage in and Scrap Compactors collect. */
+        public static final TagKey<Block> SCRAP_HEAPS = TagKey.create(Registries.BLOCK, CrazyAlloyRevival.id("scrap_heaps"));
+
         private Blocks() {}
     }
 
@@ -49,4 +52,11 @@ public final class ModTags {
     }
 
     private ModTags() {}
+
+    public static final class Fluids {
+        /** Coolant (1.0.0), source and flowing. */
+        public static final TagKey<net.minecraft.world.level.material.Fluid> COOLANT = TagKey.create(Registries.FLUID, CrazyAlloyRevival.id("coolant"));
+
+        private Fluids() {}
+    }
 }

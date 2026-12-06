@@ -1,0 +1,11 @@
+{
+  "type": "crazyalloy_revival:mushroom_cave_structure",
+  "biomes": "#crazyalloy_revival:has_structure/coolant_reservoir",
+  "step": "underground_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_box",
+  "template": "crazyalloy_revival:coolant_reservoir",
+  "min_y": -44,
+  "max_y": 24,
+  "clearance": 6
+}

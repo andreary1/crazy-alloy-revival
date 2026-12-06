@@ -477,9 +477,9 @@ def gen_worldgen():
                 "placement": {"type": "minecraft:random_spread", "spacing": sp, "separation": sep, "salt": salt}})
     # Service outposts are small and frequent; condition, occupants and resources vary by variant.
     jigsaw("service_outpost", [("service_outpost_preserved", 3), ("service_outpost_overgrown", 3), ("service_outpost_guarded", 2)],
-           -1, "beard_thin", {"rare": (24, 10), "normal": (14, 6), "common": (9, 4)}, 584120931)
+           0, "beard_thin", {"rare": (24, 10), "normal": (14, 6), "common": (9, 4)}, 584120931)
     jigsaw("signal_tower", [("signal_tower_public", 2), ("signal_tower_restricted", 1)],
-           -1, "beard_thin", {"rare": (40, 18), "normal": (28, 12), "common": (18, 8)}, 129847112)
+           0, "beard_thin", {"rare": (40, 18), "normal": (28, 12), "common": (18, 8)}, 129847112)
     # Utility access: the hatch sits at ground level (template y 5), a small frame above it; the passage is underground
     # and the template carries its own walls (no terrain adaptation).
     jigsaw("utility_access", [("utility_access", 1)], -6, "none", {"rare": (32, 14), "normal": (22, 9), "common": (14, 6)}, 772013458)

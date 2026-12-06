@@ -1,0 +1,13 @@
+{
+  "feature": "crazyalloy_revival:ore_nexite_stone",
+  "placement": [
+    {
+      "type": "crazyalloy_revival:alloy_ore",
+      "ore": "nexite",
+      "variant": "stone"
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

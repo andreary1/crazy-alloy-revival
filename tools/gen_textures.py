@@ -489,4 +489,6 @@ if __name__ == "__main__":
     gen_textures_v10c.main()
     import gen_textures_v11  # tools/gen_textures_v11.py: 1.0.0 part 1 (Techville blocks, robots, drone, crab, tech items)
     gen_textures_v11.main()
+    import gen_textures_v11b  # tools/gen_textures_v11b.py: 1.0.0 part 2 (Scrap Caverns, coolant, batteries, Nexite, the company, worm, compactor)
+    gen_textures_v11b.main()
     print("textures generated")

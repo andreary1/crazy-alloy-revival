@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable_with_bottom",
+  "textures": {
+    "front": "crazyalloy_revival:block/computer_carcass_front",
+    "side": "crazyalloy_revival:block/computer_carcass_side",
+    "top": "crazyalloy_revival:block/computer_carcass_top",
+    "bottom": "crazyalloy_revival:block/computer_carcass_top"
+  }
+}
