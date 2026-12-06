@@ -84,5 +84,10 @@ public class ExportMeshes {
             int v = i;
             dump(shells[i], ScrapCrabModel::createBodyLayer, ScrapCrabModel::new, () -> { RevivalRenderState st = new RevivalRenderState(); st.variant = v; return st; }, out);
         }
+        // 1.0.0 part 2: the Cable Worm reared up (awake) and coiled (hidden), the Scrap Compactor bare and plated.
+        dump("cable_worm", CableWormModel::createBodyLayer, CableWormModel::new, () -> { RevivalRenderState st = new RevivalRenderState(); st.phase = 1; st.stance = 1.0F; st.ageInTicks = 12.0F; return st; }, out);
+        dump("cable_worm_coiled", CableWormModel::createBodyLayer, CableWormModel::new, () -> { RevivalRenderState st = new RevivalRenderState(); st.phase = 0; st.counter = 1; return st; }, out);
+        dump("scrap_compactor", ScrapCompactorModel::createBodyLayer, ScrapCompactorModel::new, RevivalRenderState::new, out);
+        dump("scrap_compactor_plated", ScrapCompactorModel::createBodyLayer, ScrapCompactorModel::new, () -> { RevivalRenderState st = new RevivalRenderState(); st.extra = 1.0F; return st; }, out);
     }
 }
