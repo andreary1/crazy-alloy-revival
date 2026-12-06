@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "crazyalloy_revival:metal_floor",
+    "minecraft:water_bucket"
+  ],
+  "result": {
+    "id": "crazyalloy_revival:rusty_metal_floor",
+    "count": 1
+  }
+}

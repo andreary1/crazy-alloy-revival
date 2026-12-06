@@ -77,7 +77,7 @@ public class Fairy extends PathfinderMob {
         return flyingNavigation(this, level);
     }
 
-    static PathNavigation flyingNavigation(PathfinderMob mob, Level level) {
+    public static PathNavigation flyingNavigation(PathfinderMob mob, Level level) {
         FlyingPathNavigation navigation = new FlyingPathNavigation(mob, level);
         navigation.setCanOpenDoors(false);
         navigation.setCanFloat(true);

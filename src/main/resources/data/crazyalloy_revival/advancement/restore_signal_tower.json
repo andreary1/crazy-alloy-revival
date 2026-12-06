@@ -1,0 +1,27 @@
+{
+  "display": {
+    "icon": {
+      "id": "crazyalloy_revival:signal_tower_control",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancements.crazyalloy_revival.restore_signal_tower.title"
+    },
+    "description": {
+      "translate": "advancements.crazyalloy_revival.restore_signal_tower.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "crazyalloy_revival:charged_up",
+  "rewards": {
+    "experience": 50
+  }
+}

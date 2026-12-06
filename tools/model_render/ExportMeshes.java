@@ -76,5 +76,13 @@ public class ExportMeshes {
         dump("living_card", LivingCardModel::createBodyLayer, LivingCardModel::new, RevivalRenderState::new, out);
         dump("living_dice", LivingDiceModel::createBodyLayer, LivingDiceModel::new, RevivalRenderState::new, out);
         dump("slot_machine", SlotMachineModel::createBodyLayer, SlotMachineModel::new, RevivalRenderState::new, out);
+        dump("maintenance_robot", MaintenanceRobotModel::createBodyLayer, MaintenanceRobotModel::new, RevivalRenderState::new, out);
+        dump("gardener_robot", GardenerRobotModel::createBodyLayer, GardenerRobotModel::new, RevivalRenderState::new, out);
+        dump("security_drone", SecurityDroneModel::createBodyLayer, SecurityDroneModel::new, RevivalRenderState::new, out);
+        String[] shells = {"scrap_crab_metal_box", "scrap_crab_monitor", "scrap_crab_computer_case"};
+        for (int i = 0; i < 3; i++) {
+            int v = i;
+            dump(shells[i], ScrapCrabModel::createBodyLayer, ScrapCrabModel::new, () -> { RevivalRenderState st = new RevivalRenderState(); st.variant = v; return st; }, out);
+        }
     }
 }

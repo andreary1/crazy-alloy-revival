@@ -34,6 +34,9 @@ public record StructureFrequencyCondition(RevivalConfig.StructureFrequency frequ
             case "cloud_arena" -> RevivalConfig.CLOUD_ARENA_FREQUENCY;
             case "champion_arena" -> RevivalConfig.CHAMPION_ARENA_FREQUENCY;
             case "casino" -> RevivalConfig.CASINO_FREQUENCY;
+            case "service_outpost" -> RevivalConfig.SERVICE_OUTPOST_FREQUENCY;
+            case "signal_tower" -> RevivalConfig.SIGNAL_TOWER_FREQUENCY;
+            case "utility_access" -> RevivalConfig.UTILITY_ACCESS_FREQUENCY;
             default -> RevivalConfig.COOKIE_HUT_FREQUENCY;
         };
         return setting.get() == frequency;

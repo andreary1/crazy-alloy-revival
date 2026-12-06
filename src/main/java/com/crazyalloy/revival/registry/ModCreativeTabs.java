@@ -33,5 +33,13 @@ public final class ModCreativeTabs {
             .displayItems((params, output) -> ModItems.ENCHANTED_TAB_ORDER.forEach(item -> output.accept(item.get())))
             .build());
 
+    /** The technological saga (1.0.0): Techville, its robots, drones and machines. */
+    public static final Supplier<CreativeModeTab> TECH = TABS.register("tech", () -> CreativeModeTab.builder()
+            .title(Component.translatable("itemGroup.crazyalloy_revival.tech"))
+            .icon(() -> new ItemStack(ModItems.MAINTENANCE_TOOL.get()))
+            .withTabsBefore(CrazyAlloyRevival.id("enchanted"))
+            .displayItems((params, output) -> ModItems.TECH_TAB_ORDER.forEach(item -> output.accept(item.get())))
+            .build());
+
     private ModCreativeTabs() {}
 }

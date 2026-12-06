@@ -97,6 +97,10 @@ public final class CommonEvents {
         event.put(ModEntities.CLOUD_DOG.get(), com.crazyalloy.revival.entity.CloudDog.createAttributes().build());
         event.put(ModEntities.MUSHROOM_CYCLOPS.get(), com.crazyalloy.revival.entity.MushroomCyclops.createAttributes().build());
         event.put(ModEntities.MUSHROOMCOPTER.get(), com.crazyalloy.revival.entity.Mushroomcopter.createAttributes().build());
+        event.put(ModEntities.MAINTENANCE_ROBOT.get(), com.crazyalloy.revival.entity.tech.MaintenanceRobot.createAttributes().build());
+        event.put(ModEntities.GARDENER_ROBOT.get(), com.crazyalloy.revival.entity.tech.GardenerRobot.createAttributes().build());
+        event.put(ModEntities.SECURITY_DRONE.get(), com.crazyalloy.revival.entity.tech.SecurityDrone.createAttributes().build());
+        event.put(ModEntities.SCRAP_CRAB.get(), com.crazyalloy.revival.entity.tech.ScrapCrab.createAttributes().build());
     }
 
     @SubscribeEvent
@@ -140,6 +144,10 @@ public final class CommonEvents {
         ground(event, ModEntities.CLOUD_DOG.get(), com.crazyalloy.revival.entity.CloudDog::checkSpawnRules);
         ground(event, ModEntities.MUSHROOM_CYCLOPS.get(), com.crazyalloy.revival.entity.MushroomCyclops::checkSpawnRules);
         ground(event, ModEntities.MUSHROOMCOPTER.get(), com.crazyalloy.revival.entity.Mushroomcopter::checkSpawnRules);
+        ground(event, ModEntities.MAINTENANCE_ROBOT.get(), com.crazyalloy.revival.entity.tech.MaintenanceRobot::checkSpawnRules);
+        ground(event, ModEntities.GARDENER_ROBOT.get(), com.crazyalloy.revival.entity.tech.GardenerRobot::checkSpawnRules);
+        ground(event, ModEntities.SECURITY_DRONE.get(), com.crazyalloy.revival.entity.tech.SecurityDrone::checkSpawnRules);
+        ground(event, ModEntities.SCRAP_CRAB.get(), com.crazyalloy.revival.entity.tech.ScrapCrab::checkSpawnRules);
         event.register(ModEntities.JELLY_SHARK.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 JellyShark::checkSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
     }
@@ -203,6 +211,15 @@ public final class CommonEvents {
         event.setDamageMultiplier(event.getDamageMultiplier() * 0.5F);
         if (!entity.level().isClientSide()) {
             boots.hurtAndBreak(1, entity, net.minecraft.world.entity.EquipmentSlot.FEET);
+        }
+    }
+
+    /** Breaking a Scrap Pile angers the Scrap Crabs around it (1.0.0). */
+    @SubscribeEvent
+    static void onBlockBreak(net.neoforged.neoforge.event.level.block.BreakBlockEvent event) {
+        if (event.getState().is(com.crazyalloy.revival.registry.ModBlocks.SCRAP_PILE.get())
+                && event.getLevel() instanceof net.minecraft.server.level.ServerLevel level) {
+            com.crazyalloy.revival.entity.tech.ScrapCrab.onScrapBroken(level, event.getPos(), event.getPlayer());
         }
     }
 

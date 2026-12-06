@@ -96,6 +96,27 @@ public final class RevivalConfig {
     public static final ModConfigSpec.BooleanValue SLOT_MACHINE_DRAW;
     public static final ModConfigSpec.BooleanValue SLOT_MACHINE_THREATS;
     public static final ModConfigSpec.BooleanValue RANDOM_DICE_SUMMONS;
+    // 1.0.0: Techville (Tech tab)
+    public static final ModConfigSpec.BooleanValue TECHVILLE_ENABLED;
+    public static final ModConfigSpec.IntValue TECH_REGION_WEIGHT;
+    public static final ModConfigSpec.EnumValue<StructureFrequency> SERVICE_OUTPOST_FREQUENCY;
+    public static final ModConfigSpec.EnumValue<StructureFrequency> SIGNAL_TOWER_FREQUENCY;
+    public static final ModConfigSpec.EnumValue<StructureFrequency> UTILITY_ACCESS_FREQUENCY;
+    public static final ModConfigSpec.BooleanValue SECURITY_DRONES;
+    public static final ModConfigSpec.BooleanValue ROBOT_REPAIRS;
+    public static final ModConfigSpec.BooleanValue MAINTENANCE_BREAKDOWNS;
+    public static final ModConfigSpec.DoubleValue MAINTENANCE_BREAKDOWN_CHANCE;
+    public static final ModConfigSpec.IntValue SECURITY_DRONE_ZONE_RADIUS;
+    public static final ModConfigSpec.IntValue SECURITY_DRONE_WARN_TICKS;
+    public static final ModConfigSpec.IntValue SECURITY_DRONE_CHASE_RANGE;
+    public static final ModConfigSpec.DoubleValue SECURITY_DRONE_DAMAGE;
+    public static final ModConfigSpec.IntValue CHARGING_STATION_CAPACITY;
+    public static final ModConfigSpec.IntValue CHARGING_STATION_REGEN_TICKS;
+    public static final ModConfigSpec.IntValue SIGNAL_TOWER_MAP_ENTRIES;
+    public static final ModConfigSpec.IntValue SIGNAL_TOWER_MAP_RADIUS;
+    public static final ModConfigSpec.DoubleValue MAINTENANCE_ROBOT_SPAWN_CHANCE;
+    public static final ModConfigSpec.DoubleValue GARDENER_ROBOT_SPAWN_CHANCE;
+    public static final ModConfigSpec.DoubleValue SCRAP_CRAB_SPAWN_CHANCE;
     public static final ModConfigSpec.DoubleValue CLOUD_FIGHTER_SPAWN_CHANCE;
     public static final ModConfigSpec.DoubleValue CLOUD_DOG_SPAWN_CHANCE;
     public static final ModConfigSpec.DoubleValue GIANT_SPAWN_CHANCE;
@@ -355,6 +376,78 @@ public final class RevivalConfig {
                 .define("randomDiceSummons", true);
         b.pop();
 
+        b.comment("Techville, the technological Overworld biome (1.0.0), its robots, drones, machines and structures.")
+                .translation("crazyalloy_revival.configuration.techville").push("techville");
+        TECHVILLE_ENABLED = b
+                .comment("Generate Techville in new chunks (it replaces part of the Plains, Sunflower Plains, Birch Forests and Meadows of its own region).")
+                .translation("crazyalloy_revival.configuration.techvilleEnabled").worldRestart()
+                .define("techvilleEnabled", true);
+        TECH_REGION_WEIGHT = b
+                .comment("Weight of the Techville region among TerraBlender Overworld regions (vanilla has 10). 0 disables Techville.")
+                .translation("crazyalloy_revival.configuration.techRegionWeight").worldRestart()
+                .defineInRange("techRegionWeight", 3, 0, 50);
+        SERVICE_OUTPOST_FREQUENCY = b
+                .comment("How often Service Outposts appear in Techville. DISABLED removes them from new chunks.")
+                .translation("crazyalloy_revival.configuration.serviceOutpostFrequency").worldRestart()
+                .defineEnum("serviceOutpostFrequency", StructureFrequency.NORMAL);
+        SIGNAL_TOWER_FREQUENCY = b
+                .comment("How often Signal Towers appear in Techville. DISABLED removes them from new chunks.")
+                .translation("crazyalloy_revival.configuration.signalTowerFrequency").worldRestart()
+                .defineEnum("signalTowerFrequency", StructureFrequency.NORMAL);
+        UTILITY_ACCESS_FREQUENCY = b
+                .comment("How often Utility Accesses (service entrances to the ground below) appear in Techville. DISABLED removes them from new chunks.")
+                .translation("crazyalloy_revival.configuration.utilityAccessFrequency").worldRestart()
+                .defineEnum("utilityAccessFrequency", StructureFrequency.NORMAL);
+        SECURITY_DRONES = b
+                .comment("Guarded Service Outposts and restricted Signal Towers have Security Drones. If false, drones placed by structures vanish when first loaded.")
+                .translation("crazyalloy_revival.configuration.securityDrones")
+                .define("securityDrones", true);
+        ROBOT_REPAIRS = b
+                .comment("Maintenance Robots repair damaged maintenance blocks (Maintenance Panels and Service Lamps; never any other block). If false they only inspect.")
+                .translation("crazyalloy_revival.configuration.robotRepairs")
+                .define("robotRepairs", true);
+        MAINTENANCE_BREAKDOWNS = b
+                .comment("Revival proposal: maintenance blocks generated in Techville structures now and then break down, so the robots have work. Blocks placed by players never break down.")
+                .translation("crazyalloy_revival.configuration.maintenanceBreakdowns")
+                .define("maintenanceBreakdowns", true);
+        MAINTENANCE_BREAKDOWN_CHANCE = b
+                .comment("Chance per random tick that a generated maintenance block gets worse (working to sparking, sparking to dark).")
+                .translation("crazyalloy_revival.configuration.maintenanceBreakdownChance")
+                .defineInRange("maintenanceBreakdownChance", 0.01, 0.0, 1.0);
+        SECURITY_DRONE_ZONE_RADIUS = b
+                .comment("Radius in blocks of a Security Drone's restricted zone around its post.")
+                .translation("crazyalloy_revival.configuration.securityDroneZoneRadius")
+                .defineInRange("securityDroneZoneRadius", 9, 3, 32);
+        SECURITY_DRONE_WARN_TICKS = b
+                .comment("Ticks a player may stay in a restricted zone after the warning before the drone attacks (20 ticks = 1 second).")
+                .translation("crazyalloy_revival.configuration.securityDroneWarnTicks")
+                .defineInRange("securityDroneWarnTicks", 60, 0, 400);
+        SECURITY_DRONE_CHASE_RANGE = b
+                .comment("How far from its post (blocks) a Security Drone follows a target before it searches briefly and returns.")
+                .translation("crazyalloy_revival.configuration.securityDroneChaseRange")
+                .defineInRange("securityDroneChaseRange", 18, 4, 64);
+        SECURITY_DRONE_DAMAGE = b
+                .comment("Damage of a Security Drone's energy pulse (2 = one heart).")
+                .translation("crazyalloy_revival.configuration.securityDroneDamage")
+                .defineInRange("securityDroneDamage", 4.0, 0.0, 40.0);
+        CHARGING_STATION_CAPACITY = b
+                .comment("Energy units a Charging Station holds (one robot recharge or one tool recharge uses 1, an Empty Energy Cell uses 2).")
+                .translation("crazyalloy_revival.configuration.chargingStationCapacity")
+                .defineInRange("chargingStationCapacity", 8, 1, 64);
+        CHARGING_STATION_REGEN_TICKS = b
+                .comment("Ticks a working Charging Station needs to regain one energy unit (20 ticks = 1 second).")
+                .translation("crazyalloy_revival.configuration.chargingStationRegenTicks")
+                .defineInRange("chargingStationRegenTicks", 1200, 20, 72000);
+        SIGNAL_TOWER_MAP_ENTRIES = b
+                .comment("How many nearby points of interest a restored Signal Tower's map shows (it can show the nearest Service Outpost and the nearest Utility Access).")
+                .translation("crazyalloy_revival.configuration.signalTowerMapEntries")
+                .defineInRange("signalTowerMapEntries", 2, 1, 2);
+        SIGNAL_TOWER_MAP_RADIUS = b
+                .comment("How far (in chunks) a restored Signal Tower searches for points of interest.")
+                .translation("crazyalloy_revival.configuration.signalTowerMapRadius")
+                .defineInRange("signalTowerMapRadius", 32, 4, 100);
+        b.pop();
+
         b.comment("Creature spawning. Each value is the chance (0 to 1) that a natural spawn attempt is allowed.").translation("crazyalloy_revival.configuration.spawns").push("spawns");
         CANDY_TUBE_DOG_SPAWN_CHANCE = b
                 .translation("crazyalloy_revival.configuration.candyTubeDogSpawnChance")
@@ -434,6 +527,18 @@ public final class RevivalConfig {
         GIANT_SPAWN_CHANCE = b
                 .translation("crazyalloy_revival.configuration.giantSpawnChance")
                 .defineInRange("giantSpawnChance", 1.0, 0.0, 1.0);
+        MAINTENANCE_ROBOT_SPAWN_CHANCE = b
+                .comment("Chance that a natural Maintenance Robot spawn attempt in Techville is allowed.")
+                .translation("crazyalloy_revival.configuration.maintenanceRobotSpawnChance")
+                .defineInRange("maintenanceRobotSpawnChance", 1.0, 0.0, 1.0);
+        GARDENER_ROBOT_SPAWN_CHANCE = b
+                .comment("Chance that a natural Gardener Robot spawn attempt in Techville is allowed.")
+                .translation("crazyalloy_revival.configuration.gardenerRobotSpawnChance")
+                .defineInRange("gardenerRobotSpawnChance", 1.0, 0.0, 1.0);
+        SCRAP_CRAB_SPAWN_CHANCE = b
+                .comment("Chance that a natural Scrap Crab spawn attempt in Techville is allowed.")
+                .translation("crazyalloy_revival.configuration.scrapCrabSpawnChance")
+                .defineInRange("scrapCrabSpawnChance", 1.0, 0.0, 1.0);
         CLOUD_FIGHTER_SPAWN_CHANCE = b
                 .translation("crazyalloy_revival.configuration.cloudFighterSpawnChance")
                 .defineInRange("cloudFighterSpawnChance", 1.0, 0.0, 1.0);

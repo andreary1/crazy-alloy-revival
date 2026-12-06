@@ -107,6 +107,10 @@ public final class CrazyAlloyRevivalClient {
         event.registerLayerDefinition(ModModelLayers.LIVING_CARD, com.crazyalloy.revival.client.model.LivingCardModel::createBodyLayer);
         event.registerLayerDefinition(ModModelLayers.LIVING_DICE, com.crazyalloy.revival.client.model.LivingDiceModel::createBodyLayer);
         event.registerLayerDefinition(ModModelLayers.SLOT_MACHINE, com.crazyalloy.revival.client.model.SlotMachineModel::createBodyLayer);
+        event.registerLayerDefinition(ModModelLayers.MAINTENANCE_ROBOT, com.crazyalloy.revival.client.model.MaintenanceRobotModel::createBodyLayer);
+        event.registerLayerDefinition(ModModelLayers.GARDENER_ROBOT, com.crazyalloy.revival.client.model.GardenerRobotModel::createBodyLayer);
+        event.registerLayerDefinition(ModModelLayers.SECURITY_DRONE, com.crazyalloy.revival.client.model.SecurityDroneModel::createBodyLayer);
+        event.registerLayerDefinition(ModModelLayers.SCRAP_CRAB, com.crazyalloy.revival.client.model.ScrapCrabModel::createBodyLayer);
     }
 
     @SubscribeEvent
@@ -211,6 +215,7 @@ public final class CrazyAlloyRevivalClient {
         event.registerEntityRenderer(ModEntities.SPORE_SHOT.get(), c -> new ThrownItemRenderer<>(c, 0.75F, false));
         event.registerEntityRenderer(ModEntities.SPELL_BOLT.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
         registerCasino(event);
+        registerTech(event);
     }
 
     /** 0.9.0 Casino creatures and the thrown card and die. */
@@ -228,6 +233,32 @@ public final class CrazyAlloyRevivalClient {
         });
         event.registerEntityRenderer(ModEntities.THROWING_CARD.get(), com.crazyalloy.revival.client.renderer.ThrowingCardRenderer::new);
         event.registerEntityRenderer(ModEntities.RANDOM_DICE.get(), com.crazyalloy.revival.client.renderer.RandomDiceRenderer::new);
+    }
+
+    /** 1.0.0 Techville robots, drone and crab. */
+    private static void registerTech(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerEntityRenderer(ModEntities.MAINTENANCE_ROBOT.get(), c -> {
+            var renderer = new RevivalMobRenderer<>(c,
+                    new com.crazyalloy.revival.client.model.MaintenanceRobotModel(c.bakeLayer(ModModelLayers.MAINTENANCE_ROBOT)), 0.5F, "maintenance_robot", 1.0F);
+            renderer.addLayer(new com.crazyalloy.revival.client.renderer.LightsLayer<>(renderer, "maintenance_robot"));
+            return renderer;
+        });
+        event.registerEntityRenderer(ModEntities.GARDENER_ROBOT.get(), c -> {
+            var renderer = new RevivalMobRenderer<>(c,
+                    new com.crazyalloy.revival.client.model.GardenerRobotModel(c.bakeLayer(ModModelLayers.GARDENER_ROBOT)), 0.5F, "gardener_robot", 1.0F);
+            renderer.addLayer(new com.crazyalloy.revival.client.renderer.LightsLayer<>(renderer, "gardener_robot"));
+            return renderer;
+        });
+        event.registerEntityRenderer(ModEntities.SECURITY_DRONE.get(), c -> {
+            var renderer = new RevivalMobRenderer<>(c,
+                    new com.crazyalloy.revival.client.model.SecurityDroneModel(c.bakeLayer(ModModelLayers.SECURITY_DRONE)), 0.4F, "security_drone", 1.0F);
+            renderer.addLayer(new com.crazyalloy.revival.client.renderer.PhaseLightsLayer<>(renderer, "security_drone", 3, "blue", "yellow", "red", "yellow"));
+            return renderer;
+        });
+        event.registerEntityRenderer(ModEntities.SCRAP_CRAB.get(), c -> new RevivalMobRenderer<>(c,
+                new com.crazyalloy.revival.client.model.ScrapCrabModel(c.bakeLayer(ModModelLayers.SCRAP_CRAB)), 0.45F,
+                new String[] {"scrap_crab_metal_box", "scrap_crab_monitor", "scrap_crab_computer_case"}, 1.0F));
+        event.registerEntityRenderer(ModEntities.ENERGY_PULSE.get(), c -> new ThrownItemRenderer<>(c, 1.0F, true));
     }
 
     @SubscribeEvent

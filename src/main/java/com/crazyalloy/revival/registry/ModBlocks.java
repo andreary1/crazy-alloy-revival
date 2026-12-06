@@ -326,5 +326,68 @@ public final class ModBlocks {
             p -> new PressurePlateBlock(BlockSetType.DARK_OAK, p),
             p -> p.mapColor(MapColor.TERRACOTTA_CYAN).forceSolidOn().instrument(NoteBlockInstrument.BASS).noCollision().strength(0.5F).ignitedByLava().pushReaction(PushReaction.DESTROY));
 
+    // --- Techville (1.0.0, Tech tab) ----------------------------------------------------------
+    private static BlockBehaviour.Properties concrete(BlockBehaviour.Properties p) {
+        return p.mapColor(MapColor.QUARTZ).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.8F, 6.0F);
+    }
+
+    private static BlockBehaviour.Properties metal(BlockBehaviour.Properties p) {
+        return p.mapColor(MapColor.METAL).requiresCorrectToolForDrops().strength(3.0F, 6.0F).sound(SoundType.METAL);
+    }
+
+    public static final DeferredBlock<Block> TECHVILLE_CONCRETE = BLOCKS.registerSimpleBlock("techville_concrete", ModBlocks::concrete);
+    public static final DeferredBlock<Block> CRACKED_TECHVILLE_CONCRETE = BLOCKS.registerSimpleBlock("cracked_techville_concrete", ModBlocks::concrete);
+    public static final DeferredBlock<Block> METAL_FLOOR = BLOCKS.registerSimpleBlock("metal_floor", ModBlocks::metal);
+    public static final DeferredBlock<Block> RUSTY_METAL_FLOOR = BLOCKS.registerSimpleBlock("rusty_metal_floor", p -> metal(p).mapColor(MapColor.TERRACOTTA_ORANGE));
+    public static final DeferredBlock<Block> ASPHALT = BLOCKS.registerSimpleBlock("asphalt",
+            p -> p.mapColor(MapColor.COLOR_GRAY).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.5F, 6.0F));
+    /** Asphalt with a dashed line along its axis (x or z: the road direction). */
+    public static final DeferredBlock<RotatedPillarBlock> ASPHALT_LINE = BLOCKS.registerBlock("asphalt_line", RotatedPillarBlock::new,
+            p -> p.mapColor(MapColor.COLOR_GRAY).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.5F, 6.0F));
+    public static final DeferredBlock<Block> HAZARD_FLOOR = BLOCKS.registerSimpleBlock("hazard_floor", p -> metal(p).mapColor(MapColor.COLOR_YELLOW));
+    public static final DeferredBlock<net.minecraft.world.level.block.TransparentBlock> TECH_GLASS = BLOCKS.registerBlock("tech_glass",
+            net.minecraft.world.level.block.TransparentBlock::new,
+            p -> p.mapColor(MapColor.COLOR_LIGHT_BLUE).strength(0.6F).sound(SoundType.GLASS).noOcclusion()
+                    .isValidSpawn((s, l, pos, t) -> false).isRedstoneConductor((s, l, pos) -> false).isSuffocating((s, l, pos) -> false).isViewBlocking((s, l, pos) -> false));
+    /** Heap of discarded electronics: the Scrap Crabs' home ground; drops Scrap Metal. */
+    public static final DeferredBlock<Block> SCRAP_PILE = BLOCKS.registerSimpleBlock("scrap_pile",
+            p -> p.mapColor(MapColor.COLOR_GRAY).strength(1.0F, 2.0F).sound(SoundType.METAL));
+    /** A tree trunk grown round old cables (Cable Growth). */
+    public static final DeferredBlock<RotatedPillarBlock> WIRED_LOG = BLOCKS.registerBlock("wired_log", RotatedPillarBlock::new,
+            p -> p.mapColor(MapColor.WOOD).instrument(NoteBlockInstrument.BASS).strength(2.0F).sound(SoundType.WOOD).ignitedByLava());
+    /** Loose cables hanging from branches and ledges. */
+    public static final DeferredBlock<net.minecraft.world.level.block.HangingRootsBlock> HANGING_CABLES = BLOCKS.registerBlock("hanging_cables",
+            net.minecraft.world.level.block.HangingRootsBlock::new,
+            p -> p.mapColor(MapColor.COLOR_BLACK).replaceable().noCollision().instabreak().sound(SoundType.HANGING_ROOTS)
+                    .offsetType(BlockBehaviour.OffsetType.XZ).pushReaction(PushReaction.DESTROY));
+    /** Cyan bell flower of the robots' gardens; it glows faintly. */
+    public static final DeferredBlock<FlowerBlock> SIGNAL_FLOWER = BLOCKS.registerBlock("signal_flower",
+            p -> new FlowerBlock(MobEffects.NIGHT_VISION, 5.0F, p),
+            p -> p.mapColor(MapColor.COLOR_CYAN).noCollision().instabreak().sound(SoundType.GRASS).lightLevel(s -> 5)
+                    .offsetType(BlockBehaviour.OffsetType.XZ).pushReaction(PushReaction.DESTROY));
+    public static final DeferredBlock<SaplingBlock> WIRED_SAPLING = BLOCKS.registerBlock("wired_sapling",
+            p -> new SaplingBlock(ModTreeGrowers.WIRED, p),
+            p -> p.mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak().sound(SoundType.GRASS).pushReaction(PushReaction.DESTROY));
+    public static final DeferredBlock<com.crazyalloy.revival.block.tech.PlanterBoxBlock> PLANTER_BOX = BLOCKS.registerBlock("planter_box",
+            com.crazyalloy.revival.block.tech.PlanterBoxBlock::new,
+            p -> p.mapColor(MapColor.DIRT).strength(1.5F).sound(SoundType.ROOTED_DIRT));
+    public static final DeferredBlock<com.crazyalloy.revival.block.tech.MaintenancePanelBlock> MAINTENANCE_PANEL = BLOCKS.registerBlock("maintenance_panel",
+            com.crazyalloy.revival.block.tech.MaintenancePanelBlock::new,
+            p -> metal(p).mapColor(MapColor.QUARTZ).lightLevel(com.crazyalloy.revival.block.tech.MaintenancePanelBlock::light));
+    public static final DeferredBlock<com.crazyalloy.revival.block.tech.ServiceLampBlock> SERVICE_LAMP = BLOCKS.registerBlock("service_lamp",
+            com.crazyalloy.revival.block.tech.ServiceLampBlock::new,
+            p -> p.mapColor(MapColor.METAL).strength(1.5F).sound(SoundType.LANTERN).noOcclusion()
+                    .lightLevel(com.crazyalloy.revival.block.tech.ServiceLampBlock::light));
+    public static final DeferredBlock<com.crazyalloy.revival.block.tech.ChargingStationBlock> CHARGING_STATION = BLOCKS.registerBlock("charging_station",
+            com.crazyalloy.revival.block.tech.ChargingStationBlock::new,
+            p -> metal(p).noOcclusion().lightLevel(com.crazyalloy.revival.block.tech.ChargingStationBlock::light));
+    public static final DeferredBlock<com.crazyalloy.revival.block.tech.SignalLightBlock> SIGNAL_LIGHT = BLOCKS.registerBlock("signal_light",
+            com.crazyalloy.revival.block.tech.SignalLightBlock::new,
+            p -> p.mapColor(MapColor.COLOR_RED).strength(1.0F).sound(SoundType.LANTERN).noOcclusion()
+                    .lightLevel(s -> s.getValue(com.crazyalloy.revival.block.tech.SignalLightBlock.LIT) ? 11 : 1));
+    public static final DeferredBlock<com.crazyalloy.revival.block.tech.SignalTowerControlBlock> SIGNAL_TOWER_CONTROL = BLOCKS.registerBlock("signal_tower_control",
+            com.crazyalloy.revival.block.tech.SignalTowerControlBlock::new,
+            p -> metal(p).strength(5.0F, 9.0F).lightLevel(com.crazyalloy.revival.block.tech.SignalTowerControlBlock::light));
+
     private ModBlocks() {}
 }

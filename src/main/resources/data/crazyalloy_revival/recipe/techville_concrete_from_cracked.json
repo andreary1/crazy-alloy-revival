@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "crazyalloy_revival:cracked_techville_concrete",
+    "minecraft:clay_ball"
+  ],
+  "result": {
+    "id": "crazyalloy_revival:techville_concrete",
+    "count": 1
+  }
+}

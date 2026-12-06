@@ -32,6 +32,8 @@ public final class ModItems {
     public static final List<DeferredItem<? extends Item>> TAB_ORDER = new ArrayList<>();
     /** Order of the Overworld tab: content not tied to a candy biome or dimension (the Bank, stage 7). */
     public static final List<DeferredItem<? extends Item>> OVERWORLD_TAB_ORDER = new ArrayList<>();
+    /** Order of the Tech tab: Techville and the technological saga (1.0.0). */
+    public static final List<DeferredItem<? extends Item>> TECH_TAB_ORDER = new ArrayList<>();
     /** Order of the Enchanted tab: the Mystic Grove and its creatures (stage 8). */
     public static final List<DeferredItem<? extends Item>> ENCHANTED_TAB_ORDER = new ArrayList<>();
 
@@ -328,6 +330,50 @@ public final class ModItems {
             p -> new SpawnEggItem(p.spawnEgg(ModEntities.LIVING_DICE.get()))));
     public static final DeferredItem<SpawnEggItem> SLOT_MACHINE_SPAWN_EGG = overworld(ITEMS.registerItem("slot_machine_spawn_egg",
             p -> new SpawnEggItem(p.spawnEgg(ModEntities.SLOT_MACHINE.get()))));
+
+    // --- Tech tab: Techville (1.0.0) -----------------------------------------------------------
+    public static final DeferredItem<?> TECHVILLE_CONCRETE = tech(ITEMS.registerSimpleBlockItem(ModBlocks.TECHVILLE_CONCRETE));
+    public static final DeferredItem<?> CRACKED_TECHVILLE_CONCRETE = tech(ITEMS.registerSimpleBlockItem(ModBlocks.CRACKED_TECHVILLE_CONCRETE));
+    public static final DeferredItem<?> METAL_FLOOR = tech(ITEMS.registerSimpleBlockItem(ModBlocks.METAL_FLOOR));
+    public static final DeferredItem<?> RUSTY_METAL_FLOOR = tech(ITEMS.registerSimpleBlockItem(ModBlocks.RUSTY_METAL_FLOOR));
+    public static final DeferredItem<?> ASPHALT = tech(ITEMS.registerSimpleBlockItem(ModBlocks.ASPHALT));
+    public static final DeferredItem<?> ASPHALT_LINE = tech(ITEMS.registerSimpleBlockItem(ModBlocks.ASPHALT_LINE));
+    public static final DeferredItem<?> HAZARD_FLOOR = tech(ITEMS.registerSimpleBlockItem(ModBlocks.HAZARD_FLOOR));
+    public static final DeferredItem<?> TECH_GLASS = tech(ITEMS.registerSimpleBlockItem(ModBlocks.TECH_GLASS));
+    public static final DeferredItem<?> SCRAP_PILE = tech(ITEMS.registerSimpleBlockItem(ModBlocks.SCRAP_PILE));
+    public static final DeferredItem<?> WIRED_LOG = tech(ITEMS.registerSimpleBlockItem(ModBlocks.WIRED_LOG));
+    public static final DeferredItem<?> HANGING_CABLES = tech(ITEMS.registerSimpleBlockItem(ModBlocks.HANGING_CABLES));
+    public static final DeferredItem<?> WIRED_SAPLING = tech(ITEMS.registerSimpleBlockItem(ModBlocks.WIRED_SAPLING));
+    public static final DeferredItem<?> SIGNAL_FLOWER = tech(ITEMS.registerSimpleBlockItem(ModBlocks.SIGNAL_FLOWER));
+    public static final DeferredItem<?> PLANTER_BOX = tech(ITEMS.registerSimpleBlockItem(ModBlocks.PLANTER_BOX));
+    public static final DeferredItem<?> MAINTENANCE_PANEL = tech(ITEMS.registerSimpleBlockItem(ModBlocks.MAINTENANCE_PANEL));
+    public static final DeferredItem<?> SERVICE_LAMP = tech(ITEMS.registerSimpleBlockItem(ModBlocks.SERVICE_LAMP));
+    public static final DeferredItem<?> CHARGING_STATION = tech(ITEMS.registerSimpleBlockItem(ModBlocks.CHARGING_STATION, p -> p.rarity(Rarity.UNCOMMON)));
+    public static final DeferredItem<?> SIGNAL_LIGHT = tech(ITEMS.registerSimpleBlockItem(ModBlocks.SIGNAL_LIGHT));
+    public static final DeferredItem<?> SIGNAL_TOWER_CONTROL = tech(ITEMS.registerSimpleBlockItem(ModBlocks.SIGNAL_TOWER_CONTROL, p -> p.rarity(Rarity.UNCOMMON)));
+    public static final DeferredItem<Item> SCRAP_METAL = tech(ITEMS.registerSimpleItem("scrap_metal"));
+    public static final DeferredItem<Item> RECOVERED_CABLE = tech(ITEMS.registerSimpleItem("recovered_cable"));
+    public static final DeferredItem<Item> CIRCUIT_BOARD = tech(ITEMS.registerSimpleItem("circuit_board"));
+    public static final DeferredItem<Item> SENSOR_LENS = tech(ITEMS.registerSimpleItem("sensor_lens", p -> p.rarity(Rarity.UNCOMMON)));
+    /** Not in any tab: only the look of the Security Drone's energy pulse in flight. */
+    public static final DeferredItem<Item> ENERGY_PULSE = ITEMS.registerSimpleItem("energy_pulse");
+    public static final DeferredItem<Item> EMPTY_ENERGY_CELL = tech(ITEMS.registerSimpleItem("empty_energy_cell", p -> p.stacksTo(16)));
+    public static final DeferredItem<Item> ENERGY_CELL = tech(ITEMS.registerSimpleItem("energy_cell", p -> p.stacksTo(16).rarity(Rarity.UNCOMMON)));
+    public static final DeferredItem<com.crazyalloy.revival.item.MaintenanceToolItem> MAINTENANCE_TOOL = tech(ITEMS.registerItem("maintenance_tool",
+            com.crazyalloy.revival.item.MaintenanceToolItem::new, p -> p.durability(64).rarity(Rarity.UNCOMMON)));
+    public static final DeferredItem<SpawnEggItem> MAINTENANCE_ROBOT_SPAWN_EGG = tech(ITEMS.registerItem("maintenance_robot_spawn_egg",
+            p -> new SpawnEggItem(p.spawnEgg(ModEntities.MAINTENANCE_ROBOT.get()))));
+    public static final DeferredItem<SpawnEggItem> GARDENER_ROBOT_SPAWN_EGG = tech(ITEMS.registerItem("gardener_robot_spawn_egg",
+            p -> new SpawnEggItem(p.spawnEgg(ModEntities.GARDENER_ROBOT.get()))));
+    public static final DeferredItem<SpawnEggItem> SECURITY_DRONE_SPAWN_EGG = tech(ITEMS.registerItem("security_drone_spawn_egg",
+            p -> new SpawnEggItem(p.spawnEgg(ModEntities.SECURITY_DRONE.get()))));
+    public static final DeferredItem<SpawnEggItem> SCRAP_CRAB_SPAWN_EGG = tech(ITEMS.registerItem("scrap_crab_spawn_egg",
+            p -> new SpawnEggItem(p.spawnEgg(ModEntities.SCRAP_CRAB.get()))));
+
+    private static <I extends Item> DeferredItem<I> tech(DeferredItem<I> item) {
+        TECH_TAB_ORDER.add(item);
+        return item;
+    }
 
     private static DeferredItem<com.crazyalloy.revival.item.ElementalBookItem> book(com.crazyalloy.revival.item.ElementalBookItem.Element element) {
         return enchanted(ITEMS.registerItem(element.id() + "_book", p -> new com.crazyalloy.revival.item.ElementalBookItem(element, p),

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "G": "minecraft:gravel",
+    "C": "minecraft:coal"
+  },
+  "pattern": [
+    "GCG",
+    "CGC",
+    "GCG"
+  ],
+  "result": {
+    "id": "crazyalloy_revival:asphalt",
+    "count": 8
+  }
+}

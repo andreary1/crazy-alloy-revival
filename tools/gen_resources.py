@@ -595,6 +595,9 @@ def gen_lang():
     import lang_stage10c  # tools/lang_stage10c.py: 0.9.0 part 3 (the Casino, cards, dice, Slot Machine)
     EN = EN | lang_stage10c.EN
     PT = PT | lang_stage10c.PT
+    import lang_stage11  # tools/lang_stage11.py: 1.0.0 part 1 (Tech tab: Techville, robots, drone, crab, signal tower)
+    EN = EN | lang_stage11.EN
+    PT = PT | lang_stage11.PT
     for code, data in [("en_us", EN), ("pt_br", PT)]:
         missing = set(EN) - set(data)
         if missing:
@@ -633,5 +636,7 @@ if __name__ == "__main__":
     gen_stage10b.generate()
     import gen_stage10c  # tools/gen_stage10c.py: the Casino, Living Cards, Living Dice, Slot Machine, cards and dice (0.9.0)
     gen_stage10c.generate()
+    import gen_stage11  # tools/gen_stage11.py: Techville, robots, drone, crab, charging station, signal tower, outposts (1.0.0, Tech tab)
+    gen_stage11.generate()
     gen_lang()
     print("resources generated")

@@ -30,6 +30,9 @@ public final class ModWorldgen {
             ResourceKey.create(Registries.DIMENSION, CrazyAlloyRevival.id("cloud_dimension"));
     public static final ResourceKey<Biome> CLOUDS = ResourceKey.create(Registries.BIOME, CrazyAlloyRevival.id("clouds"));
 
+    /** Techville (1.0.0), placed by {@link TechRegion}. */
+    public static final ResourceKey<Biome> TECHVILLE = ResourceKey.create(Registries.BIOME, CrazyAlloyRevival.id("techville"));
+
     private ModWorldgen() {}
 
     /** Called on the main thread during common setup. Adds the candy region and the surface of its biomes. */
@@ -49,8 +52,15 @@ public final class ModWorldgen {
         } else {
             CrazyAlloyRevival.LOGGER.info("Crazy Alloy mystic region disabled by config");
         }
+        int techWeight = RevivalConfig.TECH_REGION_WEIGHT.get();
+        if (techWeight > 0 && RevivalConfig.TECHVILLE_ENABLED.get()) {
+            Regions.register(new TechRegion(CrazyAlloyRevival.id("overworld_tech"), techWeight));
+        } else {
+            CrazyAlloyRevival.LOGGER.info("Crazy Alloy tech region disabled by config");
+        }
         SurfaceRuleManager.addSurfaceRules(SurfaceRuleManager.RuleCategory.OVERWORLD, CrazyAlloyRevival.MOD_ID,
-                SurfaceRules.sequence(candyCaveSurface(), mushroomDepthsSurface(), sweetForestSurface(), jellyBeanFieldsSurface(), mysticGroveSurface()));
+                SurfaceRules.sequence(candyCaveSurface(), mushroomDepthsSurface(), sweetForestSurface(), jellyBeanFieldsSurface(), mysticGroveSurface(),
+                        techvilleSurface()));
     }
 
     /**
@@ -116,6 +126,28 @@ public final class ModWorldgen {
                 SurfaceRules.ifTrue(SurfaceRules.ON_FLOOR, SurfaceRules.sequence(
                         SurfaceRules.ifTrue(SurfaceRules.steep(), steep),
                         SurfaceRules.ifTrue(aboveWater, grass), dirt)),
+                SurfaceRules.ifTrue(SurfaceRules.UNDER_FLOOR, dirt)));
+    }
+
+    /**
+     * Techville: grass and dirt, broken up by patches of light concrete (some of it cracked) and, more rarely, metal
+     * floor plates, as if the region had been built over the hills and then left alone. Steep slopes stay natural.
+     */
+    private static SurfaceRules.RuleSource techvilleSurface() {
+        SurfaceRules.RuleSource grass = SurfaceRules.state(net.minecraft.world.level.block.Blocks.GRASS_BLOCK.defaultBlockState());
+        SurfaceRules.RuleSource dirt = SurfaceRules.state(net.minecraft.world.level.block.Blocks.DIRT.defaultBlockState());
+        SurfaceRules.RuleSource concrete = SurfaceRules.state(ModBlocks.TECHVILLE_CONCRETE.get().defaultBlockState());
+        SurfaceRules.RuleSource cracked = SurfaceRules.state(ModBlocks.CRACKED_TECHVILLE_CONCRETE.get().defaultBlockState());
+        SurfaceRules.RuleSource metal = SurfaceRules.state(ModBlocks.METAL_FLOOR.get().defaultBlockState());
+        SurfaceRules.ConditionSource aboveWater = SurfaceRules.waterBlockCheck(-1, 0);
+        SurfaceRules.RuleSource paved = SurfaceRules.sequence(
+                SurfaceRules.ifTrue(SurfaceRules.noiseCondition(Noises.GRAVEL, 0.55D), metal),
+                SurfaceRules.ifTrue(SurfaceRules.noiseCondition(Noises.CALCITE, 0.42D), cracked),
+                SurfaceRules.ifTrue(SurfaceRules.noiseCondition(Noises.CALCITE, 0.28D), concrete));
+        return SurfaceRules.ifTrue(SurfaceRules.isBiome(TECHVILLE), SurfaceRules.sequence(
+                SurfaceRules.ifTrue(SurfaceRules.ON_FLOOR, SurfaceRules.sequence(
+                        SurfaceRules.ifTrue(aboveWater, SurfaceRules.sequence(SurfaceRules.ifTrue(SurfaceRules.not(SurfaceRules.steep()), paved), grass)),
+                        dirt)),
                 SurfaceRules.ifTrue(SurfaceRules.UNDER_FLOOR, dirt)));
     }
 

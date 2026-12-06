@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "crazyalloy_revival:maintenance_robot",
+    "crazyalloy_revival:gardener_robot",
+    "crazyalloy_revival:security_drone"
+  ]
+}

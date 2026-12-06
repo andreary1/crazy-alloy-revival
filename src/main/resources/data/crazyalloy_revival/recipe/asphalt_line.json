@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "crazyalloy_revival:asphalt",
+    "minecraft:white_dye"
+  ],
+  "result": {
+    "id": "crazyalloy_revival:asphalt_line",
+    "count": 1
+  }
+}

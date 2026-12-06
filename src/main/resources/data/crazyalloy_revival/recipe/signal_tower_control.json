@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": "crazyalloy_revival:scrap_metal",
+    "I": "minecraft:iron_ingot",
+    "B": "crazyalloy_revival:circuit_board",
+    "C": "minecraft:compass"
+  },
+  "pattern": [
+    "SIS",
+    "BCB",
+    "SIS"
+  ],
+  "result": {
+    "id": "crazyalloy_revival:signal_tower_control",
+    "count": 1
+  }
+}

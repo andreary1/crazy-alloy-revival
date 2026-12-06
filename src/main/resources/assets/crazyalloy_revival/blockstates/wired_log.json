@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "crazyalloy_revival:block/wired_log"
+    },
+    "axis=z": {
+      "model": "crazyalloy_revival:block/wired_log_horizontal",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "crazyalloy_revival:block/wired_log_horizontal",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

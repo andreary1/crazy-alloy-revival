@@ -8,6 +8,12 @@
     "crazyalloy_revival:deepslate_chromite_ore",
     "crazyalloy_revival:lead_ore",
     "crazyalloy_revival:deepslate_lead_ore",
-    "crazyalloy_revival:cloud_condenser"
+    "crazyalloy_revival:cloud_condenser",
+    "crazyalloy_revival:metal_floor",
+    "crazyalloy_revival:rusty_metal_floor",
+    "crazyalloy_revival:hazard_floor",
+    "crazyalloy_revival:maintenance_panel",
+    "crazyalloy_revival:charging_station",
+    "crazyalloy_revival:signal_tower_control"
   ]
 }

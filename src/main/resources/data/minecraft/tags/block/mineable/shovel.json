@@ -18,6 +18,8 @@
     "crazyalloy_revival:cloud_block",
     "crazyalloy_revival:charged_cloud",
     "crazyalloy_revival:storm_node",
-    "crazyalloy_revival:updraft_vent"
+    "crazyalloy_revival:updraft_vent",
+    "crazyalloy_revival:scrap_pile",
+    "crazyalloy_revival:planter_box"
   ]
 }

@@ -151,6 +151,18 @@ public final class ModEntities {
     public static final DeferredHolder<EntityType<?>, EntityType<com.crazyalloy.revival.entity.RandomDiceEntity>> RANDOM_DICE = ENTITIES.registerEntityType(
             "random_dice", com.crazyalloy.revival.entity.RandomDiceEntity::new, MobCategory.MISC, b -> b.noLootTable().sized(0.375F, 0.375F).clientTrackingRange(6).updateInterval(2));
 
+    // --- Techville (1.0.0, Tech tab) -------------------------------------------------------------
+    public static final DeferredHolder<EntityType<?>, EntityType<com.crazyalloy.revival.entity.tech.MaintenanceRobot>> MAINTENANCE_ROBOT = ENTITIES.registerEntityType(
+            "maintenance_robot", com.crazyalloy.revival.entity.tech.MaintenanceRobot::new, MobCategory.CREATURE, b -> b.sized(0.7F, 1.45F).eyeHeight(1.25F).clientTrackingRange(10));
+    public static final DeferredHolder<EntityType<?>, EntityType<com.crazyalloy.revival.entity.tech.GardenerRobot>> GARDENER_ROBOT = ENTITIES.registerEntityType(
+            "gardener_robot", com.crazyalloy.revival.entity.tech.GardenerRobot::new, MobCategory.CREATURE, b -> b.sized(0.8F, 0.85F).eyeHeight(0.7F).clientTrackingRange(10));
+    public static final DeferredHolder<EntityType<?>, EntityType<com.crazyalloy.revival.entity.tech.SecurityDrone>> SECURITY_DRONE = ENTITIES.registerEntityType(
+            "security_drone", com.crazyalloy.revival.entity.tech.SecurityDrone::new, MobCategory.MONSTER, b -> b.sized(0.8F, 0.55F).eyeHeight(0.2F).clientTrackingRange(10));
+    public static final DeferredHolder<EntityType<?>, EntityType<com.crazyalloy.revival.entity.tech.ScrapCrab>> SCRAP_CRAB = ENTITIES.registerEntityType(
+            "scrap_crab", com.crazyalloy.revival.entity.tech.ScrapCrab::new, MobCategory.CREATURE, b -> b.sized(0.85F, 0.7F).eyeHeight(0.5F).clientTrackingRange(10));
+    public static final DeferredHolder<EntityType<?>, EntityType<com.crazyalloy.revival.entity.projectile.EnergyPulse>> ENERGY_PULSE = ENTITIES.registerEntityType(
+            "energy_pulse", com.crazyalloy.revival.entity.projectile.EnergyPulse::new, MobCategory.MISC, b -> b.noLootTable().sized(0.3F, 0.3F).clientTrackingRange(6).updateInterval(2));
+
     // --- Projectiles ------------------------------------------------------------------------
     public static final DeferredHolder<EntityType<?>, EntityType<BrownSugarBrickEntity>> BROWN_SUGAR_BRICK = ENTITIES.registerEntityType(
             "brown_sugar_brick", BrownSugarBrickEntity::new, MobCategory.MISC, b -> b.noLootTable().sized(0.25F, 0.25F).clientTrackingRange(4).updateInterval(10));

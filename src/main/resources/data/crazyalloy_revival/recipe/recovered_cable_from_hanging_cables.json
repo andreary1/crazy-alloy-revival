@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "crazyalloy_revival:hanging_cables",
+    "crazyalloy_revival:hanging_cables"
+  ],
+  "result": {
+    "id": "crazyalloy_revival:recovered_cable",
+    "count": 1
+  }
+}

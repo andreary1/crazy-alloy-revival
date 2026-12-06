@@ -487,4 +487,6 @@ if __name__ == "__main__":
     gen_textures_v10b.main()
     import gen_textures_v10c  # tools/gen_textures_v10c.py: 0.9.0 part 3 (Casino creatures, cards, dice, Slot Machine)
     gen_textures_v10c.main()
+    import gen_textures_v11  # tools/gen_textures_v11.py: 1.0.0 part 1 (Techville blocks, robots, drone, crab, tech items)
+    gen_textures_v11.main()
     print("textures generated")

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": "crazyalloy_revival:scrap_metal",
+    "B": "crazyalloy_revival:circuit_board",
+    "C": "crazyalloy_revival:recovered_cable",
+    "E": "crazyalloy_revival:empty_energy_cell",
+    "I": "minecraft:iron_ingot",
+    "R": "minecraft:redstone_block"
+  },
+  "pattern": [
+    "SBS",
+    "CEC",
+    "IRI"
+  ],
+  "result": {
+    "id": "crazyalloy_revival:charging_station",
+    "count": 1
+  }
+}

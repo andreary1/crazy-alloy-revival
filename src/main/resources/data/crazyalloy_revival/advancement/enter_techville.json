@@ -1,0 +1,37 @@
+{
+  "display": {
+    "icon": {
+      "id": "crazyalloy_revival:maintenance_tool",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancements.crazyalloy_revival.enter_techville.title"
+    },
+    "description": {
+      "translate": "advancements.crazyalloy_revival.enter_techville.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false,
+    "background": "crazyalloy_revival:block/metal_floor"
+  },
+  "criteria": {
+    "enter": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "crazyalloy_revival:techville"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

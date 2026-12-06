@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "S": "crazyalloy_revival:scrap_metal",
+    "B": "crazyalloy_revival:circuit_board",
+    "C": "crazyalloy_revival:recovered_cable"
+  },
+  "pattern": [
+    "SSS",
+    "SBS",
+    "SCS"
+  ],
+  "result": {
+    "id": "crazyalloy_revival:maintenance_panel",
+    "count": 1
+  }
+}

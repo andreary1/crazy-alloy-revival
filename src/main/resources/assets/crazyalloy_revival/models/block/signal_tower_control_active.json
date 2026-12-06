@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "crazyalloy_revival:block/signal_tower_control_top",
+    "front": "crazyalloy_revival:block/signal_tower_control_front_active",
+    "side": "crazyalloy_revival:block/signal_tower_control_side"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "variants": {
+    "axis=z": {
+      "model": "crazyalloy_revival:block/asphalt_line"
+    },
+    "axis=y": {
+      "model": "crazyalloy_revival:block/asphalt_line"
+    },
+    "axis=x": {
+      "model": "crazyalloy_revival:block/asphalt_line",
+      "y": 90
+    }
+  }
+}

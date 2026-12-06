@@ -33,6 +33,14 @@ public final class ModFeatures {
     public static final DeferredHolder<Feature<?>, com.crazyalloy.revival.worldgen.ChargedCloudFeature> CHARGED_CLOUD = FEATURES.register("charged_cloud",
             () -> new com.crazyalloy.revival.worldgen.ChargedCloudFeature(NoneFeatureConfiguration.CODEC));
 
+    /** Stretches of old road in Techville (1.0.0). */
+    public static final DeferredHolder<Feature<?>, com.crazyalloy.revival.worldgen.TechvilleRoadFeature> TECHVILLE_ROAD = FEATURES.register("techville_road",
+            () -> new com.crazyalloy.revival.worldgen.TechvilleRoadFeature(NoneFeatureConfiguration.CODEC));
+
+    /** Lamps, control boxes, scrap heaps and robot gardens scattered over Techville (1.0.0). */
+    public static final DeferredHolder<Feature<?>, com.crazyalloy.revival.worldgen.TechDebrisFeature> TECH_DEBRIS = FEATURES.register("tech_debris",
+            () -> new com.crazyalloy.revival.worldgen.TechDebrisFeature(NoneFeatureConfiguration.CODEC));
+
     public static final DeferredRegister<StructureType<?>> STRUCTURE_TYPES = DeferredRegister.create(Registries.STRUCTURE_TYPE, CrazyAlloyRevival.MOD_ID);
 
     /** The Ice Cream Nest: placed on the lowest point of a not-too-steep footprint (stage 6). */
