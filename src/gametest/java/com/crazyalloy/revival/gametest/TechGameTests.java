@@ -359,9 +359,14 @@ public final class TechGameTests {
             helper.assertTrue(helper.getLevel().getEntitiesOfClass(EnergyPulse.class, new AABB(drone.blockPosition()).inflate(16)).isEmpty(), "no shot during the warning");
         });
         helper.runAfterDelay(warn + 15, () -> helper.assertTrue(drone.state() == SecurityDrone.STATE_ATTACK, "the drone should attack after the warning, state " + drone.state()));
+        // A pulse lives only a short while: watch for one (or for the hit) every tick of the attack.
+        boolean[] fired = {false};
+        for (int t = warn; t <= warn + 60; t++) {
+            helper.runAfterDelay(t, () -> fired[0] |= player.getHealth() < player.getMaxHealth()
+                    || !helper.getLevel().getEntitiesOfClass(EnergyPulse.class, new AABB(drone.blockPosition()).inflate(20)).isEmpty());
+        }
         helper.runAfterDelay(warn + 60, () -> {
-            helper.assertTrue(player.getHealth() < player.getMaxHealth() || !helper.getLevel().getEntitiesOfClass(EnergyPulse.class,
-                    new AABB(drone.blockPosition()).inflate(20)).isEmpty(), "the drone should have fired a pulse");
+            helper.assertTrue(fired[0], "the drone should have fired a pulse");
             // Run far away: it gives up the chase, searches briefly and returns to its post.
             player.snapTo(helper.absoluteVec(new Vec3(4.5, 1, 4.5 + RevivalConfig.SECURITY_DRONE_CHASE_RANGE.get() + 12)));
             player.setHealth(player.getMaxHealth());
@@ -435,60 +440,72 @@ public final class TechGameTests {
             spots[i] = helper.absolutePos(new BlockPos(i * 20, 170, 40));
             RevivalGameTests.placeTemplate(helper, names[i], spots[i]);
         }
-        // Entities placed in freshly forced chunks only become visible once their sections are loaded.
+        // Entities placed in freshly forced chunks only become visible once their sections are loaded (sometimes a few
+        // ticks after the blocks): check the blocks once, then wait until every template shows its creatures.
+        int[][] counts = new int[names.length][];
         helper.runAfterDelay(40, () -> {
-        for (int i = 0; i < names.length; i++) {
-            String name = names[i];
-            BlockPos where = spots[i];
-            var tsize = level.getStructureManager().get(CrazyAlloyRevival.id(name)).orElseThrow().getSize();
-            List<Entity> found = level.getEntitiesOfClass(Entity.class, new AABB(where.getX(), where.getY(), where.getZ(),
-                    where.getX() + tsize.getX(), where.getY() + tsize.getY(), where.getZ() + tsize.getZ()).inflate(3.0, 2.0, 3.0), e -> !(e instanceof net.minecraft.world.entity.player.Player)
-                    && !(e instanceof ItemEntity));
-            var size = level.getStructureManager().get(CrazyAlloyRevival.id(name)).orElseThrow().getSize();
-            int chests = 0, stations = 0, lights = 0, boxes = 0, maintenance = 0;
-            for (BlockPos p : BlockPos.betweenClosed(where, where.offset(size.getX() - 1, size.getY() - 1, size.getZ() - 1))) {
-                BlockState s = level.getBlockState(p);
-                if (level.getBlockEntity(p) instanceof ChestBlockEntity c && c.getLootTable() != null) {
-                    chests++;
+            for (int i = 0; i < names.length; i++) {
+                String name = names[i];
+                BlockPos where = spots[i];
+                var size = level.getStructureManager().get(CrazyAlloyRevival.id(name)).orElseThrow().getSize();
+                int chests = 0, stations = 0, lights = 0, boxes = 0, maintenance = 0;
+                for (BlockPos p : BlockPos.betweenClosed(where, where.offset(size.getX() - 1, size.getY() - 1, size.getZ() - 1))) {
+                    BlockState s = level.getBlockState(p);
+                    if (level.getBlockEntity(p) instanceof ChestBlockEntity c && c.getLootTable() != null) {
+                        chests++;
+                    }
+                    if (s.is(ModBlocks.CHARGING_STATION.get())) {
+                        stations++;
+                    }
+                    if (s.is(ModBlocks.SIGNAL_LIGHT.get())) {
+                        helper.assertFalse(s.getValue(SignalLightBlock.LIT), name + ": signal lights start off");
+                        lights++;
+                    }
+                    if (s.is(ModBlocks.SIGNAL_TOWER_CONTROL.get())) {
+                        helper.assertTrue(s.getValue(SignalTowerControlBlock.STAGE) == SignalTowerControlBlock.Stage.BROKEN, name + ": the control box starts broken");
+                        boxes++;
+                    }
+                    if (s.hasProperty(MaintenanceBlock.WEAR)) {
+                        helper.assertTrue(s.getValue(MaintenanceBlock.WEAR), name + ": generated maintenance blocks should wear");
+                        maintenance++;
+                    }
                 }
-                if (s.is(ModBlocks.CHARGING_STATION.get())) {
-                    stations++;
-                }
-                if (s.is(ModBlocks.SIGNAL_LIGHT.get())) {
-                    helper.assertFalse(s.getValue(SignalLightBlock.LIT), name + ": signal lights start off");
-                    lights++;
-                }
-                if (s.is(ModBlocks.SIGNAL_TOWER_CONTROL.get())) {
-                    helper.assertTrue(s.getValue(SignalTowerControlBlock.STAGE) == SignalTowerControlBlock.Stage.BROKEN, name + ": the control box starts broken");
-                    boxes++;
-                }
-                if (s.hasProperty(MaintenanceBlock.WEAR)) {
-                    helper.assertTrue(s.getValue(MaintenanceBlock.WEAR), name + ": generated maintenance blocks should wear");
-                    maintenance++;
-                }
+                counts[i] = new int[] {chests, stations, lights, boxes, maintenance};
             }
-            long robots = found.stream().filter(e -> e instanceof MaintenanceRobot).count();
-            long gardeners = found.stream().filter(e -> e instanceof GardenerRobot).count();
-            long drones = found.stream().filter(e -> e instanceof SecurityDrone).count();
-            long crabs = found.stream().filter(e -> e instanceof ScrapCrab).count();
-            long hostile = found.stream().filter(e -> e instanceof Monster).count();
-            String seen = name + " [robots " + robots + ", gardeners " + gardeners + ", drones " + drones + ", crabs " + crabs + ", hostile " + hostile
-                    + ", chests " + chests + ", stations " + stations + ", lights " + lights + ", boxes " + boxes + ", maintenance " + maintenance + ", all "
-                    + found.stream().map(e -> e.getType().toShortString()).toList() + "]";
-            switch (name) {
-                case "service_outpost_preserved" -> {
-                    helper.assertTrue(robots == 1 && gardeners == 1 && hostile == 0, seen);
-                    helper.assertTrue(chests == 1 && stations == 1 && maintenance >= 3, seen);
+            helper.succeedWhen(() -> {
+                for (int i = 0; i < names.length; i++) {
+                    String name = names[i];
+                    BlockPos where = spots[i];
+                    var tsize = level.getStructureManager().get(CrazyAlloyRevival.id(name)).orElseThrow().getSize();
+                    List<Entity> found = level.getEntitiesOfClass(Entity.class, new AABB(where.getX(), where.getY(), where.getZ(),
+                            where.getX() + tsize.getX(), where.getY() + tsize.getY(), where.getZ() + tsize.getZ()).inflate(3.0, 2.0, 3.0),
+                            e -> !(e instanceof net.minecraft.world.entity.player.Player) && !(e instanceof ItemEntity));
+                    int chests = counts[i][0], stations = counts[i][1], lights = counts[i][2], boxes = counts[i][3], maintenance = counts[i][4];
+                    long robots = found.stream().filter(e -> e instanceof MaintenanceRobot).count();
+                    long gardeners = found.stream().filter(e -> e instanceof GardenerRobot).count();
+                    long drones = found.stream().filter(e -> e instanceof SecurityDrone).count();
+                    long crabs = found.stream().filter(e -> e instanceof ScrapCrab).count();
+                    long hostile = found.stream().filter(e -> e instanceof Monster).count();
+                    String seen = name + " [robots " + robots + ", gardeners " + gardeners + ", drones " + drones + ", crabs " + crabs + ", hostile " + hostile
+                            + ", chests " + chests + ", stations " + stations + ", lights " + lights + ", boxes " + boxes + ", maintenance " + maintenance + ", all "
+                            + found.stream().map(e -> e.getType().toShortString()).toList() + "]";
+                    switch (name) {
+                        case "service_outpost_preserved" -> {
+                            helper.assertTrue(robots == 1 && gardeners == 1 && hostile == 0, seen);
+                            helper.assertTrue(chests == 1 && stations == 1 && maintenance >= 3, seen);
+                        }
+                        case "service_outpost_overgrown" -> helper.assertTrue(crabs == 1 && chests == 1 && stations == 1, seen);
+                        case "service_outpost_guarded" -> helper.assertTrue(drones == 1 && robots == 1 && chests == 2, seen);
+                        case "signal_tower_public" -> helper.assertTrue(boxes == 1 && lights >= 9 && chests == 1 && drones == 0, seen);
+                        case "signal_tower_restricted" -> helper.assertTrue(boxes == 1 && lights >= 9 && drones == 1, seen);
+                        default -> helper.assertTrue(found.isEmpty() && chests == 1 && stations == 1, seen);
+                    }
                 }
-                case "service_outpost_overgrown" -> helper.assertTrue(crabs == 1 && chests == 1 && stations == 1, seen);
-                case "service_outpost_guarded" -> helper.assertTrue(drones == 1 && robots == 1 && chests == 2, seen);
-                case "signal_tower_public" -> helper.assertTrue(boxes == 1 && lights >= 9 && chests == 1 && drones == 0, seen);
-                case "signal_tower_restricted" -> helper.assertTrue(boxes == 1 && lights >= 9 && drones == 1, seen);
-                default -> helper.assertTrue(found.isEmpty() && chests == 1 && stations == 1, seen);
-            }
-            found.forEach(Entity::discard);
-        }
-        helper.succeed();
+                for (int i = 0; i < names.length; i++) {
+                    BlockPos where = spots[i];
+                    level.getEntitiesOfClass(Entity.class, new AABB(where).inflate(40), e -> !(e instanceof net.minecraft.world.entity.player.Player)).forEach(Entity::discard);
+                }
+            });
         });
     }
 

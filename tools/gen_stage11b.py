@@ -400,7 +400,9 @@ def gen_tags():
         tag("worldgen/biome", t[0], t[1], n("scrap_caverns"))
     for s in ("scrap_depot", "coolant_reservoir", "buried_section"):
         tag("worldgen/biome", NS, f"has_structure/{s}", n("scrap_caverns"))
-    tag("worldgen/biome", NS, "has_structure/abandoned_company", n("techville"))
+    # The jigsaw checks the biome at its start point, 26 blocks under the surface: under Techville that is already the
+    # Scrap Caverns (which only exist under Techville), so both count.
+    tag("worldgen/biome", NS, "has_structure/abandoned_company", n("techville", "scrap_caverns"))
 
 
 # =================================================================== worldgen
@@ -414,7 +416,7 @@ def gen_worldgen():
                  "allowed_search_condition": {"type": "minecraft:matching_blocks", "blocks": ["minecraft:air", "minecraft:cave_air"]}},
                 {"type": "minecraft:random_offset", "xz_spread": 0, "y_spread": 1},
                 {"type": "minecraft:biome"}]
-    for name, count in (("scrap_mound", 28), ("cable_runs", 14), ("battery_bank", 3), ("coolant_pool", 4), ("conveyor_ruin", 4),
+    for name, count in (("scrap_mound", 28), ("cable_runs", 14), ("battery_bank", 8), ("coolant_pool", 12), ("conveyor_ruin", 8),
                         ("prospect_tunnel", 3)):
         write(f"{W}/configured_feature/{name}.json", {"type": f"{NS}:{name}", "config": {}})
         write(f"{W}/placed_feature/{name}.json", {"feature": f"{NS}:{name}", "placement": floor_scan(count)})
@@ -504,8 +506,8 @@ def gen_worldgen():
     write(f"{W}/template_pool/abandoned_company/start.json", {"fallback": "minecraft:empty", "elements": [{"weight": 1, "element": {
         "element_type": "minecraft:single_pool_element", "location": f"{NS}:abandoned_company", "projection": "rigid",
         "processors": "minecraft:empty"}}]})
-    for freq, (sp, sep) in {"rare": (80, 40), "normal": (56, 28), "common": (36, 18)}.items():
-        write(f"{W}/structure_set/abandoned_companys_{freq}.json", {
+    for freq, (sp, sep) in {"rare": (40, 20), "normal": (28, 14), "common": (18, 9)}.items():
+        write(f"{W}/structure_set/abandoned_company_{freq}.json", {
             "neoforge:conditions": [{"type": f"{NS}:structure_frequency", "frequency": freq, "structure": "abandoned_company"}],
             "structures": [{"structure": f"{NS}:abandoned_company", "weight": 1}],
             "placement": {"type": "minecraft:random_spread", "spacing": sp, "separation": sep, "salt": 662019477}})

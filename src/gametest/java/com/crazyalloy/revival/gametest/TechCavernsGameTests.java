@@ -87,6 +87,7 @@ public final class TechCavernsGameTests {
         TESTS.put("scrap_compactor_plating_absorbs_and_breaks", TechCavernsGameTests::compactorPlating);
         TESTS.put("caverns_templates_contents", TechCavernsGameTests::templates);
         TESTS.put("caverns_registry_biome_recipes_and_tab", TechCavernsGameTests::registry);
+        TESTS.put("caverns_features_build_on_a_cave_floor", TechCavernsGameTests::features);
         SOLO.put("coolant_valve_needs_coolant_and_powers_redstone", TechCavernsGameTests::valve);
         SOLO.put("facility_power_and_cooling_restore_the_sector", TechCavernsGameTests::facility);
         SOLO.put("gateway_needs_module_power_and_cooling", TechCavernsGameTests::gateway);
@@ -513,13 +514,47 @@ public final class TechCavernsGameTests {
         helper.succeed();
     }
 
+    /** The coolant basin and the conveyor ruin build on a plain floor with room above (as on a cave floor). */
+    private static void features(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        var feature = com.crazyalloy.revival.registry.ModFeatures.COOLANT_POOL.get();
+        var conveyor = com.crazyalloy.revival.registry.ModFeatures.CONVEYOR_RUIN.get();
+        var cfg = net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration.INSTANCE;
+        int coolant = 0, belts = 0;
+        for (long seed = 0; seed < 8; seed++) {
+            for (BlockPos p : BlockPos.betweenClosed(helper.absolutePos(new BlockPos(0, 1, 0)), helper.absolutePos(new BlockPos(8, 4, 8)))) {
+                level.setBlock(p, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
+            }
+            for (BlockPos p : BlockPos.betweenClosed(helper.absolutePos(new BlockPos(0, 0, 0)), helper.absolutePos(new BlockPos(8, 0, 8)))) {
+                level.setBlock(p, Blocks.STONE.defaultBlockState(), Block.UPDATE_CLIENTS);
+            }
+            BlockPos origin = helper.absolutePos(new BlockPos(4, 1, 4));
+            var random = net.minecraft.util.RandomSource.create(seed);
+            boolean placed = feature.place(cfg, level, level.getChunkSource().getGenerator(), random, origin);
+            for (BlockPos p : BlockPos.betweenClosed(helper.absolutePos(new BlockPos(0, -1, 0)), helper.absolutePos(new BlockPos(8, 1, 8)))) {
+                coolant += level.getBlockState(p).is(ModBlocks.COOLANT.get()) ? 1 : 0;
+            }
+            helper.assertTrue(placed, "coolant pool refused a flat floor (seed " + seed + ")");
+            for (BlockPos p : BlockPos.betweenClosed(helper.absolutePos(new BlockPos(0, -1, 0)), helper.absolutePos(new BlockPos(8, 4, 8)))) {
+                level.setBlock(p, p.getY() <= helper.absolutePos(BlockPos.ZERO).getY() ? Blocks.STONE.defaultBlockState() : Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
+            }
+            boolean ran = conveyor.place(cfg, level, level.getChunkSource().getGenerator(), random, origin);
+            for (BlockPos p : BlockPos.betweenClosed(helper.absolutePos(new BlockPos(0, 1, 0)), helper.absolutePos(new BlockPos(8, 4, 8)))) {
+                belts += level.getBlockState(p).is(ModBlocks.BROKEN_CONVEYOR.get()) ? 1 : 0;
+            }
+            helper.assertTrue(ran, "conveyor ruin refused a flat floor (seed " + seed + ")");
+        }
+        helper.assertTrue(coolant > 0 && belts > 0, "coolant " + coolant + ", belts " + belts);
+        helper.succeed();
+    }
+
     // ------------------------------------------------------------------ templates and registry
     private static void templates(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         String[] names = {"scrap_depot", "coolant_reservoir", "buried_section", "abandoned_company"};
         BlockPos[] spots = new BlockPos[names.length];
         for (int i = 0; i < names.length; i++) {
-            spots[i] = helper.absolutePos(new BlockPos(i * 40, 160, 80));
+            spots[i] = helper.absolutePos(new BlockPos(i * 40, 160, -160));
             RevivalGameTests.placeTemplate(helper, names[i], spots[i]);
         }
         AABB[] boxes = new AABB[names.length];

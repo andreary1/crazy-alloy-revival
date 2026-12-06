@@ -163,11 +163,12 @@ public final class ModWorldgen {
         SurfaceRules.RuleSource green = SurfaceRules.state(net.minecraft.world.level.block.Blocks.WAXED_OXIDIZED_CUT_COPPER.defaultBlockState());
         SurfaceRules.RuleSource tuff = SurfaceRules.state(net.minecraft.world.level.block.Blocks.TUFF.defaultBlockState());
         SurfaceRules.RuleSource deep = SurfaceRules.state(net.minecraft.world.level.block.Blocks.COBBLED_DEEPSLATE.defaultBlockState());
+        // Bands of one patch noise: rusty metal plating, then oxidised copper, tuff and cobbled deepslate, plain rock between.
         SurfaceRules.RuleSource floor = SurfaceRules.sequence(
-                SurfaceRules.ifTrue(SurfaceRules.noiseCondition(Noises.CALCITE, 0.25D), rust),
-                SurfaceRules.ifTrue(SurfaceRules.noiseCondition(Noises.GRAVEL, 0.3D), green),
+                SurfaceRules.ifTrue(SurfaceRules.noiseCondition(Noises.PATCH, 0.3D), rust),
+                SurfaceRules.ifTrue(SurfaceRules.noiseCondition(Noises.PATCH, 0.18D), green),
                 SurfaceRules.ifTrue(SurfaceRules.noiseCondition(Noises.PATCH, 0.0D), tuff),
-                SurfaceRules.ifTrue(SurfaceRules.noiseCondition(Noises.PATCH, -0.3D), deep));
+                SurfaceRules.ifTrue(SurfaceRules.noiseCondition(Noises.PATCH, -0.3D, -0.15D), deep));
         SurfaceRules.RuleSource ceiling = SurfaceRules.ifTrue(SurfaceRules.noiseCondition(Noises.PATCH, -0.2D), tuff);
         SurfaceRules.ConditionSource floorLayers = SurfaceRules.stoneDepthCheck(0, false, CaveSurface.FLOOR);
         SurfaceRules.ConditionSource ceilingLayers = SurfaceRules.stoneDepthCheck(0, false, CaveSurface.CEILING);

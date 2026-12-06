@@ -201,19 +201,26 @@ public class ScrapCavernFeature extends Feature<NoneFeatureConfiguration> {
     private boolean batteries(WorldGenLevel level, RandomSource random, BlockPos o) {
         Direction along = Direction.Plane.HORIZONTAL.getRandomDirection(random);
         Direction side = along.getClockWise();
-        int count = 3 + random.nextInt(3);
-        for (int i = -1; i <= count; i++) {
-            for (int j = -1; j <= 1; j++) {
-                BlockPos p = o.relative(along, i).relative(side, j);
-                if (!open(level, p) || !open(level, p.above()) || !floor(level, p.below())) {
-                    return false;
-                }
+        // Cave floors are rarely flat: the row runs as far as the floor stays level (2 to 5 modules).
+        int count = 0, want = 3 + random.nextInt(3);
+        while (count < want) {
+            BlockPos p = o.relative(along, count);
+            if (!open(level, p) || !open(level, p.above()) || !floor(level, p.below())) {
+                break;
             }
+            count++;
         }
+        if (count < 2) {
+            return false;
+        }
+        // The metal pad under and round the row, wherever there is ground to lay it on.
         for (int i = -1; i <= count; i++) {
             for (int j = -1; j <= 1; j++) {
                 BlockPos p = o.relative(along, i).relative(side, j).below();
-                this.setBlock(level, p, (i + j) % 3 == 0 ? ModBlocks.METAL_FLOOR.get().defaultBlockState() : ModBlocks.RUSTY_METAL_FLOOR.get().defaultBlockState());
+                BlockState under = level.getBlockState(p);
+                if ((rock(under) || floor(level, p)) && open(level, p.above()) || i >= 0 && i < count && j == 0) {
+                    this.setBlock(level, p, (i + j) % 3 == 0 ? ModBlocks.METAL_FLOOR.get().defaultBlockState() : ModBlocks.RUSTY_METAL_FLOOR.get().defaultBlockState());
+                }
             }
         }
         boolean anyUnstable = false;
@@ -276,16 +283,20 @@ public class ScrapCavernFeature extends Feature<NoneFeatureConfiguration> {
             return true;
         }
         int w = 1 + random.nextInt(2), d = 1 + random.nextInt(2);
-        // Check the basin and its rim are in solid floor with open air above.
+        // The basin goes into solid floor with open air above it.
         for (int x = -w - 1; x <= w + 1; x++) {
             for (int z = -d - 1; z <= d + 1; z++) {
                 BlockPos f = o.offset(x, -1, z);
-                if (!rock(level.getBlockState(f)) && !floor(level, f) || !open(level, f.above())) {
+                boolean rim = Math.abs(x) == w + 1 || Math.abs(z) == d + 1;
+                // The rim is rebuilt in metal anyway (it may stand against a wall); the basin itself must be dug into
+                // solid floor, open above.
+                if (!rim && (!rock(level.getBlockState(f)) && !floor(level, f) || !open(level, f.above()))) {
                     return false;
                 }
-                if (!level.getBlockState(f.below()).isFaceSturdy(level, f.below(), Direction.UP)) {
+                if (rim && !level.getFluidState(f).isEmpty()) {
                     return false;
                 }
+                // (No check below: the basin gets a metal bottom.)
             }
         }
         for (int x = -w - 1; x <= w + 1; x++) {
@@ -315,22 +326,28 @@ public class ScrapCavernFeature extends Feature<NoneFeatureConfiguration> {
         Direction dir = Direction.Plane.HORIZONTAL.getRandomDirection(random);
         int length = 4 + random.nextInt(5);
         int h = 1 + random.nextInt(2);
-        for (int i = 0; i < length; i++) {
-            BlockPos col = o.relative(dir, i);
-            for (int y = 0; y <= h + 1; y++) {
-                if (!open(level, col.above(y))) {
-                    return false;
-                }
+        // The belt is raised on its grating: it runs on while there is room, whatever the floor does below.
+        int room = 0;
+        while (room < length) {
+            BlockPos col = o.relative(dir, room);
+            boolean clear = true;
+            for (int y = 0; y <= h + 1 && clear; y++) {
+                clear = open(level, col.above(y));
             }
-            if (!floor(level, col.below())) {
-                return false;
+            if (!clear) {
+                break;
             }
+            room++;
         }
+        if (room < 3) {
+            return false;
+        }
+        length = room;
         BlockState belt = ModBlocks.BROKEN_CONVEYOR.get().defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, dir);
         int broken = length - 1 - random.nextInt(2);
         for (int i = 0; i < length; i++) {
             BlockPos col = o.relative(dir, i);
-            if (i % 3 == 0) {
+            if (i % 3 == 0 && floor(level, col.below())) {
                 for (int y = 0; y < h - 1; y++) {
                     this.setBlock(level, col.above(y), Blocks.IRON_BARS.defaultBlockState());
                 }
