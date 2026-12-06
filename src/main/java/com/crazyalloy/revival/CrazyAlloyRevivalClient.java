@@ -113,6 +113,8 @@ public final class CrazyAlloyRevivalClient {
         event.registerLayerDefinition(ModModelLayers.SCRAP_CRAB, com.crazyalloy.revival.client.model.ScrapCrabModel::createBodyLayer);
         event.registerLayerDefinition(ModModelLayers.CABLE_WORM, com.crazyalloy.revival.client.model.CableWormModel::createBodyLayer);
         event.registerLayerDefinition(ModModelLayers.SCRAP_COMPACTOR, com.crazyalloy.revival.client.model.ScrapCompactorModel::createBodyLayer);
+        event.registerLayerDefinition(ModModelLayers.OGRE, com.crazyalloy.revival.client.model.OgreModel::createBodyLayer);
+        event.registerLayerDefinition(ModModelLayers.GINGERBREAD_MINION, GingerbreadModel::createWarriorLayer);
     }
 
     @SubscribeEvent
@@ -275,6 +277,12 @@ public final class CrazyAlloyRevivalClient {
             return renderer;
         });
         event.registerEntityRenderer(ModEntities.ENERGY_PULSE.get(), c -> new ThrownItemRenderer<>(c, 1.0F, true));
+        event.registerEntityRenderer(ModEntities.OGRE.get(), c -> new RevivalMobRenderer<>(c,
+                new com.crazyalloy.revival.client.model.OgreModel(c.bakeLayer(ModModelLayers.OGRE)), 0.9F, "ogre", 1.0F));
+        event.registerEntityRenderer(ModEntities.GINGERBREAD_MINION.get(), c -> new RevivalMobRenderer<>(c,
+                new GingerbreadModel(c.bakeLayer(ModModelLayers.GINGERBREAD_MINION), GingerbreadModel.Kind.WARRIOR), 0.3F, "gingerbread_minion", 0.7F));
+        event.registerEntityRenderer(ModEntities.GINGERBREAD_SHELL.get(), ThrownItemRenderer::new);
+        event.registerEntityRenderer(ModEntities.COTTON_CANDY_HOOK.get(), ThrownItemRenderer::new);
     }
 
     @SubscribeEvent

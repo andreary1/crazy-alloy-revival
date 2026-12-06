@@ -136,6 +136,7 @@ public final class ModSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> CABLE_WORM_CHARGE = register("entity.cable_worm.charge");
     public static final DeferredHolder<SoundEvent, SoundEvent> CABLE_WORM_DISCHARGE = register("entity.cable_worm.discharge");
     public static final MobSounds SCRAP_COMPACTOR = mob("scrap_compactor");
+    public static final MobSounds OGRE = mob("ogre");
     public static final DeferredHolder<SoundEvent, SoundEvent> SCRAP_COMPACTOR_REV = register("entity.scrap_compactor.rev");
     public static final DeferredHolder<SoundEvent, SoundEvent> SCRAP_COMPACTOR_CRUSH = register("entity.scrap_compactor.crush");
     public static final DeferredHolder<SoundEvent, SoundEvent> SCRAP_COMPACTOR_PLATE = register("entity.scrap_compactor.plate");

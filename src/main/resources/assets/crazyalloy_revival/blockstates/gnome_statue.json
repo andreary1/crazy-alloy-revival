@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "crazyalloy_revival:block/gnome_statue"
+    },
+    "facing=east": {
+      "model": "crazyalloy_revival:block/gnome_statue",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "crazyalloy_revival:block/gnome_statue",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "crazyalloy_revival:block/gnome_statue",
+      "y": 270
+    }
+  }
+}

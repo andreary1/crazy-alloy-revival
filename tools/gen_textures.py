@@ -491,4 +491,6 @@ if __name__ == "__main__":
     gen_textures_v11.main()
     import gen_textures_v11b  # tools/gen_textures_v11b.py: 1.0.0 part 2 (Scrap Caverns, coolant, batteries, Nexite, the company, worm, compactor)
     gen_textures_v11b.main()
+    import gen_textures_v12  # tools/gen_textures_v12.py: 1.0.0 classics (jade set, miner hat, onion, gnome, gingerbread arms, hook, ogre)
+    gen_textures_v12.main()
     print("textures generated")

@@ -24,6 +24,13 @@ public final class ModTags {
         /** Repairs the Alloy Picker: Cobalt and Lead Ingots. */
         public static final TagKey<Item> ALLOY_REPAIR = TagKey.create(Registries.ITEM, CrazyAlloyRevival.id("alloy_repair_materials"));
 
+        /** 1.0.0: repairs Jade tools and armor (Jade). */
+        public static final TagKey<Item> JADE_REPAIR = TagKey.create(Registries.ITEM, CrazyAlloyRevival.id("jade_repair_materials"));
+        /** 1.0.0: repairs the Miner's Hat (Leather). */
+        public static final TagKey<Item> MINER_HAT_REPAIR = TagKey.create(Registries.ITEM, CrazyAlloyRevival.id("miner_hat_repair_materials"));
+        /** 1.0.0: repairs the Gingerbread Longsword and Cannon (Gingerbread). */
+        public static final TagKey<Item> GINGERBREAD_REPAIR = TagKey.create(Registries.ITEM, CrazyAlloyRevival.id("gingerbread_repair_materials"));
+
         private Items() {}
     }
 

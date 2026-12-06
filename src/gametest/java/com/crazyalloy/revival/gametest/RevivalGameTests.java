@@ -324,17 +324,23 @@ public final class RevivalGameTests {
         helper.succeedWhen(() -> helper.assertEntityPresent(ModEntities.GRAPE_SPIDER.get()));
     }
 
+    /** 1.0.0 rule: below half health a right-click (any hand) winds the tornado up into one Cotton Candy Hook. */
     private static void tornadoCatch(GameTestHelper helper) {
         helper.getLevel().getServer().setDifficulty(Difficulty.NORMAL, true);
         CottonCandyTornado tornado = helper.spawn(ModEntities.COTTON_CANDY_TORNADO.get(), 4, 1, 4);
         Player player = helper.makeMockPlayer(GameType.SURVIVAL);
-        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.STICK, 2));
+        player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
         tornado.interact(player, InteractionHand.MAIN_HAND, Vec3.ZERO);
         helper.assertTrue(tornado.isAlive(), "a healthy tornado was caught");
-        tornado.setHealth(CottonCandyTornado.CATCHABLE_HEALTH - 1);
+        tornado.setHealth(tornado.getMaxHealth() * 0.5F);
         tornado.interact(player, InteractionHand.MAIN_HAND, Vec3.ZERO);
-        helper.assertTrue(tornado.isRemoved(), "weak tornado was not caught");
-        helper.assertTrue(player.getInventory().countItem(ModItems.COTTON_CANDY.get()) == 3, "catching did not give 3 cotton candy");
+        helper.assertTrue(tornado.isAlive(), "at exactly half health it cannot be harvested yet");
+        tornado.setHealth(tornado.getMaxHealth() * 0.5F - 0.5F);
+        tornado.interact(player, InteractionHand.MAIN_HAND, Vec3.ZERO);
+        helper.assertTrue(tornado.isRemoved(), "a tornado below half health was not harvested");
+        helper.assertTrue(player.getInventory().countItem(ModItems.COTTON_CANDY_HOOK.get()) == 1, "harvesting gives exactly one Cotton Candy Hook");
+        tornado.interact(player, InteractionHand.MAIN_HAND, Vec3.ZERO);
+        helper.assertTrue(player.getInventory().countItem(ModItems.COTTON_CANDY_HOOK.get()) == 1, "a harvested tornado gives nothing more");
         helper.succeed();
     }
 

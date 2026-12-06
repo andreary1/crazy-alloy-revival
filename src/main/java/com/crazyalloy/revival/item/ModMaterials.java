@@ -74,5 +74,42 @@ public final class ModMaterials {
     public static final ToolMaterial ALLOY_TOOL = new ToolMaterial(
             ModTags.Blocks.INCORRECT_FOR_ALLOY_TOOL, 750, 6.5F, 2.5F, 14, ModTags.Items.ALLOY_REPAIR);
 
+    /**
+     * Jade tools (1.0.0, revival numbers: André's text leaves them open). Same shapes as Tourmaline, own values: iron-tier
+     * blocks, quicker to mine with (speed 8.5) and a little more durable (750); no special effect (Jade's own effect in
+     * gear belongs to the future combined-effects work, not implemented).
+     */
+    public static final ToolMaterial JADE_TOOL = new ToolMaterial(
+            BlockTags.INCORRECT_FOR_IRON_TOOL, 750, 8.5F, 2.5F, 20, ModTags.Items.JADE_REPAIR);
+
+    public static final ResourceKey<EquipmentAsset> JADE_ASSET = ResourceKey.create(EquipmentAssets.ROOT_ID, CrazyAlloyRevival.id("jade"));
+
+    /** Jade armor (revival numbers): 2/5/6/2 like iron, toughness 0.5, durability factor 20, very enchantable (20). */
+    public static final ArmorMaterial JADE_ARMOR = new ArmorMaterial(20, Util.make(new EnumMap<>(ArmorType.class), map -> {
+        map.put(ArmorType.BOOTS, 2);
+        map.put(ArmorType.LEGGINGS, 5);
+        map.put(ArmorType.CHESTPLATE, 6);
+        map.put(ArmorType.HELMET, 2);
+        map.put(ArmorType.BODY, 5);
+    }), 20, SoundEvents.ARMOR_EQUIP_IRON, 0.5F, 0.0F, ModTags.Items.JADE_REPAIR, JADE_ASSET);
+
+    public static final ResourceKey<EquipmentAsset> MINER_HAT_ASSET = ResourceKey.create(EquipmentAssets.ROOT_ID, CrazyAlloyRevival.id("miner_hat"));
+
+    /** Miner's Hat (revival numbers): a helmet with 1 armor point, leather-like durability (factor 10), mended with Leather. */
+    public static final ArmorMaterial MINER_HAT_ARMOR = new ArmorMaterial(10, Util.make(new EnumMap<>(ArmorType.class), map -> {
+        map.put(ArmorType.BOOTS, 1);
+        map.put(ArmorType.LEGGINGS, 1);
+        map.put(ArmorType.CHESTPLATE, 1);
+        map.put(ArmorType.HELMET, 1);
+        map.put(ArmorType.BODY, 1);
+    }), 12, SoundEvents.ARMOR_EQUIP_LEATHER, 0.0F, 0.0F, ModTags.Items.MINER_HAT_REPAIR, MINER_HAT_ASSET);
+
+    /**
+     * Gingerbread Longsword and Cannon (Gingerbread King drops). The longsword's 15 damage is André's; it gets its damage
+     * from the item itself, so the material adds none. Revival numbers: 900 uses, mended with Gingerbread.
+     */
+    public static final ToolMaterial GINGERBREAD_TOOL = new ToolMaterial(
+            BlockTags.INCORRECT_FOR_WOODEN_TOOL, 900, 4.0F, 0.0F, 14, ModTags.Items.GINGERBREAD_REPAIR);
+
     private ModMaterials() {}
 }

@@ -127,6 +127,16 @@ public final class RevivalConfig {
     public static final ModConfigSpec.DoubleValue CABLE_WORM_SPAWN_CHANCE;
     public static final ModConfigSpec.DoubleValue SCRAP_COMPACTOR_SPAWN_CHANCE;
     public static final OreSettings NEXITE_ORE;
+    // 1.0.0 additions to the earlier sagas (Mystic and Candy tabs)
+    public static final ModConfigSpec.EnumValue<StructureFrequency> OGRE_HOUSE_FREQUENCY;
+    public static final ModConfigSpec.EnumValue<StructureFrequency> DWARVEN_BASE_FREQUENCY;
+    public static final ModConfigSpec.BooleanValue MINER_HAT_LIGHT;
+    public static final ModConfigSpec.IntValue MINER_HAT_LIGHT_LEVEL;
+    public static final ModConfigSpec.IntValue GINGERBREAD_CANNON_MINIONS;
+    public static final ModConfigSpec.IntValue GINGERBREAD_MINION_LIFETIME;
+    public static final ModConfigSpec.IntValue GINGERBREAD_MINION_MAX;
+    public static final ModConfigSpec.IntValue GINGERBREAD_CANNON_COOLDOWN;
+    public static final ModConfigSpec.IntValue COTTON_CANDY_HOOK_RANGE;
     public static final ModConfigSpec.DoubleValue MAINTENANCE_ROBOT_SPAWN_CHANCE;
     public static final ModConfigSpec.DoubleValue GARDENER_ROBOT_SPAWN_CHANCE;
     public static final ModConfigSpec.DoubleValue SCRAP_CRAB_SPAWN_CHANCE;
@@ -500,6 +510,48 @@ public final class RevivalConfig {
                 .comment("Ticks the Component Processor needs per item (20 ticks = 1 second).")
                 .translation("crazyalloy_revival.configuration.componentProcessorTicks")
                 .defineInRange("componentProcessorTicks", 100, 10, 2400);
+        b.pop();
+
+        b.comment("1.0.0 additions to the earlier sagas: the Ogre House and Dwarven Base, the Miner's Hat, the Gingerbread Cannon",
+                        "and the Cotton Candy Hook.").translation("crazyalloy_revival.configuration.classics").push("classics");
+        OGRE_HOUSE_FREQUENCY = b
+                .comment("How often Ogre Houses (with their Ogre and donkey) appear in the Mystic Grove. DISABLED removes them from new chunks.")
+                .translation("crazyalloy_revival.configuration.ogreHouseFrequency")
+                .worldRestart()
+                .defineEnum("ogreHouseFrequency", StructureFrequency.NORMAL);
+        DWARVEN_BASE_FREQUENCY = b
+                .comment("How often Dwarven Bases (small settlements with the Miner's Hat) appear in the Mushroom Depths. DISABLED removes them from new chunks.")
+                .translation("crazyalloy_revival.configuration.dwarvenBaseFrequency")
+                .worldRestart()
+                .defineEnum("dwarvenBaseFrequency", StructureFrequency.NORMAL);
+        MINER_HAT_LIGHT = b
+                .comment("The Miner's Hat lights up the blocks around its wearer while worn (a moving light, no shaders needed).")
+                .translation("crazyalloy_revival.configuration.minerHatLight")
+                .define("minerHatLight", true);
+        MINER_HAT_LIGHT_LEVEL = b
+                .comment("Light level of the Miner's Hat lamp at the wearer's head (it fades with distance like any light).")
+                .translation("crazyalloy_revival.configuration.minerHatLightLevel")
+                .defineInRange("minerHatLightLevel", 12, 1, 15);
+        GINGERBREAD_CANNON_MINIONS = b
+                .comment("Gingerbread Minions called by one Gingerbread Cannon shot where it lands.")
+                .translation("crazyalloy_revival.configuration.gingerbreadCannonMinions")
+                .defineInRange("gingerbreadCannonMinions", 2, 1, 6);
+        GINGERBREAD_MINION_LIFETIME = b
+                .comment("Ticks a Gingerbread Minion fights before it crumbles (20 ticks = 1 second).")
+                .translation("crazyalloy_revival.configuration.gingerbreadMinionLifetime")
+                .defineInRange("gingerbreadMinionLifetime", 600, 100, 6000);
+        GINGERBREAD_MINION_MAX = b
+                .comment("Most Gingerbread Minions one player can have at once; the oldest crumbles when a new one would go over.")
+                .translation("crazyalloy_revival.configuration.gingerbreadMinionMax")
+                .defineInRange("gingerbreadMinionMax", 6, 1, 20);
+        GINGERBREAD_CANNON_COOLDOWN = b
+                .comment("Ticks between two Gingerbread Cannon shots.")
+                .translation("crazyalloy_revival.configuration.gingerbreadCannonCooldown")
+                .defineInRange("gingerbreadCannonCooldown", 40, 0, 1200);
+        COTTON_CANDY_HOOK_RANGE = b
+                .comment("How far (blocks) the Cotton Candy Hook's thread flies before it falls slack.")
+                .translation("crazyalloy_revival.configuration.cottonCandyHookRange")
+                .defineInRange("cottonCandyHookRange", 24, 6, 48);
         b.pop();
 
         b.comment("Creature spawning. Each value is the chance (0 to 1) that a natural spawn attempt is allowed.").translation("crazyalloy_revival.configuration.spawns").push("spawns");

@@ -270,6 +270,21 @@ public final class ModItems {
     public static final DeferredItem<?> JADE_ORE = enchanted(ITEMS.registerSimpleBlockItem(ModBlocks.JADE_ORE));
     public static final DeferredItem<?> DEEPSLATE_JADE_ORE = enchanted(ITEMS.registerSimpleBlockItem(ModBlocks.DEEPSLATE_JADE_ORE));
     public static final DeferredItem<Item> JADE = enchanted(ITEMS.registerSimpleItem("jade"));
+    // Jade equipment (1.0.0): tourmaline shapes in jade greens; stats are revival numbers (no special effect yet).
+    public static final DeferredItem<Item> JADE_SWORD = enchanted(ITEMS.registerItem("jade_sword",
+            Item::new, p -> p.sword(ModMaterials.JADE_TOOL, 3.0F, -2.4F)));
+    public static final DeferredItem<Item> JADE_PICKAXE = enchanted(ITEMS.registerItem("jade_pickaxe",
+            Item::new, p -> p.pickaxe(ModMaterials.JADE_TOOL, 1.0F, -2.8F)));
+    public static final DeferredItem<AxeItem> JADE_AXE = enchanted(ITEMS.registerItem("jade_axe",
+            p -> new AxeItem(ModMaterials.JADE_TOOL, 5.5F, -3.05F, p)));
+    public static final DeferredItem<ShovelItem> JADE_SHOVEL = enchanted(ITEMS.registerItem("jade_shovel",
+            p -> new ShovelItem(ModMaterials.JADE_TOOL, 1.5F, -3.0F, p)));
+    public static final DeferredItem<HoeItem> JADE_HOE = enchanted(ITEMS.registerItem("jade_hoe",
+            p -> new HoeItem(ModMaterials.JADE_TOOL, -2.5F, -0.5F, p)));
+    public static final DeferredItem<Item> JADE_HELMET = jadeArmor("jade_helmet", ArmorType.HELMET);
+    public static final DeferredItem<Item> JADE_CHESTPLATE = jadeArmor("jade_chestplate", ArmorType.CHESTPLATE);
+    public static final DeferredItem<Item> JADE_LEGGINGS = jadeArmor("jade_leggings", ArmorType.LEGGINGS);
+    public static final DeferredItem<Item> JADE_BOOTS = jadeArmor("jade_boots", ArmorType.BOOTS);
 
     // --- Enchanted tab: the Wizard's magic (0.8.0) -------------------------------------------------
     /** Dropped by the Shadow Eye and the Shadow Wanderer; the Wizard asks 64 for his staff. */
@@ -408,6 +423,31 @@ public final class ModItems {
             p -> new SpawnEggItem(p.spawnEgg(ModEntities.CABLE_WORM.get()))));
     public static final DeferredItem<SpawnEggItem> SCRAP_COMPACTOR_SPAWN_EGG = tech(ITEMS.registerItem("scrap_compactor_spawn_egg",
             p -> new SpawnEggItem(p.spawnEgg(ModEntities.SCRAP_COMPACTOR.get()))));
+
+    // --- 1.0.0 classics -------------------------------------------------------------------------
+    public static final DeferredItem<Item> ONION = enchanted(ITEMS.registerSimpleItem("onion",
+            p -> p.food(ModFoods.ONION).component(DataComponents.CONSUMABLE, ModFoods.ONION_CONSUMABLE)));
+    public static final DeferredItem<net.minecraft.world.item.BlockItem> ONION_SEEDS = enchanted(ITEMS.registerItem("onion_seeds",
+            p -> new net.minecraft.world.item.BlockItem(ModBlocks.ONION_CROP.get(), p), p -> p.useItemDescriptionPrefix()));
+    public static final DeferredItem<?> GNOME_STATUE = enchanted(ITEMS.registerSimpleBlockItem(ModBlocks.GNOME_STATUE));
+    /** Lights the way while worn (see ClassicsEvents); found in the Dwarven Base. */
+    public static final DeferredItem<Item> MINER_HAT = enchanted(ITEMS.registerItem("miner_hat", Item::new,
+            p -> p.humanoidArmor(ModMaterials.MINER_HAT_ARMOR, ArmorType.HELMET).rarity(Rarity.UNCOMMON)));
+    public static final DeferredItem<SpawnEggItem> OGRE_SPAWN_EGG = enchanted(ITEMS.registerItem("ogre_spawn_egg",
+            p -> new SpawnEggItem(p.spawnEgg(ModEntities.OGRE.get()))));
+    /** Gingerbread King drop: 15 attack damage in total (1 + 0 material + 14). */
+    public static final DeferredItem<Item> GINGERBREAD_LONGSWORD = tab(ITEMS.registerItem("gingerbread_longsword",
+            Item::new, p -> p.sword(ModMaterials.GINGERBREAD_TOOL, 14.0F, -3.0F).rarity(Rarity.RARE)));
+    public static final DeferredItem<com.crazyalloy.revival.item.classic.GingerbreadCannonItem> GINGERBREAD_CANNON = tab(ITEMS.registerItem("gingerbread_cannon",
+            com.crazyalloy.revival.item.classic.GingerbreadCannonItem::new, p -> p.durability(300).rarity(Rarity.RARE)));
+    /** Harvested from a weakened Cotton Candy Tornado. */
+    public static final DeferredItem<com.crazyalloy.revival.item.classic.CottonCandyHookItem> COTTON_CANDY_HOOK = tab(ITEMS.registerItem("cotton_candy_hook",
+            com.crazyalloy.revival.item.classic.CottonCandyHookItem::new, p -> p.durability(128).rarity(Rarity.UNCOMMON)));
+    public static final DeferredItem<SpawnEggItem> GINGERBREAD_MINION_SPAWN_EGG = egg("gingerbread_minion", ModEntities.GINGERBREAD_MINION);
+
+    private static DeferredItem<Item> jadeArmor(String name, ArmorType type) {
+        return enchanted(ITEMS.registerItem(name, Item::new, p -> p.humanoidArmor(ModMaterials.JADE_ARMOR, type)));
+    }
 
     private static <I extends Item> DeferredItem<I> tech(DeferredItem<I> item) {
         TECH_TAB_ORDER.add(item);

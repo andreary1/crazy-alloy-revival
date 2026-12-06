@@ -1,0 +1,47 @@
+{
+  "display": {
+    "icon": {
+      "id": "crazyalloy_revival:gingerbread_longsword",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancements.crazyalloy_revival.royal_arsenal.title"
+    },
+    "description": {
+      "translate": "advancements.crazyalloy_revival.royal_arsenal.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "longsword": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "crazyalloy_revival:gingerbread_longsword"
+          }
+        ]
+      }
+    },
+    "cannon": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "crazyalloy_revival:gingerbread_cannon"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "crazyalloy_revival:defeat_gingerbread_king",
+  "requirements": [
+    [
+      "longsword",
+      "cannon"
+    ]
+  ]
+}

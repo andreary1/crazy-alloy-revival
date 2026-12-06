@@ -103,6 +103,8 @@ public final class CommonEvents {
         event.put(ModEntities.SCRAP_CRAB.get(), com.crazyalloy.revival.entity.tech.ScrapCrab.createAttributes().build());
         event.put(ModEntities.CABLE_WORM.get(), com.crazyalloy.revival.entity.tech.CableWorm.createAttributes().build());
         event.put(ModEntities.SCRAP_COMPACTOR.get(), com.crazyalloy.revival.entity.tech.ScrapCompactor.createAttributes().build());
+        event.put(ModEntities.OGRE.get(), com.crazyalloy.revival.entity.classic.Ogre.createAttributes().build());
+        event.put(ModEntities.GINGERBREAD_MINION.get(), com.crazyalloy.revival.entity.classic.GingerbreadMinion.createAttributes().build());
     }
 
     @SubscribeEvent

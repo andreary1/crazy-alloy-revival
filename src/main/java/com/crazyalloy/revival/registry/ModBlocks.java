@@ -463,5 +463,19 @@ public final class ModBlocks {
     public static final DeferredBlock<com.crazyalloy.revival.block.tech.DecorFacingBlock> COMPANY_LOGO = BLOCKS.registerBlock("company_logo",
             com.crazyalloy.revival.block.tech.DecorFacingBlock::full, p -> concrete(p).lightLevel(s -> 4));
 
+    // --- 1.0.0 classics: Mystic tab ----------------------------------------------------------
+    public static final DeferredBlock<com.crazyalloy.revival.block.classic.OnionCropBlock> ONION_CROP = BLOCKS.registerBlock("onion_crop",
+            com.crazyalloy.revival.block.classic.OnionCropBlock::new,
+            p -> p.mapColor(MapColor.PLANT).noCollision().randomTicks().instabreak().sound(SoundType.CROP).pushReaction(PushReaction.DESTROY));
+    /** Decorative garden gnome, turned to face the player; no magic. */
+    public static final DeferredBlock<com.crazyalloy.revival.block.tech.DecorFacingBlock> GNOME_STATUE = BLOCKS.registerBlock("gnome_statue",
+            p -> new com.crazyalloy.revival.block.tech.DecorFacingBlock(p, Block.box(4.0, 0.0, 4.0, 12.0, 15.0, 12.0)),
+            p -> p.mapColor(MapColor.COLOR_RED).strength(1.0F, 3.0F).sound(SoundType.DECORATED_POT).noOcclusion());
+    /** The moving light of the Miner's Hat (no item, no drop). */
+    public static final DeferredBlock<com.crazyalloy.revival.block.classic.MinerLightBlock> MINER_LIGHT = BLOCKS.registerBlock("miner_light",
+            com.crazyalloy.revival.block.classic.MinerLightBlock::new,
+            p -> p.replaceable().noCollision().noLootTable().air().strength(0.0F).sound(SoundType.EMPTY)
+                    .pushReaction(PushReaction.DESTROY).lightLevel(com.crazyalloy.revival.block.classic.MinerLightBlock::light));
+
     private ModBlocks() {}
 }

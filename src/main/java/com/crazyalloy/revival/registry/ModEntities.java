@@ -186,5 +186,15 @@ public final class ModEntities {
     public static final DeferredHolder<EntityType<?>, EntityType<com.crazyalloy.revival.entity.projectile.ThrowingCardEntity>> THROWING_CARD = ENTITIES.registerEntityType(
             "throwing_card", com.crazyalloy.revival.entity.projectile.ThrowingCardEntity::new, MobCategory.MISC, b -> b.noLootTable().sized(0.25F, 0.25F).clientTrackingRange(6).updateInterval(5));
 
+    // --- 1.0.0 classics ----------------------------------------------------------------------
+    public static final DeferredHolder<EntityType<?>, EntityType<com.crazyalloy.revival.entity.classic.Ogre>> OGRE = ENTITIES.registerEntityType(
+            "ogre", com.crazyalloy.revival.entity.classic.Ogre::new, MobCategory.MONSTER, b -> b.sized(1.2F, 2.6F).eyeHeight(2.2F).clientTrackingRange(10));
+    public static final DeferredHolder<EntityType<?>, EntityType<com.crazyalloy.revival.entity.classic.GingerbreadMinion>> GINGERBREAD_MINION = ENTITIES.registerEntityType(
+            "gingerbread_minion", com.crazyalloy.revival.entity.classic.GingerbreadMinion::new, MobCategory.MISC, b -> b.sized(0.45F, 1.1F).eyeHeight(0.9F).clientTrackingRange(8));
+    public static final DeferredHolder<EntityType<?>, EntityType<com.crazyalloy.revival.entity.projectile.GingerbreadShell>> GINGERBREAD_SHELL = ENTITIES.registerEntityType(
+            "gingerbread_shell", com.crazyalloy.revival.entity.projectile.GingerbreadShell::new, MobCategory.MISC, b -> b.noLootTable().sized(0.3F, 0.3F).clientTrackingRange(6).updateInterval(5));
+    public static final DeferredHolder<EntityType<?>, EntityType<com.crazyalloy.revival.entity.projectile.CottonCandyHook>> COTTON_CANDY_HOOK = ENTITIES.registerEntityType(
+            "cotton_candy_hook", com.crazyalloy.revival.entity.projectile.CottonCandyHook::new, MobCategory.MISC, b -> b.noLootTable().sized(0.25F, 0.25F).clientTrackingRange(8).updateInterval(2));
+
     private ModEntities() {}
 }

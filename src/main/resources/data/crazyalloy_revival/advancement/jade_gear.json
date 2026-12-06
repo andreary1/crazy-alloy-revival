@@ -1,0 +1,124 @@
+{
+  "display": {
+    "icon": {
+      "id": "crazyalloy_revival:jade_sword",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancements.crazyalloy_revival.jade_gear.title"
+    },
+    "description": {
+      "translate": "advancements.crazyalloy_revival.jade_gear.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "jade_sword": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "crazyalloy_revival:jade_sword"
+          }
+        ]
+      }
+    },
+    "jade_pickaxe": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "crazyalloy_revival:jade_pickaxe"
+          }
+        ]
+      }
+    },
+    "jade_axe": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "crazyalloy_revival:jade_axe"
+          }
+        ]
+      }
+    },
+    "jade_shovel": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "crazyalloy_revival:jade_shovel"
+          }
+        ]
+      }
+    },
+    "jade_hoe": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "crazyalloy_revival:jade_hoe"
+          }
+        ]
+      }
+    },
+    "jade_helmet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "crazyalloy_revival:jade_helmet"
+          }
+        ]
+      }
+    },
+    "jade_chestplate": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "crazyalloy_revival:jade_chestplate"
+          }
+        ]
+      }
+    },
+    "jade_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "crazyalloy_revival:jade_leggings"
+          }
+        ]
+      }
+    },
+    "jade_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "crazyalloy_revival:jade_boots"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "crazyalloy_revival:green_gem",
+  "requirements": [
+    [
+      "jade_sword",
+      "jade_pickaxe",
+      "jade_axe",
+      "jade_shovel",
+      "jade_hoe",
+      "jade_helmet",
+      "jade_chestplate",
+      "jade_leggings",
+      "jade_boots"
+    ]
+  ]
+}

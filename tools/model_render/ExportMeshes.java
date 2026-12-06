@@ -89,5 +89,8 @@ public class ExportMeshes {
         dump("cable_worm_coiled", CableWormModel::createBodyLayer, CableWormModel::new, () -> { RevivalRenderState st = new RevivalRenderState(); st.phase = 0; st.counter = 1; return st; }, out);
         dump("scrap_compactor", ScrapCompactorModel::createBodyLayer, ScrapCompactorModel::new, RevivalRenderState::new, out);
         dump("scrap_compactor_plated", ScrapCompactorModel::createBodyLayer, ScrapCompactorModel::new, () -> { RevivalRenderState st = new RevivalRenderState(); st.extra = 1.0F; return st; }, out);
+        // 1.0.0 classics: the Ogre and the Gingerbread Minion (the Warrior's model with its own texture).
+        dump("ogre", OgreModel::createBodyLayer, OgreModel::new, RevivalRenderState::new, out);
+        dump("gingerbread_minion", GingerbreadModel::createWarriorLayer, p -> new GingerbreadModel(p, GingerbreadModel.Kind.WARRIOR), RevivalRenderState::new, out);
     }
 }

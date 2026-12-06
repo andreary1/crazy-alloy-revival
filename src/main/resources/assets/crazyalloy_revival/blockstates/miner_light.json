@@ -1,0 +1,49 @@
+{
+  "variants": {
+    "level=1": {
+      "model": "crazyalloy_revival:block/miner_light"
+    },
+    "level=2": {
+      "model": "crazyalloy_revival:block/miner_light"
+    },
+    "level=3": {
+      "model": "crazyalloy_revival:block/miner_light"
+    },
+    "level=4": {
+      "model": "crazyalloy_revival:block/miner_light"
+    },
+    "level=5": {
+      "model": "crazyalloy_revival:block/miner_light"
+    },
+    "level=6": {
+      "model": "crazyalloy_revival:block/miner_light"
+    },
+    "level=7": {
+      "model": "crazyalloy_revival:block/miner_light"
+    },
+    "level=8": {
+      "model": "crazyalloy_revival:block/miner_light"
+    },
+    "level=9": {
+      "model": "crazyalloy_revival:block/miner_light"
+    },
+    "level=10": {
+      "model": "crazyalloy_revival:block/miner_light"
+    },
+    "level=11": {
+      "model": "crazyalloy_revival:block/miner_light"
+    },
+    "level=12": {
+      "model": "crazyalloy_revival:block/miner_light"
+    },
+    "level=13": {
+      "model": "crazyalloy_revival:block/miner_light"
+    },
+    "level=14": {
+      "model": "crazyalloy_revival:block/miner_light"
+    },
+    "level=15": {
+      "model": "crazyalloy_revival:block/miner_light"
+    }
+  }
+}
