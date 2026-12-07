@@ -407,7 +407,7 @@ public final class RevivalConfig {
                 .translation("crazyalloy_revival.configuration.techvilleEnabled").worldRestart()
                 .define("techvilleEnabled", true);
         TECH_REGION_WEIGHT = b
-                .comment("Weight of the Techville region among TerraBlender Overworld regions (vanilla has 10). 0 disables Techville.")
+                .comment("Weight of the Techville region among TerraBlender Overworld regions (vanilla has 10). Inside it, Techville shares the climate of Plains, Sunflower Plains, Birch Forests and Meadows half and half, so those biomes still appear there too. 0 disables Techville.")
                 .translation("crazyalloy_revival.configuration.techRegionWeight").worldRestart()
                 .defineInRange("techRegionWeight", 3, 0, 50);
         SERVICE_OUTPOST_FREQUENCY = b
