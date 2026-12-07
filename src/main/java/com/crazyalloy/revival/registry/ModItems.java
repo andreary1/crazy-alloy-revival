@@ -32,6 +32,7 @@ public final class ModItems {
     public static final List<DeferredItem<? extends Item>> TAB_ORDER = new ArrayList<>();
     /** Order of the Overworld tab: content not tied to a candy biome or dimension (the Bank, stage 7). */
     public static final List<DeferredItem<? extends Item>> OVERWORLD_TAB_ORDER = new ArrayList<>();
+    public static final List<DeferredItem<com.crazyalloy.revival.alloy.AlloyArmorItem>> ALLOY_ARMOR = new ArrayList<>();
     /** Order of the Tech tab: Techville and the technological saga (1.0.0). */
     public static final List<DeferredItem<? extends Item>> TECH_TAB_ORDER = new ArrayList<>();
     /** Order of the Enchanted tab: the Mystic Grove and its creatures (stage 8). */
@@ -184,6 +185,11 @@ public final class ModItems {
     /** Made only at the Alloy Table; the one pickaxe that mines Jade and Tourmaline. */
     public static final DeferredItem<Item> ALLOY_PICKER = overworld(ITEMS.registerItem("alloy_picker",
             Item::new, p -> p.pickaxe(ModMaterials.ALLOY_TOOL, 1.0F, -2.8F).rarity(Rarity.RARE)));
+    // Alloy Armor (1.0.0): one item per piece; the materials of each section are saved on the stack.
+    public static final DeferredItem<com.crazyalloy.revival.alloy.AlloyArmorItem> ALLOY_HELMET = alloyArmor("alloy_helmet", com.crazyalloy.revival.alloy.AlloyPiece.HELMET);
+    public static final DeferredItem<com.crazyalloy.revival.alloy.AlloyArmorItem> ALLOY_CHESTPLATE = alloyArmor("alloy_chestplate", com.crazyalloy.revival.alloy.AlloyPiece.CHESTPLATE);
+    public static final DeferredItem<com.crazyalloy.revival.alloy.AlloyArmorItem> ALLOY_LEGGINGS = alloyArmor("alloy_leggings", com.crazyalloy.revival.alloy.AlloyPiece.LEGGINGS);
+    public static final DeferredItem<com.crazyalloy.revival.alloy.AlloyArmorItem> ALLOY_BOOTS = alloyArmor("alloy_boots", com.crazyalloy.revival.alloy.AlloyPiece.BOOTS);
     public static final DeferredItem<?> COBALT_ORE = overworld(ITEMS.registerSimpleBlockItem(ModBlocks.COBALT_ORE));
     public static final DeferredItem<?> DEEPSLATE_COBALT_ORE = overworld(ITEMS.registerSimpleBlockItem(ModBlocks.DEEPSLATE_COBALT_ORE));
     public static final DeferredItem<Item> RAW_COBALT = overworld(ITEMS.registerSimpleItem("raw_cobalt"));
@@ -444,6 +450,14 @@ public final class ModItems {
     public static final DeferredItem<com.crazyalloy.revival.item.classic.CottonCandyHookItem> COTTON_CANDY_HOOK = tab(ITEMS.registerItem("cotton_candy_hook",
             com.crazyalloy.revival.item.classic.CottonCandyHookItem::new, p -> p.durability(128).rarity(Rarity.UNCOMMON)));
     public static final DeferredItem<SpawnEggItem> GINGERBREAD_MINION_SPAWN_EGG = egg("gingerbread_minion", ModEntities.GINGERBREAD_MINION);
+
+    /** Alloy Armor pieces are not added to the tab list: the tab shows one uniform piece per material instead. */
+    private static DeferredItem<com.crazyalloy.revival.alloy.AlloyArmorItem> alloyArmor(String name, com.crazyalloy.revival.alloy.AlloyPiece piece) {
+        DeferredItem<com.crazyalloy.revival.alloy.AlloyArmorItem> item = ITEMS.registerItem(name,
+                p -> new com.crazyalloy.revival.alloy.AlloyArmorItem(piece, p), p -> com.crazyalloy.revival.alloy.AlloyArmorItem.properties(piece, p));
+        ALLOY_ARMOR.add(item);
+        return item;
+    }
 
     private static DeferredItem<Item> jadeArmor(String name, ArmorType type) {
         return enchanted(ITEMS.registerItem(name, Item::new, p -> p.humanoidArmor(ModMaterials.JADE_ARMOR, type)));

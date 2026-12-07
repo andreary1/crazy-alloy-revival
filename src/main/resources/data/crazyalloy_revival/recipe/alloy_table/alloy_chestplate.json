@@ -1,0 +1,13 @@
+{
+  "type": "crazyalloy_revival:alloy_armor",
+  "pattern": [
+    "AA...BB",
+    "AACCCBB",
+    "AACCCBB",
+    ".DDDDD.",
+    ".DDDDD.",
+    ".EEEEE.",
+    ".EEEEE."
+  ],
+  "result": "crazyalloy_revival:alloy_chestplate"
+}

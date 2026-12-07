@@ -50,7 +50,7 @@ public final class CommonEvents {
     /** Sends the Alloy Table recipes to clients (recipes are server-side only), for the screen's recipe guide. */
     @SubscribeEvent
     public static void onDatapackSync(net.neoforged.neoforge.event.OnDatapackSyncEvent event) {
-        event.sendRecipes(com.crazyalloy.revival.registry.ModRecipes.ALLOY_TABLE_TYPE.get());
+        event.sendRecipes(com.crazyalloy.revival.registry.ModRecipes.ALLOY_TABLE_TYPE.get(), com.crazyalloy.revival.registry.ModRecipes.ALLOY_ARMOR_TYPE.get());
     }
 
     @SubscribeEvent

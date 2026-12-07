@@ -1,0 +1,13 @@
+{
+  "type": "crazyalloy_revival:alloy_armor",
+  "pattern": [
+    "AABBBCC",
+    "AABBBCC",
+    "AA...CC",
+    "AA...CC",
+    "DD...EE",
+    "DD...EE",
+    "DD...EE"
+  ],
+  "result": "crazyalloy_revival:alloy_leggings"
+}

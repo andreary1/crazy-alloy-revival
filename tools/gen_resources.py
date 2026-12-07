@@ -604,6 +604,9 @@ def gen_lang():
     import lang_stage12  # tools/lang_stage12.py: 1.0.0 classics (Ogre, onion, gnome, jade, dwarven base, gingerbread arms, hook)
     EN = EN | lang_stage12.EN
     PT = PT | lang_stage12.PT
+    import lang_alloy_armor  # tools/lang_alloy_armor.py: 1.0.0 Alloy Armor (pieces, materials, sections, effects, table guide)
+    EN = EN | lang_alloy_armor.EN
+    PT = PT | lang_alloy_armor.PT
     for code, data in [("en_us", EN), ("pt_br", PT)]:
         missing = set(EN) - set(data)
         if missing:
@@ -648,5 +651,7 @@ if __name__ == "__main__":
     gen_stage11b.generate()
     import gen_stage12  # tools/gen_stage12.py: 1.0.0 classics (Ogre House, onion, gnome, jade gear, Dwarven Base, miner hat, gingerbread arms, hook)
     gen_stage12.generate()
+    import gen_alloy_armor  # tools/gen_alloy_armor.py: 1.0.0 Alloy Armor (sectioned Alloy Table recipes, composite item models)
+    gen_alloy_armor.generate()
     gen_lang()
     print("resources generated")

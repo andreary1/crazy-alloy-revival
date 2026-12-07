@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "crazyalloy_revival:alloy"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "crazyalloy_revival:alloy"
+      }
+    ]
+  }
+}

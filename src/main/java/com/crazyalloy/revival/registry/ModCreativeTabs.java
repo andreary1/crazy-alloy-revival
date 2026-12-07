@@ -22,7 +22,11 @@ public final class ModCreativeTabs {
             .title(Component.translatable("itemGroup.crazyalloy_revival.overworld"))
             .icon(() -> new ItemStack(ModItems.MONEY.get()))
             .withTabsBefore(CrazyAlloyRevival.id("main"))
-            .displayItems((params, output) -> ModItems.OVERWORLD_TAB_ORDER.forEach(item -> output.accept(item.get())))
+            .displayItems((params, output) -> {
+                ModItems.OVERWORLD_TAB_ORDER.forEach(item -> output.accept(item.get()));
+                // Alloy Armor: one uniform piece per material (any mix is made at the Alloy Table).
+                ModItems.ALLOY_ARMOR.forEach(item -> item.get().creativeStacks().forEach(output::accept));
+            })
             .build());
 
     /** The enchanted part of Crazy Alloy: the Mystic Grove, its wood, the Troll, the fairies and the Ent. */

@@ -135,6 +135,46 @@ public final class RevivalConfig {
     public static final ModConfigSpec.IntValue GINGERBREAD_CANNON_MINIONS;
     public static final ModConfigSpec.IntValue GINGERBREAD_MINION_LIFETIME;
     public static final ModConfigSpec.IntValue GINGERBREAD_MINION_MAX;
+    public static final ModConfigSpec.BooleanValue ALLOY_ARMOR_EFFECTS;
+    /** Alloy Armor effect settings by material path (jade, tourmaline, nexite). */
+    public static final java.util.Map<String, AlloyEffectConfig> ALLOY_EFFECTS = new java.util.LinkedHashMap<>();
+
+    /** One material's point conversion: effect type, points needed, value per point and maximum. */
+    public record AlloyEffectConfig(ModConfigSpec.EnumValue<com.crazyalloy.revival.alloy.AlloyEffectType> type, ModConfigSpec.IntValue minPoints,
+                                    ModConfigSpec.DoubleValue perPoint, ModConfigSpec.DoubleValue max) {
+        public com.crazyalloy.revival.alloy.AlloyEffectRule rule() {
+            return new com.crazyalloy.revival.alloy.AlloyEffectRule(type.get(), minPoints.get(), perPoint.get(), max.get());
+        }
+    }
+
+    /** The conversion rule for a material (NONE if effects are off or the material has no config). */
+    public static com.crazyalloy.revival.alloy.AlloyEffectRule alloyRule(net.minecraft.resources.Identifier material) {
+        AlloyEffectConfig c = ALLOY_EFFECTS.get(material.getPath());
+        if (c == null || !SPEC.isLoaded() || !ALLOY_ARMOR_EFFECTS.get()) {
+            return com.crazyalloy.revival.alloy.AlloyEffectRule.NONE;
+        }
+        return c.rule();
+    }
+
+    private static void alloyMaterial(ModConfigSpec.Builder b, String path, String name, com.crazyalloy.revival.alloy.AlloyEffectType type,
+                                      int minPoints, double perPoint, double max, String note) {
+        b.comment(name + " sections in worn Alloy Armor. " + note).translation("crazyalloy_revival.configuration.alloy_" + path).push(path);
+        ALLOY_EFFECTS.put(path, new AlloyEffectConfig(
+                b.comment("What " + name + " points give. NONE, MOVEMENT_SPEED (fraction of base speed), REGENERATION (health per minute), "
+                                + "MAX_HEALTH, ARMOR, ARMOR_TOUGHNESS, ATTACK_DAMAGE, KNOCKBACK_RESISTANCE, MINING_SPEED (fraction), LUCK.")
+                        .translation("crazyalloy_revival.configuration.alloyEffect")
+                        .defineEnum("effect", type),
+                b.comment("Points needed before the effect starts (one point per complete section; a full set has 19 sections).")
+                        .translation("crazyalloy_revival.configuration.alloyMinPoints")
+                        .defineInRange("minPoints", minPoints, 1, 19),
+                b.comment("Effect value for each point (unit depends on the effect).")
+                        .translation("crazyalloy_revival.configuration.alloyPerPoint")
+                        .defineInRange("perPoint", perPoint, 0.0, 100.0),
+                b.comment("Highest effect value, however many points.")
+                        .translation("crazyalloy_revival.configuration.alloyMax")
+                        .defineInRange("max", max, 0.0, 1000.0)));
+        b.pop();
+    }
     public static final ModConfigSpec.IntValue GINGERBREAD_CANNON_COOLDOWN;
     public static final ModConfigSpec.IntValue COTTON_CANDY_HOOK_RANGE;
     public static final ModConfigSpec.DoubleValue MAINTENANCE_ROBOT_SPAWN_CHANCE;
@@ -552,6 +592,21 @@ public final class RevivalConfig {
                 .comment("How far (blocks) the Cotton Candy Hook's thread flies before it falls slack.")
                 .translation("crazyalloy_revival.configuration.cottonCandyHookRange")
                 .defineInRange("cottonCandyHookRange", 24, 6, 48);
+        b.pop();
+
+        b.comment("Alloy Armor (Alloy Table): each complete section of a worn piece gives 1 point of its material; points add up over",
+                        "the worn pieces and each material turns its points into an effect below. The numbers are revival proposals.")
+                .translation("crazyalloy_revival.configuration.alloyArmor").push("alloyArmor");
+        ALLOY_ARMOR_EFFECTS = b
+                .comment("Worn Alloy Armor gives its material effects. Off: points are still shown but give nothing.")
+                .translation("crazyalloy_revival.configuration.alloyArmorEffects")
+                .define("alloyArmorEffects", true);
+        alloyMaterial(b, "jade", "Jade", com.crazyalloy.revival.alloy.AlloyEffectType.MOVEMENT_SPEED, 1, 0.01, 0.15,
+                "Jade is the speed material: +1% walking speed per point, at most +15% (proposal).");
+        alloyMaterial(b, "tourmaline", "Tourmaline", com.crazyalloy.revival.alloy.AlloyEffectType.REGENERATION, 1, 0.5, 8.0,
+                "Tourmaline is the regeneration material: 0.5 health per minute per point, at most 8 (proposal).");
+        alloyMaterial(b, "nexite", "Nexite", com.crazyalloy.revival.alloy.AlloyEffectType.NONE, 1, 0.0, 0.0,
+                "Nexite has no effect defined yet: pick one here to try it.");
         b.pop();
 
         b.comment("Creature spawning. Each value is the chance (0 to 1) that a natural spawn attempt is allowed.").translation("crazyalloy_revival.configuration.spawns").push("spawns");

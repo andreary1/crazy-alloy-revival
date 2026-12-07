@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "crazyalloy_revival:item/alloy_armor/leggings_r0_t0",
+    "layer1": "crazyalloy_revival:item/alloy_armor/leggings_r0_t1",
+    "layer2": "crazyalloy_revival:item/alloy_armor/leggings_r0_t2",
+    "layer3": "crazyalloy_revival:item/alloy_armor/leggings_r0_t3",
+    "layer4": "crazyalloy_revival:item/alloy_armor/leggings_r0_t4"
+  }
+}

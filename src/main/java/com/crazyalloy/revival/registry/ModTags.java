@@ -25,6 +25,8 @@ public final class ModTags {
         public static final TagKey<Item> ALLOY_REPAIR = TagKey.create(Registries.ITEM, CrazyAlloyRevival.id("alloy_repair_materials"));
 
         /** 1.0.0: repairs Jade tools and armor (Jade). */
+        /** Alloy Armor is mended with any of its materials (Jade, Tourmaline, Nexite Crystal). */
+        public static final TagKey<Item> ALLOY_ARMOR_REPAIR = TagKey.create(Registries.ITEM, CrazyAlloyRevival.id("alloy_armor_repair_materials"));
         public static final TagKey<Item> JADE_REPAIR = TagKey.create(Registries.ITEM, CrazyAlloyRevival.id("jade_repair_materials"));
         /** 1.0.0: repairs the Miner's Hat (Leather). */
         public static final TagKey<Item> MINER_HAT_REPAIR = TagKey.create(Registries.ITEM, CrazyAlloyRevival.id("miner_hat_repair_materials"));

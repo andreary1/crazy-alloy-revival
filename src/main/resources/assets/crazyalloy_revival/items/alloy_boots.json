@@ -1,0 +1,135 @@
+{
+  "model": {
+    "type": "minecraft:composite",
+    "models": [
+      {
+        "type": "minecraft:model",
+        "model": "crazyalloy_revival:item/alloy_armor/boots_r0",
+        "tints": [
+          {
+            "type": "crazyalloy_revival:alloy_section",
+            "section": 0,
+            "tone": 0
+          },
+          {
+            "type": "crazyalloy_revival:alloy_section",
+            "section": 0,
+            "tone": 1
+          },
+          {
+            "type": "crazyalloy_revival:alloy_section",
+            "section": 0,
+            "tone": 2
+          },
+          {
+            "type": "crazyalloy_revival:alloy_section",
+            "section": 0,
+            "tone": 3
+          },
+          {
+            "type": "crazyalloy_revival:alloy_section",
+            "section": 0,
+            "tone": 4
+          }
+        ]
+      },
+      {
+        "type": "minecraft:model",
+        "model": "crazyalloy_revival:item/alloy_armor/boots_r1",
+        "tints": [
+          {
+            "type": "crazyalloy_revival:alloy_section",
+            "section": 1,
+            "tone": 0
+          },
+          {
+            "type": "crazyalloy_revival:alloy_section",
+            "section": 1,
+            "tone": 1
+          },
+          {
+            "type": "crazyalloy_revival:alloy_section",
+            "section": 1,
+            "tone": 2
+          },
+          {
+            "type": "crazyalloy_revival:alloy_section",
+            "section": 1,
+            "tone": 3
+          },
+          {
+            "type": "crazyalloy_revival:alloy_section",
+            "section": 1,
+            "tone": 4
+          }
+        ]
+      },
+      {
+        "type": "minecraft:model",
+        "model": "crazyalloy_revival:item/alloy_armor/boots_r2",
+        "tints": [
+          {
+            "type": "crazyalloy_revival:alloy_section",
+            "section": 2,
+            "tone": 0
+          },
+          {
+            "type": "crazyalloy_revival:alloy_section",
+            "section": 2,
+            "tone": 1
+          },
+          {
+            "type": "crazyalloy_revival:alloy_section",
+            "section": 2,
+            "tone": 2
+          },
+          {
+            "type": "crazyalloy_revival:alloy_section",
+            "section": 2,
+            "tone": 3
+          },
+          {
+            "type": "crazyalloy_revival:alloy_section",
+            "section": 2,
+            "tone": 4
+          }
+        ]
+      },
+      {
+        "type": "minecraft:model",
+        "model": "crazyalloy_revival:item/alloy_armor/boots_r3",
+        "tints": [
+          {
+            "type": "crazyalloy_revival:alloy_section",
+            "section": 3,
+            "tone": 0
+          },
+          {
+            "type": "crazyalloy_revival:alloy_section",
+            "section": 3,
+            "tone": 1
+          },
+          {
+            "type": "crazyalloy_revival:alloy_section",
+            "section": 3,
+            "tone": 2
+          },
+          {
+            "type": "crazyalloy_revival:alloy_section",
+            "section": 3,
+            "tone": 3
+          },
+          {
+            "type": "crazyalloy_revival:alloy_section",
+            "section": 3,
+            "tone": 4
+          }
+        ]
+      },
+      {
+        "type": "minecraft:model",
+        "model": "crazyalloy_revival:item/alloy_armor/boots_seams"
+      }
+    ]
+  }
+}

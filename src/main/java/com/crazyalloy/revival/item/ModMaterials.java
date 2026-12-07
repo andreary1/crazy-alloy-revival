@@ -111,5 +111,20 @@ public final class ModMaterials {
     public static final ToolMaterial GINGERBREAD_TOOL = new ToolMaterial(
             BlockTags.INCORRECT_FOR_WOODEN_TOOL, 900, 4.0F, 0.0F, 14, ModTags.Items.GINGERBREAD_REPAIR);
 
+    public static final ResourceKey<EquipmentAsset> ALLOY_ASSET = ResourceKey.create(EquipmentAssets.ROOT_ID, CrazyAlloyRevival.id("alloy"));
+
+    /**
+     * Nexite as an armor material (1.0.0, PROPOSED numbers: Nexite has no armor piece of its own). Used only as one of
+     * the materials averaged by Alloy Armor: 2/6/5/2 like Jade, toughness 1.5 (the tech crystal is the hardest of the
+     * three), durability factor 21 (between Jade 20 and Tourmaline 22), enchantability 16.
+     */
+    public static final ArmorMaterial NEXITE_ARMOR = new ArmorMaterial(21, Util.make(new EnumMap<>(ArmorType.class), map -> {
+        map.put(ArmorType.BOOTS, 2);
+        map.put(ArmorType.LEGGINGS, 5);
+        map.put(ArmorType.CHESTPLATE, 6);
+        map.put(ArmorType.HELMET, 2);
+        map.put(ArmorType.BODY, 5);
+    }), 16, SoundEvents.ARMOR_EQUIP_IRON, 1.5F, 0.0F, ModTags.Items.ALLOY_ARMOR_REPAIR, ALLOY_ASSET);
+
     private ModMaterials() {}
 }

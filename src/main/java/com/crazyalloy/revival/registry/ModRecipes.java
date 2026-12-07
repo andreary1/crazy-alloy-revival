@@ -45,5 +45,11 @@ public final class ModRecipes {
     public static final Supplier<RecipeBookCategory> ALLOY_TABLE_CATEGORY = RECIPE_BOOK_CATEGORIES.register("alloy_table",
             RecipeBookCategory::new);
 
+    /** Alloy Armor at the Alloy Table: sectioned 7x7 patterns, one material per section (see AlloyArmorRecipe). */
+    public static final Supplier<RecipeType<com.crazyalloy.revival.recipe.AlloyArmorRecipe>> ALLOY_ARMOR_TYPE = RECIPE_TYPES.register("alloy_armor",
+            () -> RecipeType.simple(CrazyAlloyRevival.id("alloy_armor")));
+    public static final Supplier<RecipeSerializer<com.crazyalloy.revival.recipe.AlloyArmorRecipe>> ALLOY_ARMOR_SERIALIZER = RECIPE_SERIALIZERS.register("alloy_armor",
+            () -> new RecipeSerializer<>(com.crazyalloy.revival.recipe.AlloyArmorRecipe.CODEC, com.crazyalloy.revival.recipe.AlloyArmorRecipe.STREAM_CODEC));
+
     private ModRecipes() {}
 }

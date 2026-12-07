@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "crazyalloy_revival:alloy_helmet",
+    "crazyalloy_revival:alloy_chestplate",
+    "crazyalloy_revival:alloy_leggings",
+    "crazyalloy_revival:alloy_boots"
+  ]
+}
