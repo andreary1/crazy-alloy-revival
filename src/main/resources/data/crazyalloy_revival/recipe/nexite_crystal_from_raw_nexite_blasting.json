@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 100,
+  "experience": 1.0,
+  "ingredient": "crazyalloy_revival:raw_nexite",
+  "result": {
+    "id": "crazyalloy_revival:nexite_crystal"
+  }
+}

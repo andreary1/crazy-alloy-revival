@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "G": "minecraft:glass_pane",
+    "R": "minecraft:red_dye",
+    "L": "minecraft:glowstone_dust",
+    "S": "crazyalloy_revival:scrap_metal"
+  },
+  "pattern": [
+    " G ",
+    "RLR",
+    " S "
+  ],
+  "result": {
+    "id": "crazyalloy_revival:signal_light",
+    "count": 2
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,open=false": {
+      "model": "crazyalloy_revival:block/service_exit"
+    },
+    "facing=east,open=false": {
+      "model": "crazyalloy_revival:block/service_exit",
+      "y": 90
+    },
+    "facing=south,open=false": {
+      "model": "crazyalloy_revival:block/service_exit",
+      "y": 180
+    },
+    "facing=west,open=false": {
+      "model": "crazyalloy_revival:block/service_exit",
+      "y": 270
+    },
+    "facing=north,open=true": {
+      "model": "crazyalloy_revival:block/service_exit_open"
+    },
+    "facing=east,open=true": {
+      "model": "crazyalloy_revival:block/service_exit_open",
+      "y": 90
+    },
+    "facing=south,open=true": {
+      "model": "crazyalloy_revival:block/service_exit_open",
+      "y": 180
+    },
+    "facing=west,open=true": {
+      "model": "crazyalloy_revival:block/service_exit_open",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "S": "crazyalloy_revival:scrap_metal",
+    "L": "minecraft:lever",
+    "C": "crazyalloy_revival:conductive_coil",
+    "R": "minecraft:redstone"
+  },
+  "pattern": [
+    "SLS",
+    "SCS",
+    "SRS"
+  ],
+  "result": {
+    "id": "crazyalloy_revival:circuit_breaker",
+    "count": 1
+  }
+}

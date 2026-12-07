@@ -1,0 +1,69 @@
+{
+  "display": {
+    "icon": {
+      "id": "crazyalloy_revival:alloy_chestplate",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancements.crazyalloy_revival.alloy_armor.title"
+    },
+    "description": {
+      "translate": "advancements.crazyalloy_revival.alloy_armor.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "helmet": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "crazyalloy_revival:alloy_helmet"
+          }
+        ]
+      }
+    },
+    "chestplate": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "crazyalloy_revival:alloy_chestplate"
+          }
+        ]
+      }
+    },
+    "leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "crazyalloy_revival:alloy_leggings"
+          }
+        ]
+      }
+    },
+    "boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "crazyalloy_revival:alloy_boots"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "crazyalloy_revival:the_alloy_table",
+  "requirements": [
+    [
+      "helmet",
+      "chestplate",
+      "leggings",
+      "boots"
+    ]
+  ]
+}

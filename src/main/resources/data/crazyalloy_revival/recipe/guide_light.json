@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "G": "minecraft:glass_pane",
+    "S": "crazyalloy_revival:scrap_metal",
+    "L": "minecraft:glowstone_dust"
+  },
+  "pattern": [
+    "GGG",
+    "SLS"
+  ],
+  "result": {
+    "id": "crazyalloy_revival:guide_light",
+    "count": 4
+  }
+}

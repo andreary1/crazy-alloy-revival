@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "facing=north,stage=limited": {
+      "model": "crazyalloy_revival:block/gateway_computer_limited"
+    },
+    "facing=east,stage=limited": {
+      "model": "crazyalloy_revival:block/gateway_computer_limited",
+      "y": 90
+    },
+    "facing=south,stage=limited": {
+      "model": "crazyalloy_revival:block/gateway_computer_limited",
+      "y": 180
+    },
+    "facing=west,stage=limited": {
+      "model": "crazyalloy_revival:block/gateway_computer_limited",
+      "y": 270
+    },
+    "facing=north,stage=module": {
+      "model": "crazyalloy_revival:block/gateway_computer_module"
+    },
+    "facing=east,stage=module": {
+      "model": "crazyalloy_revival:block/gateway_computer_module",
+      "y": 90
+    },
+    "facing=south,stage=module": {
+      "model": "crazyalloy_revival:block/gateway_computer_module",
+      "y": 180
+    },
+    "facing=west,stage=module": {
+      "model": "crazyalloy_revival:block/gateway_computer_module",
+      "y": 270
+    },
+    "facing=north,stage=ready": {
+      "model": "crazyalloy_revival:block/gateway_computer_ready"
+    },
+    "facing=east,stage=ready": {
+      "model": "crazyalloy_revival:block/gateway_computer_ready",
+      "y": 90
+    },
+    "facing=south,stage=ready": {
+      "model": "crazyalloy_revival:block/gateway_computer_ready",
+      "y": 180
+    },
+    "facing=west,stage=ready": {
+      "model": "crazyalloy_revival:block/gateway_computer_ready",
+      "y": 270
+    },
+    "facing=north,stage=linked": {
+      "model": "crazyalloy_revival:block/gateway_computer_linked"
+    },
+    "facing=east,stage=linked": {
+      "model": "crazyalloy_revival:block/gateway_computer_linked",
+      "y": 90
+    },
+    "facing=south,stage=linked": {
+      "model": "crazyalloy_revival:block/gateway_computer_linked",
+      "y": 180
+    },
+    "facing=west,stage=linked": {
+      "model": "crazyalloy_revival:block/gateway_computer_linked",
+      "y": 270
+    }
+  }
+}

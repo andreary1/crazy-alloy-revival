@@ -35,6 +35,13 @@
         "crazyalloy_revival:ore_jade_stone",
         "crazyalloy_revival:ore_jade_deepslate"
       ]
+    },
+    {
+      "ore": "nexite",
+      "features": [
+        "crazyalloy_revival:ore_nexite_stone",
+        "crazyalloy_revival:ore_nexite_deepslate"
+      ]
     }
   ]
 }

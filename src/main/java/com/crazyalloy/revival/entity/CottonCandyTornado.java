@@ -38,11 +38,14 @@ import net.minecraft.world.level.block.state.BlockState;
 
 /**
  * Cotton Candy Tornado: a hostile whirl of spun sugar (30 health, 3 damage) that roams the Sweet Forest at night.
- * Once it is worn down to 5 hearts or less, right-click it with a Stick to wind it up: the stick is used, the
- * tornado is gone and you get Cotton Candy (and the "COTTON CANDYYYYY!!!" advancement).
+ * 1.0.0 (André's rule): once it is below half its health, right-click it to wind it up: the tornado is gone and you
+ * get the Cotton Candy Hook (once: the tornado is used up), plus the "COTTON CANDYYYYY!!!" advancement. At half health
+ * or more the right-click does nothing. It can still simply be killed by hitting it (its normal drops, unchanged).
+ * Revival cue: while it is weakened, tufts of cotton candy come loose and drift down from it.
  */
 public class CottonCandyTornado extends Monster {
-    public static final float CATCHABLE_HEALTH = 10.0F;
+    /** Below this share of its maximum health it can be harvested. */
+    public static final float HARVEST_FRACTION = 0.5F;
     private static final DustParticleOptions PINK_DUST = new DustParticleOptions(0xFFB8E6, 1.2F);
     private static final DustParticleOptions THREAD = new DustParticleOptions(0xFF9FDC, 0.6F);
     private static final DustParticleOptions SUGAR = new DustParticleOptions(0xFFFFFF, 0.5F);
@@ -74,27 +77,32 @@ public class CottonCandyTornado extends Monster {
         this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
     }
 
+    /** True while it is weakened enough to be harvested (strictly below half its health). */
+    public boolean harvestable() {
+        return this.isAlive() && this.getHealth() < this.getMaxHealth() * HARVEST_FRACTION;
+    }
+
     @Override
     protected InteractionResult mobInteract(Player player, InteractionHand hand) {
-        ItemStack stack = player.getItemInHand(hand);
-        if (!stack.is(Items.STICK) || this.getHealth() > CATCHABLE_HEALTH) {
+        if (!this.harvestable()) {
             return super.mobInteract(player, hand);
         }
         if (this.level() instanceof ServerLevel level) {
-            stack.consume(1, player);
-            ItemStack candy = new ItemStack(ModItems.COTTON_CANDY.get(), 3);
-            if (!player.getInventory().add(candy)) {
-                level.addFreshEntity(new ItemEntity(level, player.getX(), player.getY(), player.getZ(), candy));
+            ItemStack hook = new ItemStack(ModItems.COTTON_CANDY_HOOK.get());
+            if (!player.getInventory().add(hook)) {
+                level.addFreshEntity(new ItemEntity(level, player.getX(), player.getY(), player.getZ(), hook));
             }
             level.sendParticles(PINK_DUST, this.getX(), this.getY(0.5), this.getZ(), 30, 0.4, 0.6, 0.4, 0.0);
             level.sendParticles(ParticleTypes.POOF, this.getX(), this.getY(0.5), this.getZ(), 8, 0.3, 0.4, 0.3, 0.02);
             this.playSound(SoundEvents.WOOL_BREAK, 1.0F, 1.4F);
+            this.playSound(this.getDeathSound(), 1.0F, 1.2F);
             if (player instanceof ServerPlayer serverPlayer) {
                 AdvancementHolder adv = level.getServer().getAdvancements().get(CrazyAlloyRevival.id("cotton_candy_catch"));
                 if (adv != null) {
                     serverPlayer.getAdvancements().award(adv, "catch");
                 }
             }
+            // Wound up whole: it is gone, without its normal death drops (the hook is what it gives).
             this.discard();
         }
         return InteractionResult.SUCCESS;
@@ -117,6 +125,10 @@ public class CottonCandyTornado extends Monster {
             }
             if (this.random.nextInt(4) == 0) {
                 this.level().addParticle(SUGAR, x, this.getY() + h, z, tx * 1.5, 0.03, tz * 1.5);
+            }
+            if (this.harvestable() && this.random.nextInt(3) == 0) {
+                // Weakened: tufts come loose and drift down.
+                this.level().addParticle(PINK_DUST, x, this.getY() + h + 0.3, z, tx * 0.5, -0.04, tz * 0.5);
             }
         }
     }

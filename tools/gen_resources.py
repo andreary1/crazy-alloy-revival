@@ -595,6 +595,18 @@ def gen_lang():
     import lang_stage10c  # tools/lang_stage10c.py: 0.9.0 part 3 (the Casino, cards, dice, Slot Machine)
     EN = EN | lang_stage10c.EN
     PT = PT | lang_stage10c.PT
+    import lang_stage11  # tools/lang_stage11.py: 1.0.0 part 1 (Tech tab: Techville, robots, drone, crab, signal tower)
+    EN = EN | lang_stage11.EN
+    PT = PT | lang_stage11.PT
+    import lang_stage11b  # tools/lang_stage11b.py: 1.0.0 part 2 (Scrap Caverns, Cable Worm, Scrap Compactor, Nexite, the company)
+    EN = EN | lang_stage11b.EN
+    PT = PT | lang_stage11b.PT
+    import lang_stage12  # tools/lang_stage12.py: 1.0.0 classics (Ogre, onion, gnome, jade, dwarven base, gingerbread arms, hook)
+    EN = EN | lang_stage12.EN
+    PT = PT | lang_stage12.PT
+    import lang_alloy_armor  # tools/lang_alloy_armor.py: 1.0.0 Alloy Armor (pieces, materials, sections, effects, table guide)
+    EN = EN | lang_alloy_armor.EN
+    PT = PT | lang_alloy_armor.PT
     for code, data in [("en_us", EN), ("pt_br", PT)]:
         missing = set(EN) - set(data)
         if missing:
@@ -633,5 +645,13 @@ if __name__ == "__main__":
     gen_stage10b.generate()
     import gen_stage10c  # tools/gen_stage10c.py: the Casino, Living Cards, Living Dice, Slot Machine, cards and dice (0.9.0)
     gen_stage10c.generate()
+    import gen_stage11  # tools/gen_stage11.py: Techville, robots, drone, crab, charging station, signal tower, outposts (1.0.0, Tech tab)
+    gen_stage11.generate()
+    import gen_stage11b  # tools/gen_stage11b.py: Scrap Caverns, electronic scrap, coolant, batteries, Nexite, the Abandoned Tech Company (1.0.0 part 2)
+    gen_stage11b.generate()
+    import gen_stage12  # tools/gen_stage12.py: 1.0.0 classics (Ogre House, onion, gnome, jade gear, Dwarven Base, miner hat, gingerbread arms, hook)
+    gen_stage12.generate()
+    import gen_alloy_armor  # tools/gen_alloy_armor.py: 1.0.0 Alloy Armor (sectioned Alloy Table recipes, composite item models)
+    gen_alloy_armor.generate()
     gen_lang()
     print("resources generated")

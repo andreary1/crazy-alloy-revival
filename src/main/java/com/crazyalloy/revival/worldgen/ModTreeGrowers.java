@@ -34,4 +34,12 @@ public final class ModTreeGrowers {
             Optional.empty(), Optional.empty());
 
     private ModTreeGrowers() {}
+
+    public static final ResourceKey<ConfiguredFeature<?, ?>> WIRED_TREE =
+            ResourceKey.create(Registries.CONFIGURED_FEATURE, CrazyAlloyRevival.id("wired_tree"));
+
+    /** 1.0.0: an oak-like tree whose trunk has grown round old cables, with cables hanging from its crown. */
+    public static final TreeGrower WIRED = new TreeGrower(
+            CrazyAlloyRevival.MOD_ID + ":wired",
+            Optional.empty(), Optional.of(WIRED_TREE), Optional.empty());
 }

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "S": "crazyalloy_revival:scrap_metal",
+    "G": "minecraft:glass"
+  },
+  "pattern": [
+    " S ",
+    "GGG",
+    " S "
+  ],
+  "result": {
+    "id": "crazyalloy_revival:tech_glass",
+    "count": 3
+  }
+}

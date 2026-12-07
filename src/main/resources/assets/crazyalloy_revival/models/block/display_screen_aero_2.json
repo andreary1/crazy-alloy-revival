@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable_with_bottom",
+  "textures": {
+    "front": "crazyalloy_revival:block/display_screen_aero_2",
+    "side": "crazyalloy_revival:block/display_screen_side",
+    "top": "crazyalloy_revival:block/display_screen_side",
+    "bottom": "crazyalloy_revival:block/display_screen_side"
+  }
+}

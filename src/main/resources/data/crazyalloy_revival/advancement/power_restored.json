@@ -1,0 +1,24 @@
+{
+  "display": {
+    "icon": {
+      "id": "crazyalloy_revival:power_junction",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancements.crazyalloy_revival.power_restored.title"
+    },
+    "description": {
+      "translate": "advancements.crazyalloy_revival.power_restored.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "crazyalloy_revival:visit_abandoned_company"
+}

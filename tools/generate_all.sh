@@ -13,3 +13,5 @@ python3 tools/gen_stage8_structures.py
 python3 tools/gen_stage9_structures.py
 python3 tools/gen_stage10_structures.py
 python3 tools/gen_stage10c_structures.py
+python3 tools/gen_stage11_structures.py
+python3 tools/gen_stage11b_structures.py

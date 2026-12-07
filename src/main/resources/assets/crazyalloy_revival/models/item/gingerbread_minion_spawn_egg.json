@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "crazyalloy_revival:item/gingerbread_minion_spawn_egg"
+  }
+}

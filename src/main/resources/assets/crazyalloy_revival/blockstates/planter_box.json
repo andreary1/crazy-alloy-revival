@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "watered=false": {
+      "model": "crazyalloy_revival:block/planter_box"
+    },
+    "watered=true": {
+      "model": "crazyalloy_revival:block/planter_box_watered"
+    }
+  }
+}

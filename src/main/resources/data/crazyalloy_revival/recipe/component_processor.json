@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": "crazyalloy_revival:scrap_metal",
+    "B": "crazyalloy_revival:circuit_board",
+    "C": "crazyalloy_revival:conductive_coil",
+    "F": "minecraft:furnace",
+    "I": "minecraft:iron_block"
+  },
+  "pattern": [
+    "SBS",
+    "CFC",
+    "SIS"
+  ],
+  "result": {
+    "id": "crazyalloy_revival:component_processor",
+    "count": 1
+  }
+}

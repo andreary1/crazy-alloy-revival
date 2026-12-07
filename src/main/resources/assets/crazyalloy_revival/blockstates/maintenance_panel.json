@@ -1,0 +1,52 @@
+{
+  "variants": {
+    "condition=working,facing=north": {
+      "model": "crazyalloy_revival:block/maintenance_panel_working",
+      "y": 0
+    },
+    "condition=working,facing=east": {
+      "model": "crazyalloy_revival:block/maintenance_panel_working",
+      "y": 90
+    },
+    "condition=working,facing=south": {
+      "model": "crazyalloy_revival:block/maintenance_panel_working",
+      "y": 180
+    },
+    "condition=working,facing=west": {
+      "model": "crazyalloy_revival:block/maintenance_panel_working",
+      "y": 270
+    },
+    "condition=sparking,facing=north": {
+      "model": "crazyalloy_revival:block/maintenance_panel_sparking",
+      "y": 0
+    },
+    "condition=sparking,facing=east": {
+      "model": "crazyalloy_revival:block/maintenance_panel_sparking",
+      "y": 90
+    },
+    "condition=sparking,facing=south": {
+      "model": "crazyalloy_revival:block/maintenance_panel_sparking",
+      "y": 180
+    },
+    "condition=sparking,facing=west": {
+      "model": "crazyalloy_revival:block/maintenance_panel_sparking",
+      "y": 270
+    },
+    "condition=broken,facing=north": {
+      "model": "crazyalloy_revival:block/maintenance_panel_broken",
+      "y": 0
+    },
+    "condition=broken,facing=east": {
+      "model": "crazyalloy_revival:block/maintenance_panel_broken",
+      "y": 90
+    },
+    "condition=broken,facing=south": {
+      "model": "crazyalloy_revival:block/maintenance_panel_broken",
+      "y": 180
+    },
+    "condition=broken,facing=west": {
+      "model": "crazyalloy_revival:block/maintenance_panel_broken",
+      "y": 270
+    }
+  }
+}

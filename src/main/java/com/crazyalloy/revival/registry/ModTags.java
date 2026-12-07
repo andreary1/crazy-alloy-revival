@@ -24,6 +24,15 @@ public final class ModTags {
         /** Repairs the Alloy Picker: Cobalt and Lead Ingots. */
         public static final TagKey<Item> ALLOY_REPAIR = TagKey.create(Registries.ITEM, CrazyAlloyRevival.id("alloy_repair_materials"));
 
+        /** 1.0.0: repairs Jade tools and armor (Jade). */
+        /** Alloy Armor is mended with any of its materials (Jade, Tourmaline, Nexite Crystal). */
+        public static final TagKey<Item> ALLOY_ARMOR_REPAIR = TagKey.create(Registries.ITEM, CrazyAlloyRevival.id("alloy_armor_repair_materials"));
+        public static final TagKey<Item> JADE_REPAIR = TagKey.create(Registries.ITEM, CrazyAlloyRevival.id("jade_repair_materials"));
+        /** 1.0.0: repairs the Miner's Hat (Leather). */
+        public static final TagKey<Item> MINER_HAT_REPAIR = TagKey.create(Registries.ITEM, CrazyAlloyRevival.id("miner_hat_repair_materials"));
+        /** 1.0.0: repairs the Gingerbread Longsword and Cannon (Gingerbread). */
+        public static final TagKey<Item> GINGERBREAD_REPAIR = TagKey.create(Registries.ITEM, CrazyAlloyRevival.id("gingerbread_repair_materials"));
+
         private Items() {}
     }
 
@@ -37,6 +46,9 @@ public final class ModTags {
         /** What the Alloy Picker cannot harvest (diamond-tier and netherite-tier blocks). */
         public static final TagKey<Block> INCORRECT_FOR_ALLOY_TOOL = TagKey.create(Registries.BLOCK, CrazyAlloyRevival.id("incorrect_for_alloy_tool"));
 
+        /** The mod's scrap heaps (Scrap Pile, Circuit Scrap, Cable Scrap): what Scrap Crabs rummage in and Scrap Compactors collect. */
+        public static final TagKey<Block> SCRAP_HEAPS = TagKey.create(Registries.BLOCK, CrazyAlloyRevival.id("scrap_heaps"));
+
         private Blocks() {}
     }
 
@@ -49,4 +61,11 @@ public final class ModTags {
     }
 
     private ModTags() {}
+
+    public static final class Fluids {
+        /** Coolant (1.0.0), source and flowing. */
+        public static final TagKey<net.minecraft.world.level.material.Fluid> COOLANT = TagKey.create(Registries.FLUID, CrazyAlloyRevival.id("coolant"));
+
+        private Fluids() {}
+    }
 }

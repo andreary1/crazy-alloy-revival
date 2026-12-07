@@ -1,0 +1,21 @@
+{
+  "type": "crazyalloy_revival:alloy_table",
+  "pattern": [
+    " LNL ",
+    "LMCML",
+    "NCECN",
+    "LMCML",
+    " LNL "
+  ],
+  "key": {
+    "L": "crazyalloy_revival:lead_ingot",
+    "N": "crazyalloy_revival:nexite_crystal",
+    "M": "crazyalloy_revival:memory_circuit",
+    "C": "crazyalloy_revival:conductive_coil",
+    "E": "crazyalloy_revival:energy_cell"
+  },
+  "result": {
+    "id": "crazyalloy_revival:interface_module",
+    "count": 1
+  }
+}

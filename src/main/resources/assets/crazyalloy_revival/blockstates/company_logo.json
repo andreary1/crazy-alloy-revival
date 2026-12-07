@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "crazyalloy_revival:block/company_logo"
+    },
+    "facing=east": {
+      "model": "crazyalloy_revival:block/company_logo",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "crazyalloy_revival:block/company_logo",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "crazyalloy_revival:block/company_logo",
+      "y": 270
+    }
+  }
+}

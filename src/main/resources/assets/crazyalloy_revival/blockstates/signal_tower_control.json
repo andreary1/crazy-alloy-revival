@@ -1,0 +1,52 @@
+{
+  "variants": {
+    "facing=north,stage=broken": {
+      "model": "crazyalloy_revival:block/signal_tower_control_broken",
+      "y": 0
+    },
+    "facing=east,stage=broken": {
+      "model": "crazyalloy_revival:block/signal_tower_control_broken",
+      "y": 90
+    },
+    "facing=south,stage=broken": {
+      "model": "crazyalloy_revival:block/signal_tower_control_broken",
+      "y": 180
+    },
+    "facing=west,stage=broken": {
+      "model": "crazyalloy_revival:block/signal_tower_control_broken",
+      "y": 270
+    },
+    "facing=north,stage=wired": {
+      "model": "crazyalloy_revival:block/signal_tower_control_wired",
+      "y": 0
+    },
+    "facing=east,stage=wired": {
+      "model": "crazyalloy_revival:block/signal_tower_control_wired",
+      "y": 90
+    },
+    "facing=south,stage=wired": {
+      "model": "crazyalloy_revival:block/signal_tower_control_wired",
+      "y": 180
+    },
+    "facing=west,stage=wired": {
+      "model": "crazyalloy_revival:block/signal_tower_control_wired",
+      "y": 270
+    },
+    "facing=north,stage=active": {
+      "model": "crazyalloy_revival:block/signal_tower_control_active",
+      "y": 0
+    },
+    "facing=east,stage=active": {
+      "model": "crazyalloy_revival:block/signal_tower_control_active",
+      "y": 90
+    },
+    "facing=south,stage=active": {
+      "model": "crazyalloy_revival:block/signal_tower_control_active",
+      "y": 180
+    },
+    "facing=west,stage=active": {
+      "model": "crazyalloy_revival:block/signal_tower_control_active",
+      "y": 270
+    }
+  }
+}

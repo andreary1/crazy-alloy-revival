@@ -46,6 +46,14 @@ public final class ModModelLayers {
     public static final ModelLayerLocation LIVING_CARD = layer("living_card");
     public static final ModelLayerLocation LIVING_DICE = layer("living_dice");
     public static final ModelLayerLocation SLOT_MACHINE = layer("slot_machine");
+    public static final ModelLayerLocation MAINTENANCE_ROBOT = layer("maintenance_robot");
+    public static final ModelLayerLocation GARDENER_ROBOT = layer("gardener_robot");
+    public static final ModelLayerLocation SECURITY_DRONE = layer("security_drone");
+    public static final ModelLayerLocation SCRAP_CRAB = layer("scrap_crab");
+    public static final ModelLayerLocation CABLE_WORM = layer("cable_worm");
+    public static final ModelLayerLocation SCRAP_COMPACTOR = layer("scrap_compactor");
+    public static final ModelLayerLocation OGRE = layer("ogre");
+    public static final ModelLayerLocation GINGERBREAD_MINION = layer("gingerbread_minion");
 
     private static ModelLayerLocation layer(String name) {
         return new ModelLayerLocation(CrazyAlloyRevival.id(name), "main");

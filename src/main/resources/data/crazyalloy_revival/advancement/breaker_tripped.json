@@ -1,0 +1,24 @@
+{
+  "display": {
+    "icon": {
+      "id": "crazyalloy_revival:circuit_breaker",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancements.crazyalloy_revival.breaker_tripped.title"
+    },
+    "description": {
+      "translate": "advancements.crazyalloy_revival.breaker_tripped.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "crazyalloy_revival:enter_scrap_caverns"
+}

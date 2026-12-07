@@ -14,7 +14,9 @@ public enum AlloyOre implements StringRepresentable {
     CHROMITE("chromite"),
     LEAD("lead"),
     TOURMALINE("tourmaline"),
-    JADE("jade");
+    JADE("jade"),
+    /** Nexite (1.0.0): the tech ore of the Scrap Caverns; provisional name. */
+    NEXITE("nexite");
 
     public static final Codec<AlloyOre> CODEC = StringRepresentable.fromEnum(AlloyOre::values);
 
@@ -31,6 +33,7 @@ public enum AlloyOre implements StringRepresentable {
             case LEAD -> RevivalConfig.LEAD_ORE;
             case TOURMALINE -> RevivalConfig.TOURMALINE_ORE;
             case JADE -> RevivalConfig.JADE_ORE;
+            case NEXITE -> RevivalConfig.NEXITE_ORE;
         };
     }
 

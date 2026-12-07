@@ -34,6 +34,15 @@ public record StructureFrequencyCondition(RevivalConfig.StructureFrequency frequ
             case "cloud_arena" -> RevivalConfig.CLOUD_ARENA_FREQUENCY;
             case "champion_arena" -> RevivalConfig.CHAMPION_ARENA_FREQUENCY;
             case "casino" -> RevivalConfig.CASINO_FREQUENCY;
+            case "service_outpost" -> RevivalConfig.SERVICE_OUTPOST_FREQUENCY;
+            case "signal_tower" -> RevivalConfig.SIGNAL_TOWER_FREQUENCY;
+            case "utility_access" -> RevivalConfig.UTILITY_ACCESS_FREQUENCY;
+            case "scrap_depot" -> RevivalConfig.SCRAP_DEPOT_FREQUENCY;
+            case "coolant_reservoir" -> RevivalConfig.COOLANT_RESERVOIR_FREQUENCY;
+            case "buried_section" -> RevivalConfig.BURIED_SECTION_FREQUENCY;
+            case "abandoned_company" -> RevivalConfig.ABANDONED_COMPANY_FREQUENCY;
+            case "ogre_house" -> RevivalConfig.OGRE_HOUSE_FREQUENCY;
+            case "dwarven_base" -> RevivalConfig.DWARVEN_BASE_FREQUENCY;
             default -> RevivalConfig.COOKIE_HUT_FREQUENCY;
         };
         return setting.get() == frequency;

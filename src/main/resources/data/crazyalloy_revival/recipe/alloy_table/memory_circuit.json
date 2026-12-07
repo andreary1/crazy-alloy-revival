@@ -1,0 +1,17 @@
+{
+  "type": "crazyalloy_revival:alloy_table",
+  "pattern": [
+    "XNX",
+    "NBN",
+    "XNX"
+  ],
+  "key": {
+    "X": "crazyalloy_revival:cobalt_ingot",
+    "N": "crazyalloy_revival:nexite_crystal",
+    "B": "crazyalloy_revival:circuit_board"
+  },
+  "result": {
+    "id": "crazyalloy_revival:memory_circuit",
+    "count": 1
+  }
+}

@@ -111,6 +111,39 @@ public final class ModSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> RANDOM_DICE_BOUNCE = register("item.random_dice.bounce");
     public static final DeferredHolder<SoundEvent, SoundEvent> RANDOM_DICE_RESULT = register("item.random_dice.result");
 
+    // 1.0.0 Techville (provisional re-pitched vanilla sounds).
+    public static final MobSounds MAINTENANCE_ROBOT = mob("maintenance_robot");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MAINTENANCE_ROBOT_WELD = register("entity.maintenance_robot.weld");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MAINTENANCE_ROBOT_SCAN = register("entity.maintenance_robot.scan");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MAINTENANCE_ROBOT_TRADE = register("entity.maintenance_robot.trade");
+    public static final DeferredHolder<SoundEvent, SoundEvent> MAINTENANCE_ROBOT_DENY = register("entity.maintenance_robot.deny");
+    public static final MobSounds GARDENER_ROBOT = mob("gardener_robot");
+    public static final DeferredHolder<SoundEvent, SoundEvent> GARDENER_ROBOT_PRUNE = register("entity.gardener_robot.prune");
+    public static final DeferredHolder<SoundEvent, SoundEvent> GARDENER_ROBOT_WATER = register("entity.gardener_robot.water");
+    public static final MobSounds SECURITY_DRONE = mob("security_drone");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SECURITY_DRONE_ALERT = register("entity.security_drone.alert");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SECURITY_DRONE_CHARGE = register("entity.security_drone.charge");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SECURITY_DRONE_SHOOT = register("entity.security_drone.shoot");
+    public static final MobSounds SCRAP_CRAB = mob("scrap_crab");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SCRAP_CRAB_HIDE = register("entity.scrap_crab.hide");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SCRAP_CRAB_RUMMAGE = register("entity.scrap_crab.rummage");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SCRAP_CRAB_STEP = register("entity.scrap_crab.step");
+    public static final DeferredHolder<SoundEvent, SoundEvent> TECHVILLE_AMBIENT = register("ambient.techville.additions");
+    // 1.0.0 part 2: Scrap Caverns.
+    public static final MobSounds CABLE_WORM = mob("cable_worm");
+    public static final DeferredHolder<SoundEvent, SoundEvent> CABLE_WORM_WAKE = register("entity.cable_worm.wake");
+    public static final DeferredHolder<SoundEvent, SoundEvent> CABLE_WORM_BITE = register("entity.cable_worm.bite");
+    public static final DeferredHolder<SoundEvent, SoundEvent> CABLE_WORM_CHARGE = register("entity.cable_worm.charge");
+    public static final DeferredHolder<SoundEvent, SoundEvent> CABLE_WORM_DISCHARGE = register("entity.cable_worm.discharge");
+    public static final MobSounds SCRAP_COMPACTOR = mob("scrap_compactor");
+    public static final MobSounds OGRE = mob("ogre");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SCRAP_COMPACTOR_REV = register("entity.scrap_compactor.rev");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SCRAP_COMPACTOR_CRUSH = register("entity.scrap_compactor.crush");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SCRAP_COMPACTOR_PLATE = register("entity.scrap_compactor.plate");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SCRAP_COMPACTOR_PLATE_BREAK = register("entity.scrap_compactor.plate_break");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SCRAP_COMPACTOR_TRACKS = register("entity.scrap_compactor.tracks");
+    public static final DeferredHolder<SoundEvent, SoundEvent> SCRAP_CAVERNS_AMBIENT = register("ambient.scrap_caverns.additions");
+
     public record MobSounds(DeferredHolder<SoundEvent, SoundEvent> ambient, DeferredHolder<SoundEvent, SoundEvent> hurt,
                             DeferredHolder<SoundEvent, SoundEvent> death) {}
 

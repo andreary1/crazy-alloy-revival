@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "condition=working": {
+      "model": "crazyalloy_revival:block/service_lamp_working"
+    },
+    "condition=sparking": {
+      "model": "crazyalloy_revival:block/service_lamp_sparking"
+    },
+    "condition=broken": {
+      "model": "crazyalloy_revival:block/service_lamp_broken"
+    }
+  }
+}

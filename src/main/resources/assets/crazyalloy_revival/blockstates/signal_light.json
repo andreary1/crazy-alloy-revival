@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=true": {
+      "model": "crazyalloy_revival:block/signal_light_on"
+    },
+    "lit=false": {
+      "model": "crazyalloy_revival:block/signal_light_off"
+    }
+  }
+}

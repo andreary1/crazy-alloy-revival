@@ -86,5 +86,9 @@ public final class ModFoods {
     public static final FoodProperties WAFER_CONE = new FoodProperties.Builder().nutrition(1).saturationModifier(0.2F).build();
     public static final Consumable WAFER_CONE_CONSUMABLE = Consumables.defaultFood().consumeSeconds(0.8F).build();
 
+    /** Onion (1.0.0): revival numbers, a light snack between a carrot and a potato. */
+    public static final FoodProperties ONION = new FoodProperties.Builder().nutrition(3).saturationModifier(0.4F).build();
+    public static final Consumable ONION_CONSUMABLE = Consumables.defaultFood().build();
+
     private ModFoods() {}
 }

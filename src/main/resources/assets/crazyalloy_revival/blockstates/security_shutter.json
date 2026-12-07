@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "cooling=false,open=false": {
+      "model": "crazyalloy_revival:block/security_shutter"
+    },
+    "cooling=true,open=false": {
+      "model": "crazyalloy_revival:block/security_shutter_cooling"
+    },
+    "cooling=false,open=true": {
+      "model": "crazyalloy_revival:block/security_shutter_open"
+    },
+    "cooling=true,open=true": {
+      "model": "crazyalloy_revival:block/security_shutter_open"
+    }
+  }
+}

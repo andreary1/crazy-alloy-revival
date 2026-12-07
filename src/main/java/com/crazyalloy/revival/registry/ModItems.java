@@ -32,6 +32,9 @@ public final class ModItems {
     public static final List<DeferredItem<? extends Item>> TAB_ORDER = new ArrayList<>();
     /** Order of the Overworld tab: content not tied to a candy biome or dimension (the Bank, stage 7). */
     public static final List<DeferredItem<? extends Item>> OVERWORLD_TAB_ORDER = new ArrayList<>();
+    public static final List<DeferredItem<com.crazyalloy.revival.alloy.AlloyArmorItem>> ALLOY_ARMOR = new ArrayList<>();
+    /** Order of the Tech tab: Techville and the technological saga (1.0.0). */
+    public static final List<DeferredItem<? extends Item>> TECH_TAB_ORDER = new ArrayList<>();
     /** Order of the Enchanted tab: the Mystic Grove and its creatures (stage 8). */
     public static final List<DeferredItem<? extends Item>> ENCHANTED_TAB_ORDER = new ArrayList<>();
 
@@ -182,6 +185,11 @@ public final class ModItems {
     /** Made only at the Alloy Table; the one pickaxe that mines Jade and Tourmaline. */
     public static final DeferredItem<Item> ALLOY_PICKER = overworld(ITEMS.registerItem("alloy_picker",
             Item::new, p -> p.pickaxe(ModMaterials.ALLOY_TOOL, 1.0F, -2.8F).rarity(Rarity.RARE)));
+    // Alloy Armor (1.0.0): one item per piece; the materials of each section are saved on the stack.
+    public static final DeferredItem<com.crazyalloy.revival.alloy.AlloyArmorItem> ALLOY_HELMET = alloyArmor("alloy_helmet", com.crazyalloy.revival.alloy.AlloyPiece.HELMET);
+    public static final DeferredItem<com.crazyalloy.revival.alloy.AlloyArmorItem> ALLOY_CHESTPLATE = alloyArmor("alloy_chestplate", com.crazyalloy.revival.alloy.AlloyPiece.CHESTPLATE);
+    public static final DeferredItem<com.crazyalloy.revival.alloy.AlloyArmorItem> ALLOY_LEGGINGS = alloyArmor("alloy_leggings", com.crazyalloy.revival.alloy.AlloyPiece.LEGGINGS);
+    public static final DeferredItem<com.crazyalloy.revival.alloy.AlloyArmorItem> ALLOY_BOOTS = alloyArmor("alloy_boots", com.crazyalloy.revival.alloy.AlloyPiece.BOOTS);
     public static final DeferredItem<?> COBALT_ORE = overworld(ITEMS.registerSimpleBlockItem(ModBlocks.COBALT_ORE));
     public static final DeferredItem<?> DEEPSLATE_COBALT_ORE = overworld(ITEMS.registerSimpleBlockItem(ModBlocks.DEEPSLATE_COBALT_ORE));
     public static final DeferredItem<Item> RAW_COBALT = overworld(ITEMS.registerSimpleItem("raw_cobalt"));
@@ -268,6 +276,21 @@ public final class ModItems {
     public static final DeferredItem<?> JADE_ORE = enchanted(ITEMS.registerSimpleBlockItem(ModBlocks.JADE_ORE));
     public static final DeferredItem<?> DEEPSLATE_JADE_ORE = enchanted(ITEMS.registerSimpleBlockItem(ModBlocks.DEEPSLATE_JADE_ORE));
     public static final DeferredItem<Item> JADE = enchanted(ITEMS.registerSimpleItem("jade"));
+    // Jade equipment (1.0.0): tourmaline shapes in jade greens; stats are revival numbers (no special effect yet).
+    public static final DeferredItem<Item> JADE_SWORD = enchanted(ITEMS.registerItem("jade_sword",
+            Item::new, p -> p.sword(ModMaterials.JADE_TOOL, 3.0F, -2.4F)));
+    public static final DeferredItem<Item> JADE_PICKAXE = enchanted(ITEMS.registerItem("jade_pickaxe",
+            Item::new, p -> p.pickaxe(ModMaterials.JADE_TOOL, 1.0F, -2.8F)));
+    public static final DeferredItem<AxeItem> JADE_AXE = enchanted(ITEMS.registerItem("jade_axe",
+            p -> new AxeItem(ModMaterials.JADE_TOOL, 5.5F, -3.05F, p)));
+    public static final DeferredItem<ShovelItem> JADE_SHOVEL = enchanted(ITEMS.registerItem("jade_shovel",
+            p -> new ShovelItem(ModMaterials.JADE_TOOL, 1.5F, -3.0F, p)));
+    public static final DeferredItem<HoeItem> JADE_HOE = enchanted(ITEMS.registerItem("jade_hoe",
+            p -> new HoeItem(ModMaterials.JADE_TOOL, -2.5F, -0.5F, p)));
+    public static final DeferredItem<Item> JADE_HELMET = jadeArmor("jade_helmet", ArmorType.HELMET);
+    public static final DeferredItem<Item> JADE_CHESTPLATE = jadeArmor("jade_chestplate", ArmorType.CHESTPLATE);
+    public static final DeferredItem<Item> JADE_LEGGINGS = jadeArmor("jade_leggings", ArmorType.LEGGINGS);
+    public static final DeferredItem<Item> JADE_BOOTS = jadeArmor("jade_boots", ArmorType.BOOTS);
 
     // --- Enchanted tab: the Wizard's magic (0.8.0) -------------------------------------------------
     /** Dropped by the Shadow Eye and the Shadow Wanderer; the Wizard asks 64 for his staff. */
@@ -328,6 +351,122 @@ public final class ModItems {
             p -> new SpawnEggItem(p.spawnEgg(ModEntities.LIVING_DICE.get()))));
     public static final DeferredItem<SpawnEggItem> SLOT_MACHINE_SPAWN_EGG = overworld(ITEMS.registerItem("slot_machine_spawn_egg",
             p -> new SpawnEggItem(p.spawnEgg(ModEntities.SLOT_MACHINE.get()))));
+
+    // --- Tech tab: Techville (1.0.0) -----------------------------------------------------------
+    public static final DeferredItem<?> TECHVILLE_CONCRETE = tech(ITEMS.registerSimpleBlockItem(ModBlocks.TECHVILLE_CONCRETE));
+    public static final DeferredItem<?> CRACKED_TECHVILLE_CONCRETE = tech(ITEMS.registerSimpleBlockItem(ModBlocks.CRACKED_TECHVILLE_CONCRETE));
+    public static final DeferredItem<?> METAL_FLOOR = tech(ITEMS.registerSimpleBlockItem(ModBlocks.METAL_FLOOR));
+    public static final DeferredItem<?> RUSTY_METAL_FLOOR = tech(ITEMS.registerSimpleBlockItem(ModBlocks.RUSTY_METAL_FLOOR));
+    public static final DeferredItem<?> ASPHALT = tech(ITEMS.registerSimpleBlockItem(ModBlocks.ASPHALT));
+    public static final DeferredItem<?> ASPHALT_LINE = tech(ITEMS.registerSimpleBlockItem(ModBlocks.ASPHALT_LINE));
+    public static final DeferredItem<?> HAZARD_FLOOR = tech(ITEMS.registerSimpleBlockItem(ModBlocks.HAZARD_FLOOR));
+    public static final DeferredItem<?> TECH_GLASS = tech(ITEMS.registerSimpleBlockItem(ModBlocks.TECH_GLASS));
+    public static final DeferredItem<?> SCRAP_PILE = tech(ITEMS.registerSimpleBlockItem(ModBlocks.SCRAP_PILE));
+    public static final DeferredItem<?> WIRED_LOG = tech(ITEMS.registerSimpleBlockItem(ModBlocks.WIRED_LOG));
+    public static final DeferredItem<?> HANGING_CABLES = tech(ITEMS.registerSimpleBlockItem(ModBlocks.HANGING_CABLES));
+    public static final DeferredItem<?> WIRED_SAPLING = tech(ITEMS.registerSimpleBlockItem(ModBlocks.WIRED_SAPLING));
+    public static final DeferredItem<?> SIGNAL_FLOWER = tech(ITEMS.registerSimpleBlockItem(ModBlocks.SIGNAL_FLOWER));
+    public static final DeferredItem<?> PLANTER_BOX = tech(ITEMS.registerSimpleBlockItem(ModBlocks.PLANTER_BOX));
+    public static final DeferredItem<?> MAINTENANCE_PANEL = tech(ITEMS.registerSimpleBlockItem(ModBlocks.MAINTENANCE_PANEL));
+    public static final DeferredItem<?> SERVICE_LAMP = tech(ITEMS.registerSimpleBlockItem(ModBlocks.SERVICE_LAMP));
+    public static final DeferredItem<?> CHARGING_STATION = tech(ITEMS.registerSimpleBlockItem(ModBlocks.CHARGING_STATION, p -> p.rarity(Rarity.UNCOMMON)));
+    public static final DeferredItem<?> SIGNAL_LIGHT = tech(ITEMS.registerSimpleBlockItem(ModBlocks.SIGNAL_LIGHT));
+    public static final DeferredItem<?> SIGNAL_TOWER_CONTROL = tech(ITEMS.registerSimpleBlockItem(ModBlocks.SIGNAL_TOWER_CONTROL, p -> p.rarity(Rarity.UNCOMMON)));
+    public static final DeferredItem<Item> SCRAP_METAL = tech(ITEMS.registerSimpleItem("scrap_metal"));
+    public static final DeferredItem<Item> RECOVERED_CABLE = tech(ITEMS.registerSimpleItem("recovered_cable"));
+    public static final DeferredItem<Item> CIRCUIT_BOARD = tech(ITEMS.registerSimpleItem("circuit_board"));
+    public static final DeferredItem<Item> SENSOR_LENS = tech(ITEMS.registerSimpleItem("sensor_lens", p -> p.rarity(Rarity.UNCOMMON)));
+    /** Not in any tab: only the look of the Security Drone's energy pulse in flight. */
+    public static final DeferredItem<Item> ENERGY_PULSE = ITEMS.registerSimpleItem("energy_pulse");
+    public static final DeferredItem<Item> EMPTY_ENERGY_CELL = tech(ITEMS.registerSimpleItem("empty_energy_cell", p -> p.stacksTo(16)));
+    public static final DeferredItem<Item> ENERGY_CELL = tech(ITEMS.registerSimpleItem("energy_cell", p -> p.stacksTo(16).rarity(Rarity.UNCOMMON)));
+    public static final DeferredItem<com.crazyalloy.revival.item.MaintenanceToolItem> MAINTENANCE_TOOL = tech(ITEMS.registerItem("maintenance_tool",
+            com.crazyalloy.revival.item.MaintenanceToolItem::new, p -> p.durability(64).rarity(Rarity.UNCOMMON)));
+    public static final DeferredItem<SpawnEggItem> MAINTENANCE_ROBOT_SPAWN_EGG = tech(ITEMS.registerItem("maintenance_robot_spawn_egg",
+            p -> new SpawnEggItem(p.spawnEgg(ModEntities.MAINTENANCE_ROBOT.get()))));
+    public static final DeferredItem<SpawnEggItem> GARDENER_ROBOT_SPAWN_EGG = tech(ITEMS.registerItem("gardener_robot_spawn_egg",
+            p -> new SpawnEggItem(p.spawnEgg(ModEntities.GARDENER_ROBOT.get()))));
+    public static final DeferredItem<SpawnEggItem> SECURITY_DRONE_SPAWN_EGG = tech(ITEMS.registerItem("security_drone_spawn_egg",
+            p -> new SpawnEggItem(p.spawnEgg(ModEntities.SECURITY_DRONE.get()))));
+    public static final DeferredItem<SpawnEggItem> SCRAP_CRAB_SPAWN_EGG = tech(ITEMS.registerItem("scrap_crab_spawn_egg",
+            p -> new SpawnEggItem(p.spawnEgg(ModEntities.SCRAP_CRAB.get()))));
+
+    // --- Tech tab: Scrap Caverns and the Abandoned Tech Company (1.0.0, part 2) ------------------
+    public static final DeferredItem<?> CIRCUIT_SCRAP = tech(ITEMS.registerSimpleBlockItem(ModBlocks.CIRCUIT_SCRAP));
+    public static final DeferredItem<?> CABLE_SCRAP = tech(ITEMS.registerSimpleBlockItem(ModBlocks.CABLE_SCRAP));
+    public static final DeferredItem<?> COMPACTED_SCRAP = tech(ITEMS.registerSimpleBlockItem(ModBlocks.COMPACTED_SCRAP));
+    public static final DeferredItem<?> DISCARDED_MONITOR = tech(ITEMS.registerSimpleBlockItem(ModBlocks.DISCARDED_MONITOR));
+    public static final DeferredItem<?> COMPUTER_CARCASS = tech(ITEMS.registerSimpleBlockItem(ModBlocks.COMPUTER_CARCASS));
+    public static final DeferredItem<?> CABLE_BUNDLE = tech(ITEMS.registerSimpleBlockItem(ModBlocks.CABLE_BUNDLE));
+    public static final DeferredItem<?> METAL_GRATING = tech(ITEMS.registerSimpleBlockItem(ModBlocks.METAL_GRATING));
+    public static final DeferredItem<?> BROKEN_CONVEYOR = tech(ITEMS.registerSimpleBlockItem(ModBlocks.BROKEN_CONVEYOR));
+    public static final DeferredItem<?> NEXITE_ORE = tech(ITEMS.registerSimpleBlockItem(ModBlocks.NEXITE_ORE));
+    public static final DeferredItem<?> DEEPSLATE_NEXITE_ORE = tech(ITEMS.registerSimpleBlockItem(ModBlocks.DEEPSLATE_NEXITE_ORE));
+    public static final DeferredItem<?> NEXITE_BLOCK = tech(ITEMS.registerSimpleBlockItem(ModBlocks.NEXITE_BLOCK));
+    public static final DeferredItem<?> BATTERY_MODULE = tech(ITEMS.registerSimpleBlockItem(ModBlocks.BATTERY_MODULE));
+    public static final DeferredItem<?> CIRCUIT_BREAKER = tech(ITEMS.registerSimpleBlockItem(ModBlocks.CIRCUIT_BREAKER));
+    public static final DeferredItem<?> COOLANT_VALVE = tech(ITEMS.registerSimpleBlockItem(ModBlocks.COOLANT_VALVE));
+    public static final DeferredItem<?> COMPONENT_PROCESSOR = tech(ITEMS.registerSimpleBlockItem(ModBlocks.COMPONENT_PROCESSOR, p -> p.rarity(Rarity.UNCOMMON)));
+    public static final DeferredItem<?> POWER_JUNCTION = tech(ITEMS.registerSimpleBlockItem(ModBlocks.POWER_JUNCTION));
+    public static final DeferredItem<?> SECURITY_SHUTTER = tech(ITEMS.registerSimpleBlockItem(ModBlocks.SECURITY_SHUTTER));
+    public static final DeferredItem<?> SERVER_RACK = tech(ITEMS.registerSimpleBlockItem(ModBlocks.SERVER_RACK));
+    public static final DeferredItem<?> GUIDE_LIGHT = tech(ITEMS.registerSimpleBlockItem(ModBlocks.GUIDE_LIGHT));
+    public static final DeferredItem<?> OFFICE_COMPUTER = tech(ITEMS.registerSimpleBlockItem(ModBlocks.OFFICE_COMPUTER));
+    public static final DeferredItem<?> DISPLAY_SCREEN = tech(ITEMS.registerSimpleBlockItem(ModBlocks.DISPLAY_SCREEN));
+    public static final DeferredItem<?> COMPANY_LOGO = tech(ITEMS.registerSimpleBlockItem(ModBlocks.COMPANY_LOGO));
+    public static final DeferredItem<?> SERVICE_EXIT = tech(ITEMS.registerSimpleBlockItem(ModBlocks.SERVICE_EXIT));
+    public static final DeferredItem<?> GATEWAY_COMPUTER = tech(ITEMS.registerSimpleBlockItem(ModBlocks.GATEWAY_COMPUTER, p -> p.rarity(Rarity.EPIC)));
+    public static final DeferredItem<BucketItem> COOLANT_BUCKET = tech(ITEMS.registerItem("coolant_bucket",
+            p -> new BucketItem(ModFluids.COOLANT.get(), p), p -> p.craftRemainder(Items.BUCKET).stacksTo(1)));
+    public static final DeferredItem<Item> DAMAGED_COMPONENT = tech(ITEMS.registerSimpleItem("damaged_component"));
+    public static final DeferredItem<Item> CONDUCTIVE_COIL = tech(ITEMS.registerSimpleItem("conductive_coil"));
+    public static final DeferredItem<Item> RAW_NEXITE = tech(ITEMS.registerSimpleItem("raw_nexite"));
+    public static final DeferredItem<Item> NEXITE_CRYSTAL = tech(ITEMS.registerSimpleItem("nexite_crystal", p -> p.rarity(Rarity.UNCOMMON)));
+    public static final DeferredItem<Item> MEMORY_CIRCUIT = tech(ITEMS.registerSimpleItem("memory_circuit", p -> p.rarity(Rarity.UNCOMMON)));
+    public static final DeferredItem<Item> INTERFACE_PROTOTYPE = tech(ITEMS.registerSimpleItem("interface_prototype", p -> p.stacksTo(1).rarity(Rarity.UNCOMMON)));
+    public static final DeferredItem<Item> INTERFACE_MODULE = tech(ITEMS.registerSimpleItem("interface_module", p -> p.stacksTo(1).rarity(Rarity.RARE)));
+    public static final DeferredItem<SpawnEggItem> CABLE_WORM_SPAWN_EGG = tech(ITEMS.registerItem("cable_worm_spawn_egg",
+            p -> new SpawnEggItem(p.spawnEgg(ModEntities.CABLE_WORM.get()))));
+    public static final DeferredItem<SpawnEggItem> SCRAP_COMPACTOR_SPAWN_EGG = tech(ITEMS.registerItem("scrap_compactor_spawn_egg",
+            p -> new SpawnEggItem(p.spawnEgg(ModEntities.SCRAP_COMPACTOR.get()))));
+
+    // --- 1.0.0 classics -------------------------------------------------------------------------
+    public static final DeferredItem<Item> ONION = enchanted(ITEMS.registerSimpleItem("onion",
+            p -> p.food(ModFoods.ONION).component(DataComponents.CONSUMABLE, ModFoods.ONION_CONSUMABLE)));
+    public static final DeferredItem<net.minecraft.world.item.BlockItem> ONION_SEEDS = enchanted(ITEMS.registerItem("onion_seeds",
+            p -> new net.minecraft.world.item.BlockItem(ModBlocks.ONION_CROP.get(), p), p -> p.useItemDescriptionPrefix()));
+    public static final DeferredItem<?> GNOME_STATUE = enchanted(ITEMS.registerSimpleBlockItem(ModBlocks.GNOME_STATUE));
+    /** Lights the way while worn (see ClassicsEvents); found in the Dwarven Base. */
+    public static final DeferredItem<Item> MINER_HAT = enchanted(ITEMS.registerItem("miner_hat", Item::new,
+            p -> p.humanoidArmor(ModMaterials.MINER_HAT_ARMOR, ArmorType.HELMET).rarity(Rarity.UNCOMMON)));
+    public static final DeferredItem<SpawnEggItem> OGRE_SPAWN_EGG = enchanted(ITEMS.registerItem("ogre_spawn_egg",
+            p -> new SpawnEggItem(p.spawnEgg(ModEntities.OGRE.get()))));
+    /** Gingerbread King drop: 15 attack damage in total (1 + 0 material + 14). */
+    public static final DeferredItem<Item> GINGERBREAD_LONGSWORD = tab(ITEMS.registerItem("gingerbread_longsword",
+            Item::new, p -> p.sword(ModMaterials.GINGERBREAD_TOOL, 14.0F, -3.0F).rarity(Rarity.RARE)));
+    public static final DeferredItem<com.crazyalloy.revival.item.classic.GingerbreadCannonItem> GINGERBREAD_CANNON = tab(ITEMS.registerItem("gingerbread_cannon",
+            com.crazyalloy.revival.item.classic.GingerbreadCannonItem::new, p -> p.durability(300).rarity(Rarity.RARE)));
+    /** Harvested from a weakened Cotton Candy Tornado. */
+    public static final DeferredItem<com.crazyalloy.revival.item.classic.CottonCandyHookItem> COTTON_CANDY_HOOK = tab(ITEMS.registerItem("cotton_candy_hook",
+            com.crazyalloy.revival.item.classic.CottonCandyHookItem::new, p -> p.durability(128).rarity(Rarity.UNCOMMON)));
+    public static final DeferredItem<SpawnEggItem> GINGERBREAD_MINION_SPAWN_EGG = egg("gingerbread_minion", ModEntities.GINGERBREAD_MINION);
+
+    /** Alloy Armor pieces are not added to the tab list: the tab shows one uniform piece per material instead. */
+    private static DeferredItem<com.crazyalloy.revival.alloy.AlloyArmorItem> alloyArmor(String name, com.crazyalloy.revival.alloy.AlloyPiece piece) {
+        DeferredItem<com.crazyalloy.revival.alloy.AlloyArmorItem> item = ITEMS.registerItem(name,
+                p -> new com.crazyalloy.revival.alloy.AlloyArmorItem(piece, p), p -> com.crazyalloy.revival.alloy.AlloyArmorItem.properties(piece, p));
+        ALLOY_ARMOR.add(item);
+        return item;
+    }
+
+    private static DeferredItem<Item> jadeArmor(String name, ArmorType type) {
+        return enchanted(ITEMS.registerItem(name, Item::new, p -> p.humanoidArmor(ModMaterials.JADE_ARMOR, type)));
+    }
+
+    private static <I extends Item> DeferredItem<I> tech(DeferredItem<I> item) {
+        TECH_TAB_ORDER.add(item);
+        return item;
+    }
 
     private static DeferredItem<com.crazyalloy.revival.item.ElementalBookItem> book(com.crazyalloy.revival.item.ElementalBookItem.Element element) {
         return enchanted(ITEMS.registerItem(element.id() + "_book", p -> new com.crazyalloy.revival.item.ElementalBookItem(element, p),

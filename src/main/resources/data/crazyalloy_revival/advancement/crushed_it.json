@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "crazyalloy_revival:compacted_scrap",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancements.crazyalloy_revival.crushed_it.title"
+    },
+    "description": {
+      "translate": "advancements.crazyalloy_revival.crushed_it.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "kill": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "crazyalloy_revival:scrap_compactor"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "parent": "crazyalloy_revival:enter_scrap_caverns"
+}

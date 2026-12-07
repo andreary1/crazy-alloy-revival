@@ -73,11 +73,24 @@ public class AlloyTableMenu extends AbstractContainerMenu {
         return level.getServer().getRecipeManager().getRecipeFor(ModRecipes.ALLOY_TABLE_TYPE.get(), input, level);
     }
 
+    public static Optional<RecipeHolder<com.crazyalloy.revival.recipe.AlloyArmorRecipe>> findArmorRecipe(ServerLevel level, AlloyTableInput input) {
+        return level.getServer().getRecipeManager().getRecipeFor(ModRecipes.ALLOY_ARMOR_TYPE.get(), input, level);
+    }
+
+    /** What the grid makes: a shaped Alloy Table recipe, else an Alloy Armor piece, else nothing. */
+    public static ItemStack craft(ServerLevel level, AlloyTableInput input) {
+        Optional<RecipeHolder<AlloyTableRecipe>> shaped = findRecipe(level, input);
+        if (shaped.isPresent()) {
+            return shaped.get().value().assemble(input);
+        }
+        return findArmorRecipe(level, input).map(r -> r.value().assemble(input)).orElse(ItemStack.EMPTY);
+    }
+
     @Override
     public void slotsChanged(Container container) {
         this.access.execute((level, pos) -> {
             if (level instanceof ServerLevel serverLevel) {
-                ItemStack out = findRecipe(serverLevel, input()).map(r -> r.value().assemble(input())).orElse(ItemStack.EMPTY);
+                ItemStack out = craft(serverLevel, input());
                 this.result.setItem(0, out);
                 this.broadcastChanges();
             }

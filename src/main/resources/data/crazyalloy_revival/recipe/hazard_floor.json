@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "Y": "minecraft:yellow_dye",
+    "B": "crazyalloy_revival:metal_floor"
+  },
+  "pattern": [
+    "YB",
+    "BY"
+  ],
+  "result": {
+    "id": "crazyalloy_revival:hazard_floor",
+    "count": 2
+  }
+}

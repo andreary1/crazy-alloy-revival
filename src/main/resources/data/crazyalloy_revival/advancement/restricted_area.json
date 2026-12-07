@@ -1,0 +1,35 @@
+{
+  "display": {
+    "icon": {
+      "id": "crazyalloy_revival:sensor_lens",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancements.crazyalloy_revival.restricted_area.title"
+    },
+    "description": {
+      "translate": "advancements.crazyalloy_revival.restricted_area.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "kill": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "crazyalloy_revival:security_drone"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "parent": "crazyalloy_revival:enter_techville"
+}

@@ -1,0 +1,105 @@
+# -*- coding: utf-8 -*-
+"""1.0.0 translations, the "classics" batch: Ogre and Ogre House, Onion, Gnome Statue, Jade equipment, Dwarven Base,
+Miner's Hat (Mystic tab); Gingerbread Longsword and Cannon, Gingerbread Minion, cotton candy harvest and the Cotton
+Candy Grappling Hook (Candy tab). Also replaces the old "catch it with a Stick" texts of the Cotton Candy Tornado."""
+from lang_data import _common, N, I, B
+
+S = f"structure.{N}"
+
+EN = _common(
+    {
+        B("onion_crop"): "Onions", B("gnome_statue"): "Gnome Statue", B("miner_light"): "Miner's Light",
+        I("onion"): "Onion", I("onion_seeds"): "Onion Seeds", I("miner_hat"): "Miner's Hat",
+        I("jade_sword"): "Jade Sword", I("jade_pickaxe"): "Jade Pickaxe", I("jade_axe"): "Jade Axe", I("jade_shovel"): "Jade Shovel",
+        I("jade_hoe"): "Jade Hoe", I("jade_helmet"): "Jade Helmet", I("jade_chestplate"): "Jade Chestplate",
+        I("jade_leggings"): "Jade Leggings", I("jade_boots"): "Jade Boots",
+        I("gingerbread_longsword"): "Gingerbread Longsword", I("gingerbread_cannon"): "Gingerbread Cannon",
+        I("cotton_candy_hook"): "Cotton Candy Grappling Hook",
+        I("ogre_spawn_egg"): "Ogre Spawn Egg", I("gingerbread_minion_spawn_egg"): "Gingerbread Minion Spawn Egg",
+    },
+    {
+        B("gnome_statue") + ".desc": "A garden gnome. Purely decorative.",
+        I("onion_seeds") + ".desc": "Plant on farmland. Ripe onions show their bulb above the soil.",
+        I("miner_hat") + ".desc": "Lights up the area around you while worn.",
+        I("gingerbread_longsword") + ".desc": "Dropped by the Gingerbread King. 15 attack damage.",
+        I("gingerbread_cannon") + ".desc": "Fires Gingerbread. Where it lands, Gingerbread Minions rise to fight for you.",
+        I("gingerbread_cannon") + ".desc.2": "Minions crumble after a while.",
+        I("cotton_candy_hook") + ".desc": "Throw the thread at a surface to be pulled there.",
+        I("cotton_candy_hook") + ".desc.2": "Use again or sneak to let go.",
+        I("cotton_candy_tornado_spawn_egg") + ".desc": "Hostile. Below half health, use it with your hand to harvest its cotton candy.",
+        I("ogre_spawn_egg") + ".desc": "Hostile. Lives in its house in the Mystic Grove.",
+        I("gingerbread_minion_spawn_egg") + ".desc": "Usually summoned by the Gingerbread Cannon.",
+    },
+    {"ogre": "Ogre", "gingerbread_minion": "Gingerbread Minion", "gingerbread_shell": "Gingerbread Shell",
+     "cotton_candy_hook": "Cotton Candy Thread"},
+    {"ogre.ambient": "Ogre grumbles", "ogre.hurt": "Ogre hurts", "ogre.death": "Ogre dies"},
+    {
+        "cotton_candy_catch": ("Catch the Wind", "Harvest the cotton candy of a weakened Cotton Candy Tornado"),
+        "visit_ogre_house": ("Somebody's Home", "Find an Ogre House in the Mystic Grove"),
+        "ogre_trouble": ("Get Out of My Swamp!", "Defeat an Ogre"),
+        "onion_layers": ("It Has Layers", "Get an Onion"),
+        "jade_gear": ("Green All Over", "Get a piece of Jade equipment"),
+        "visit_dwarven_base": ("Dwarves at Work", "Find a Dwarven Base in the Mushroom Depths"),
+        "light_the_way": ("Light the Way", "Find a Miner's Hat"),
+        "royal_arsenal": ("Royal Arsenal", "Get the Gingerbread Longsword or the Gingerbread Cannon"),
+    },
+    {},
+    {
+        "classics": "Classics (Ogre, Dwarven Base, gingerbread arms, hook)",
+        "ogreHouseFrequency": "Ogre House frequency", "dwarvenBaseFrequency": "Dwarven Base frequency",
+        "minerHatLight": "Miner's Hat gives light", "minerHatLightLevel": "Miner's Hat light level",
+        "gingerbreadCannonMinions": "Minions per cannon shot", "gingerbreadMinionLifetime": "Minion lifetime (ticks)",
+        "gingerbreadMinionMax": "Most minions per player", "gingerbreadCannonCooldown": "Cannon cooldown (ticks)",
+        "cottonCandyHookRange": "Grappling hook range (blocks)",
+    },
+    {f"{S}.ogre_house": "Ogre House", f"{S}.dwarven_base": "Dwarven Base"},
+)
+
+PT = _common(
+    {
+        B("onion_crop"): "Cebolas", B("gnome_statue"): "Estátua de Gnomo", B("miner_light"): "Luz de Mineiro",
+        I("onion"): "Cebola", I("onion_seeds"): "Sementes de Cebola", I("miner_hat"): "Capacete de Mineiro",
+        I("jade_sword"): "Espada de Jade", I("jade_pickaxe"): "Picareta de Jade", I("jade_axe"): "Machado de Jade",
+        I("jade_shovel"): "Pá de Jade", I("jade_hoe"): "Enxada de Jade", I("jade_helmet"): "Capacete de Jade",
+        I("jade_chestplate"): "Peitoral de Jade", I("jade_leggings"): "Calças de Jade", I("jade_boots"): "Botas de Jade",
+        I("gingerbread_longsword"): "Espada Longa de Gengibre", I("gingerbread_cannon"): "Canhão de Gengibre",
+        I("cotton_candy_hook"): "Gancho de Algodão-Doce",
+        I("ogre_spawn_egg"): "Ovo Gerador de Ogro", I("gingerbread_minion_spawn_egg"): "Ovo Gerador de Lacaio de Gengibre",
+    },
+    {
+        B("gnome_statue") + ".desc": "Um gnomo de jardim. Apenas decorativo.",
+        I("onion_seeds") + ".desc": "Plante em terra arada. Cebolas maduras mostram o bulbo acima do solo.",
+        I("miner_hat") + ".desc": "Ilumina a área ao seu redor enquanto está equipado.",
+        I("gingerbread_longsword") + ".desc": "Deixada pelo Rei de Gengibre. 15 de dano de ataque.",
+        I("gingerbread_cannon") + ".desc": "Dispara Gengibre. Onde cai, Lacaios de Gengibre surgem para lutar por você.",
+        I("gingerbread_cannon") + ".desc.2": "Os lacaios esfarelam depois de um tempo.",
+        I("cotton_candy_hook") + ".desc": "Lance o fio numa superfície para ser puxado até lá.",
+        I("cotton_candy_hook") + ".desc.2": "Use de novo ou agache para soltar.",
+        I("cotton_candy_tornado_spawn_egg") + ".desc": "Hostil. Abaixo da metade da vida, use a mão nele para colher o algodão-doce.",
+        I("ogre_spawn_egg") + ".desc": "Hostil. Mora em sua casa na Floresta Mística.",
+        I("gingerbread_minion_spawn_egg") + ".desc": "Normalmente invocado pelo Canhão de Gengibre.",
+    },
+    {"ogre": "Ogro", "gingerbread_minion": "Lacaio de Gengibre", "gingerbread_shell": "Bala de Gengibre",
+     "cotton_candy_hook": "Fio de Algodão-Doce"},
+    {"ogre.ambient": "Ogro resmunga", "ogre.hurt": "Ogro se machuca", "ogre.death": "Ogro morre"},
+    {
+        "cotton_candy_catch": ("Pegando o Vento", "Colha o algodão-doce de um Tornado de Algodão-Doce enfraquecido"),
+        "visit_ogre_house": ("Tem Alguém em Casa", "Encontre uma Casa do Ogro na Floresta Mística"),
+        "ogre_trouble": ("Saia do Meu Pântano!", "Derrote um Ogro"),
+        "onion_layers": ("Tem Camadas", "Consiga uma Cebola"),
+        "jade_gear": ("Tudo Verde", "Consiga uma peça de equipamento de Jade"),
+        "visit_dwarven_base": ("Anões Trabalhando", "Encontre uma Base dos Anões nas Profundezas dos Cogumelos"),
+        "light_the_way": ("Iluminando o Caminho", "Encontre um Capacete de Mineiro"),
+        "royal_arsenal": ("Arsenal Real", "Consiga a Espada Longa ou o Canhão de Gengibre"),
+    },
+    {},
+    {
+        "classics": "Clássicos (Ogro, Base dos Anões, armas de gengibre, gancho)",
+        "ogreHouseFrequency": "Frequência da Casa do Ogro", "dwarvenBaseFrequency": "Frequência da Base dos Anões",
+        "minerHatLight": "Capacete de Mineiro ilumina", "minerHatLightLevel": "Nível de luz do Capacete de Mineiro",
+        "gingerbreadCannonMinions": "Lacaios por tiro do canhão", "gingerbreadMinionLifetime": "Duração dos lacaios (ticks)",
+        "gingerbreadMinionMax": "Máximo de lacaios por jogador", "gingerbreadCannonCooldown": "Recarga do canhão (ticks)",
+        "cottonCandyHookRange": "Alcance do gancho (blocos)",
+    },
+    {f"{S}.ogre_house": "Casa do Ogro", f"{S}.dwarven_base": "Base dos Anões"},
+)

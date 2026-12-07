@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable_with_bottom",
+  "textures": {
+    "front": "crazyalloy_revival:block/company_logo",
+    "side": "crazyalloy_revival:block/techville_concrete",
+    "top": "crazyalloy_revival:block/techville_concrete",
+    "bottom": "crazyalloy_revival:block/techville_concrete"
+  }
+}

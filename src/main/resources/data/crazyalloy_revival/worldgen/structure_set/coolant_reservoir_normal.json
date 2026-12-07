@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "crazyalloy_revival:structure_frequency",
+      "frequency": "normal",
+      "structure": "coolant_reservoir"
+    }
+  ],
+  "structures": [
+    {
+      "structure": "crazyalloy_revival:coolant_reservoir",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 16,
+    "separation": 5,
+    "salt": 902114602
+  }
+}

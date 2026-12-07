@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "crazyalloy_revival:nexite_block"
+  ],
+  "result": {
+    "id": "crazyalloy_revival:nexite_crystal",
+    "count": 9
+  }
+}

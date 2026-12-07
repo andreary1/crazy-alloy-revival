@@ -33,6 +33,28 @@ public final class ModFeatures {
     public static final DeferredHolder<Feature<?>, com.crazyalloy.revival.worldgen.ChargedCloudFeature> CHARGED_CLOUD = FEATURES.register("charged_cloud",
             () -> new com.crazyalloy.revival.worldgen.ChargedCloudFeature(NoneFeatureConfiguration.CODEC));
 
+    /** Stretches of old road in Techville (1.0.0). */
+    public static final DeferredHolder<Feature<?>, com.crazyalloy.revival.worldgen.TechvilleRoadFeature> TECHVILLE_ROAD = FEATURES.register("techville_road",
+            () -> new com.crazyalloy.revival.worldgen.TechvilleRoadFeature(NoneFeatureConfiguration.CODEC));
+
+    /** Lamps, control boxes, scrap heaps and robot gardens scattered over Techville (1.0.0). */
+    public static final DeferredHolder<Feature<?>, com.crazyalloy.revival.worldgen.TechDebrisFeature> TECH_DEBRIS = FEATURES.register("tech_debris",
+            () -> new com.crazyalloy.revival.worldgen.TechDebrisFeature(NoneFeatureConfiguration.CODEC));
+
+    // Scrap Caverns dressing (1.0.0 part 2).
+    public static final DeferredHolder<Feature<?>, com.crazyalloy.revival.worldgen.ScrapCavernFeature> SCRAP_MOUND = FEATURES.register("scrap_mound",
+            () -> new com.crazyalloy.revival.worldgen.ScrapCavernFeature(NoneFeatureConfiguration.CODEC, com.crazyalloy.revival.worldgen.ScrapCavernFeature.Kind.MOUND));
+    public static final DeferredHolder<Feature<?>, com.crazyalloy.revival.worldgen.ScrapCavernFeature> CABLE_RUNS = FEATURES.register("cable_runs",
+            () -> new com.crazyalloy.revival.worldgen.ScrapCavernFeature(NoneFeatureConfiguration.CODEC, com.crazyalloy.revival.worldgen.ScrapCavernFeature.Kind.CABLES));
+    public static final DeferredHolder<Feature<?>, com.crazyalloy.revival.worldgen.ScrapCavernFeature> BATTERY_BANK = FEATURES.register("battery_bank",
+            () -> new com.crazyalloy.revival.worldgen.ScrapCavernFeature(NoneFeatureConfiguration.CODEC, com.crazyalloy.revival.worldgen.ScrapCavernFeature.Kind.BATTERIES));
+    public static final DeferredHolder<Feature<?>, com.crazyalloy.revival.worldgen.ScrapCavernFeature> COOLANT_POOL = FEATURES.register("coolant_pool",
+            () -> new com.crazyalloy.revival.worldgen.ScrapCavernFeature(NoneFeatureConfiguration.CODEC, com.crazyalloy.revival.worldgen.ScrapCavernFeature.Kind.COOLANT));
+    public static final DeferredHolder<Feature<?>, com.crazyalloy.revival.worldgen.ScrapCavernFeature> CONVEYOR_RUIN = FEATURES.register("conveyor_ruin",
+            () -> new com.crazyalloy.revival.worldgen.ScrapCavernFeature(NoneFeatureConfiguration.CODEC, com.crazyalloy.revival.worldgen.ScrapCavernFeature.Kind.CONVEYOR));
+    public static final DeferredHolder<Feature<?>, com.crazyalloy.revival.worldgen.ScrapCavernFeature> PROSPECT_TUNNEL = FEATURES.register("prospect_tunnel",
+            () -> new com.crazyalloy.revival.worldgen.ScrapCavernFeature(NoneFeatureConfiguration.CODEC, com.crazyalloy.revival.worldgen.ScrapCavernFeature.Kind.PROSPECT));
+
     public static final DeferredRegister<StructureType<?>> STRUCTURE_TYPES = DeferredRegister.create(Registries.STRUCTURE_TYPE, CrazyAlloyRevival.MOD_ID);
 
     /** The Ice Cream Nest: placed on the lowest point of a not-too-steep footprint (stage 6). */

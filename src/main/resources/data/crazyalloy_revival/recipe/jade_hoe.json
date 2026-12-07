@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "#": "crazyalloy_revival:jade",
+    "/": "minecraft:stick"
+  },
+  "pattern": [
+    "##",
+    " /",
+    " /"
+  ],
+  "result": {
+    "id": "crazyalloy_revival:jade_hoe",
+    "count": 1
+  }
+}

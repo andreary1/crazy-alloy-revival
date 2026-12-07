@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "crazyalloy_revival:structure_frequency",
+      "frequency": "common",
+      "structure": "dwarven_base"
+    }
+  ],
+  "structures": [
+    {
+      "structure": "crazyalloy_revival:dwarven_base",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 19,
+    "separation": 6,
+    "salt": 120612002
+  }
+}

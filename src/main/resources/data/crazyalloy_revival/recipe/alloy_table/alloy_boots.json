@@ -1,0 +1,13 @@
+{
+  "type": "crazyalloy_revival:alloy_armor",
+  "pattern": [
+    ".......",
+    ".......",
+    ".AA.BB.",
+    ".AA.BB.",
+    ".AA.BB.",
+    "CCC.DDD",
+    "CCC.DDD"
+  ],
+  "result": "crazyalloy_revival:alloy_boots"
+}

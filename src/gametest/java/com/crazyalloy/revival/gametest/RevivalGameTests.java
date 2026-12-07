@@ -324,17 +324,23 @@ public final class RevivalGameTests {
         helper.succeedWhen(() -> helper.assertEntityPresent(ModEntities.GRAPE_SPIDER.get()));
     }
 
+    /** 1.0.0 rule: below half health a right-click (any hand) winds the tornado up into one Cotton Candy Hook. */
     private static void tornadoCatch(GameTestHelper helper) {
         helper.getLevel().getServer().setDifficulty(Difficulty.NORMAL, true);
         CottonCandyTornado tornado = helper.spawn(ModEntities.COTTON_CANDY_TORNADO.get(), 4, 1, 4);
         Player player = helper.makeMockPlayer(GameType.SURVIVAL);
-        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.STICK, 2));
+        player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
         tornado.interact(player, InteractionHand.MAIN_HAND, Vec3.ZERO);
         helper.assertTrue(tornado.isAlive(), "a healthy tornado was caught");
-        tornado.setHealth(CottonCandyTornado.CATCHABLE_HEALTH - 1);
+        tornado.setHealth(tornado.getMaxHealth() * 0.5F);
         tornado.interact(player, InteractionHand.MAIN_HAND, Vec3.ZERO);
-        helper.assertTrue(tornado.isRemoved(), "weak tornado was not caught");
-        helper.assertTrue(player.getInventory().countItem(ModItems.COTTON_CANDY.get()) == 3, "catching did not give 3 cotton candy");
+        helper.assertTrue(tornado.isAlive(), "at exactly half health it cannot be harvested yet");
+        tornado.setHealth(tornado.getMaxHealth() * 0.5F - 0.5F);
+        tornado.interact(player, InteractionHand.MAIN_HAND, Vec3.ZERO);
+        helper.assertTrue(tornado.isRemoved(), "a tornado below half health was not harvested");
+        helper.assertTrue(player.getInventory().countItem(ModItems.COTTON_CANDY_HOOK.get()) == 1, "harvesting gives exactly one Cotton Candy Hook");
+        tornado.interact(player, InteractionHand.MAIN_HAND, Vec3.ZERO);
+        helper.assertTrue(player.getInventory().countItem(ModItems.COTTON_CANDY_HOOK.get()) == 1, "a harvested tornado gives nothing more");
         helper.succeed();
     }
 
@@ -2104,7 +2110,8 @@ public final class RevivalGameTests {
         helper.assertTrue(counts.get('C') == 9 && counts.get('L') == 7 && counts.get('X') == 6 && counts.get('G') == 13,
                 "the Alloy Picker takes 9 Cobalt, 7 Lead, 6 Chromite, 13 Sticks; got " + counts);
         long alloyRecipes = server.getRecipeManager().getRecipes().stream().filter(h -> h.value().getType() == com.crazyalloy.revival.registry.ModRecipes.ALLOY_TABLE_TYPE.get()).count();
-        helper.assertTrue(alloyRecipes == 1, "the Alloy Picker should be the only Alloy Table recipe, found " + alloyRecipes);
+        // 1.0.0 part 2 adds the Memory Circuit and the Interface Module (Abandoned Tech Company).
+        helper.assertTrue(alloyRecipes == 3, "Alloy Picker, Memory Circuit and Interface Module should be the Alloy Table recipes, found " + alloyRecipes);
         var overworld = ModItems.OVERWORLD_TAB_ORDER.stream().map(d -> (net.minecraft.world.item.Item) d.get()).toList();
         for (var item : List.of(ModItems.ALLOY_TABLE.get(), ModItems.ALLOY_PICKER.get(), ModItems.COBALT_INGOT.get(), ModItems.LEAD_INGOT.get(),
                 ModItems.CHROMITE.get(), ModItems.COBALT_ORE.get(), ModItems.DEEPSLATE_LEAD_ORE.get())) {

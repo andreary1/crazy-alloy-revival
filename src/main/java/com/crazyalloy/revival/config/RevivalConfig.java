@@ -96,6 +96,90 @@ public final class RevivalConfig {
     public static final ModConfigSpec.BooleanValue SLOT_MACHINE_DRAW;
     public static final ModConfigSpec.BooleanValue SLOT_MACHINE_THREATS;
     public static final ModConfigSpec.BooleanValue RANDOM_DICE_SUMMONS;
+    // 1.0.0: Techville (Tech tab)
+    public static final ModConfigSpec.BooleanValue TECHVILLE_ENABLED;
+    public static final ModConfigSpec.IntValue TECH_REGION_WEIGHT;
+    public static final ModConfigSpec.EnumValue<StructureFrequency> SERVICE_OUTPOST_FREQUENCY;
+    public static final ModConfigSpec.EnumValue<StructureFrequency> SIGNAL_TOWER_FREQUENCY;
+    public static final ModConfigSpec.EnumValue<StructureFrequency> UTILITY_ACCESS_FREQUENCY;
+    public static final ModConfigSpec.BooleanValue SECURITY_DRONES;
+    public static final ModConfigSpec.BooleanValue ROBOT_REPAIRS;
+    public static final ModConfigSpec.BooleanValue MAINTENANCE_BREAKDOWNS;
+    public static final ModConfigSpec.DoubleValue MAINTENANCE_BREAKDOWN_CHANCE;
+    public static final ModConfigSpec.IntValue SECURITY_DRONE_ZONE_RADIUS;
+    public static final ModConfigSpec.IntValue SECURITY_DRONE_WARN_TICKS;
+    public static final ModConfigSpec.IntValue SECURITY_DRONE_CHASE_RANGE;
+    public static final ModConfigSpec.DoubleValue SECURITY_DRONE_DAMAGE;
+    public static final ModConfigSpec.IntValue CHARGING_STATION_CAPACITY;
+    public static final ModConfigSpec.IntValue CHARGING_STATION_REGEN_TICKS;
+    public static final ModConfigSpec.IntValue SIGNAL_TOWER_MAP_ENTRIES;
+    public static final ModConfigSpec.IntValue SIGNAL_TOWER_MAP_RADIUS;
+    public static final ModConfigSpec.BooleanValue SCRAP_CAVERNS_ENABLED;
+    public static final ModConfigSpec.EnumValue<StructureFrequency> SCRAP_DEPOT_FREQUENCY;
+    public static final ModConfigSpec.EnumValue<StructureFrequency> COOLANT_RESERVOIR_FREQUENCY;
+    public static final ModConfigSpec.EnumValue<StructureFrequency> BURIED_SECTION_FREQUENCY;
+    public static final ModConfigSpec.EnumValue<StructureFrequency> ABANDONED_COMPANY_FREQUENCY;
+    public static final ModConfigSpec.BooleanValue CABLE_WORM_DISCHARGE;
+    public static final ModConfigSpec.BooleanValue SCRAP_COMPACTOR_COLLECTS;
+    public static final ModConfigSpec.DoubleValue BATTERY_DISCHARGE_DAMAGE;
+    public static final ModConfigSpec.BooleanValue COOLANT_CHILL;
+    public static final ModConfigSpec.IntValue COMPONENT_PROCESSOR_TICKS;
+    public static final ModConfigSpec.DoubleValue CABLE_WORM_SPAWN_CHANCE;
+    public static final ModConfigSpec.DoubleValue SCRAP_COMPACTOR_SPAWN_CHANCE;
+    public static final OreSettings NEXITE_ORE;
+    // 1.0.0 additions to the earlier sagas (Mystic and Candy tabs)
+    public static final ModConfigSpec.EnumValue<StructureFrequency> OGRE_HOUSE_FREQUENCY;
+    public static final ModConfigSpec.EnumValue<StructureFrequency> DWARVEN_BASE_FREQUENCY;
+    public static final ModConfigSpec.BooleanValue MINER_HAT_LIGHT;
+    public static final ModConfigSpec.IntValue MINER_HAT_LIGHT_LEVEL;
+    public static final ModConfigSpec.IntValue GINGERBREAD_CANNON_MINIONS;
+    public static final ModConfigSpec.IntValue GINGERBREAD_MINION_LIFETIME;
+    public static final ModConfigSpec.IntValue GINGERBREAD_MINION_MAX;
+    public static final ModConfigSpec.BooleanValue ALLOY_ARMOR_EFFECTS;
+    /** Alloy Armor effect settings by material path (jade, tourmaline, nexite). */
+    public static final java.util.Map<String, AlloyEffectConfig> ALLOY_EFFECTS = new java.util.LinkedHashMap<>();
+
+    /** One material's point conversion: effect type, points needed, value per point and maximum. */
+    public record AlloyEffectConfig(ModConfigSpec.EnumValue<com.crazyalloy.revival.alloy.AlloyEffectType> type, ModConfigSpec.IntValue minPoints,
+                                    ModConfigSpec.DoubleValue perPoint, ModConfigSpec.DoubleValue max) {
+        public com.crazyalloy.revival.alloy.AlloyEffectRule rule() {
+            return new com.crazyalloy.revival.alloy.AlloyEffectRule(type.get(), minPoints.get(), perPoint.get(), max.get());
+        }
+    }
+
+    /** The conversion rule for a material (NONE if effects are off or the material has no config). */
+    public static com.crazyalloy.revival.alloy.AlloyEffectRule alloyRule(net.minecraft.resources.Identifier material) {
+        AlloyEffectConfig c = ALLOY_EFFECTS.get(material.getPath());
+        if (c == null || !SPEC.isLoaded() || !ALLOY_ARMOR_EFFECTS.get()) {
+            return com.crazyalloy.revival.alloy.AlloyEffectRule.NONE;
+        }
+        return c.rule();
+    }
+
+    private static void alloyMaterial(ModConfigSpec.Builder b, String path, String name, com.crazyalloy.revival.alloy.AlloyEffectType type,
+                                      int minPoints, double perPoint, double max, String note) {
+        b.comment(name + " sections in worn Alloy Armor. " + note).translation("crazyalloy_revival.configuration.alloy_" + path).push(path);
+        ALLOY_EFFECTS.put(path, new AlloyEffectConfig(
+                b.comment("What " + name + " points give. NONE, MOVEMENT_SPEED (fraction of base speed), REGENERATION (health per minute), "
+                                + "MAX_HEALTH, ARMOR, ARMOR_TOUGHNESS, ATTACK_DAMAGE, KNOCKBACK_RESISTANCE, MINING_SPEED (fraction), LUCK.")
+                        .translation("crazyalloy_revival.configuration.alloyEffect")
+                        .defineEnum("effect", type),
+                b.comment("Points needed before the effect starts (one point per complete section; a full set has 19 sections).")
+                        .translation("crazyalloy_revival.configuration.alloyMinPoints")
+                        .defineInRange("minPoints", minPoints, 1, 19),
+                b.comment("Effect value for each point (unit depends on the effect).")
+                        .translation("crazyalloy_revival.configuration.alloyPerPoint")
+                        .defineInRange("perPoint", perPoint, 0.0, 100.0),
+                b.comment("Highest effect value, however many points.")
+                        .translation("crazyalloy_revival.configuration.alloyMax")
+                        .defineInRange("max", max, 0.0, 1000.0)));
+        b.pop();
+    }
+    public static final ModConfigSpec.IntValue GINGERBREAD_CANNON_COOLDOWN;
+    public static final ModConfigSpec.IntValue COTTON_CANDY_HOOK_RANGE;
+    public static final ModConfigSpec.DoubleValue MAINTENANCE_ROBOT_SPAWN_CHANCE;
+    public static final ModConfigSpec.DoubleValue GARDENER_ROBOT_SPAWN_CHANCE;
+    public static final ModConfigSpec.DoubleValue SCRAP_CRAB_SPAWN_CHANCE;
     public static final ModConfigSpec.DoubleValue CLOUD_FIGHTER_SPAWN_CHANCE;
     public static final ModConfigSpec.DoubleValue CLOUD_DOG_SPAWN_CHANCE;
     public static final ModConfigSpec.DoubleValue GIANT_SPAWN_CHANCE;
@@ -252,6 +336,7 @@ public final class RevivalConfig {
         LEAD_ORE = new OreSettings(b, "lead", "Lead", List.of("minecraft:taiga", "minecraft:snowy_taiga", "minecraft:snowy_plains"), 8, 6, -20, 16, -50, 8);
         TOURMALINE_ORE = new OreSettings(b, "tourmaline", "Tourmaline", List.of("crazyalloy_revival:candy_cave"), 10, 8, -25, 15, -25, 15);
         JADE_ORE = new OreSettings(b, "jade", "Jade", List.of("crazyalloy_revival:mushroom_depths"), 8, 8, -45, 5, -45, 5);
+        NEXITE_ORE = new OreSettings(b, "nexite", "Nexite", List.of("crazyalloy_revival:scrap_caverns"), 7, 6, -30, 30, -60, 0);
         b.pop();
 
         b.comment("The Cloud Dimension: the Giant Beanstalk grown from a Mysterious Bean with the Special Fertilizer, and the Cloud Teleport on top of it.")
@@ -355,6 +440,175 @@ public final class RevivalConfig {
                 .define("randomDiceSummons", true);
         b.pop();
 
+        b.comment("Techville, the technological Overworld biome (1.0.0), its robots, drones, machines and structures.")
+                .translation("crazyalloy_revival.configuration.techville").push("techville");
+        TECHVILLE_ENABLED = b
+                .comment("Generate Techville in new chunks (it replaces part of the Plains, Sunflower Plains, Birch Forests and Meadows of its own region).")
+                .translation("crazyalloy_revival.configuration.techvilleEnabled").worldRestart()
+                .define("techvilleEnabled", true);
+        TECH_REGION_WEIGHT = b
+                .comment("Weight of the Techville region among TerraBlender Overworld regions (vanilla has 10). 0 disables Techville.")
+                .translation("crazyalloy_revival.configuration.techRegionWeight").worldRestart()
+                .defineInRange("techRegionWeight", 3, 0, 50);
+        SERVICE_OUTPOST_FREQUENCY = b
+                .comment("How often Service Outposts appear in Techville. DISABLED removes them from new chunks.")
+                .translation("crazyalloy_revival.configuration.serviceOutpostFrequency").worldRestart()
+                .defineEnum("serviceOutpostFrequency", StructureFrequency.NORMAL);
+        SIGNAL_TOWER_FREQUENCY = b
+                .comment("How often Signal Towers appear in Techville. DISABLED removes them from new chunks.")
+                .translation("crazyalloy_revival.configuration.signalTowerFrequency").worldRestart()
+                .defineEnum("signalTowerFrequency", StructureFrequency.NORMAL);
+        UTILITY_ACCESS_FREQUENCY = b
+                .comment("How often Utility Accesses (service entrances to the ground below) appear in Techville. DISABLED removes them from new chunks.")
+                .translation("crazyalloy_revival.configuration.utilityAccessFrequency").worldRestart()
+                .defineEnum("utilityAccessFrequency", StructureFrequency.NORMAL);
+        SECURITY_DRONES = b
+                .comment("Guarded Service Outposts and restricted Signal Towers have Security Drones. If false, drones placed by structures vanish when first loaded.")
+                .translation("crazyalloy_revival.configuration.securityDrones")
+                .define("securityDrones", true);
+        ROBOT_REPAIRS = b
+                .comment("Maintenance Robots repair damaged maintenance blocks (Maintenance Panels and Service Lamps; never any other block). If false they only inspect.")
+                .translation("crazyalloy_revival.configuration.robotRepairs")
+                .define("robotRepairs", true);
+        MAINTENANCE_BREAKDOWNS = b
+                .comment("Revival proposal: maintenance blocks generated in Techville structures now and then break down, so the robots have work. Blocks placed by players never break down.")
+                .translation("crazyalloy_revival.configuration.maintenanceBreakdowns")
+                .define("maintenanceBreakdowns", true);
+        MAINTENANCE_BREAKDOWN_CHANCE = b
+                .comment("Chance per random tick that a generated maintenance block gets worse (working to sparking, sparking to dark).")
+                .translation("crazyalloy_revival.configuration.maintenanceBreakdownChance")
+                .defineInRange("maintenanceBreakdownChance", 0.01, 0.0, 1.0);
+        SECURITY_DRONE_ZONE_RADIUS = b
+                .comment("Radius in blocks of a Security Drone's restricted zone around its post.")
+                .translation("crazyalloy_revival.configuration.securityDroneZoneRadius")
+                .defineInRange("securityDroneZoneRadius", 9, 3, 32);
+        SECURITY_DRONE_WARN_TICKS = b
+                .comment("Ticks a player may stay in a restricted zone after the warning before the drone attacks (20 ticks = 1 second).")
+                .translation("crazyalloy_revival.configuration.securityDroneWarnTicks")
+                .defineInRange("securityDroneWarnTicks", 60, 0, 400);
+        SECURITY_DRONE_CHASE_RANGE = b
+                .comment("How far from its post (blocks) a Security Drone follows a target before it searches briefly and returns.")
+                .translation("crazyalloy_revival.configuration.securityDroneChaseRange")
+                .defineInRange("securityDroneChaseRange", 18, 4, 64);
+        SECURITY_DRONE_DAMAGE = b
+                .comment("Damage of a Security Drone's energy pulse (2 = one heart).")
+                .translation("crazyalloy_revival.configuration.securityDroneDamage")
+                .defineInRange("securityDroneDamage", 4.0, 0.0, 40.0);
+        CHARGING_STATION_CAPACITY = b
+                .comment("Energy units a Charging Station holds (one robot recharge or one tool recharge uses 1, an Empty Energy Cell uses 2).")
+                .translation("crazyalloy_revival.configuration.chargingStationCapacity")
+                .defineInRange("chargingStationCapacity", 8, 1, 64);
+        CHARGING_STATION_REGEN_TICKS = b
+                .comment("Ticks a working Charging Station needs to regain one energy unit (20 ticks = 1 second).")
+                .translation("crazyalloy_revival.configuration.chargingStationRegenTicks")
+                .defineInRange("chargingStationRegenTicks", 1200, 20, 72000);
+        SIGNAL_TOWER_MAP_ENTRIES = b
+                .comment("How many nearby points of interest a restored Signal Tower's map shows (it can show the nearest Service Outpost and the nearest Utility Access).")
+                .translation("crazyalloy_revival.configuration.signalTowerMapEntries")
+                .defineInRange("signalTowerMapEntries", 2, 1, 2);
+        SIGNAL_TOWER_MAP_RADIUS = b
+                .comment("How far (in chunks) a restored Signal Tower searches for points of interest.")
+                .translation("crazyalloy_revival.configuration.signalTowerMapRadius")
+                .defineInRange("signalTowerMapRadius", 32, 4, 100);
+        SCRAP_CAVERNS_ENABLED = b
+                .comment("Generate the Scrap Caverns (1.0.0) under Techville in new chunks.")
+                .translation("crazyalloy_revival.configuration.scrapCavernsEnabled").worldRestart()
+                .define("scrapCavernsEnabled", true);
+        SCRAP_DEPOT_FREQUENCY = b
+                .comment("How often Scrap Depots (organized dumps with conveyors and a compactor) appear in the Scrap Caverns.")
+                .translation("crazyalloy_revival.configuration.scrapDepotFrequency").worldRestart()
+                .defineEnum("scrapDepotFrequency", StructureFrequency.NORMAL);
+        COOLANT_RESERVOIR_FREQUENCY = b
+                .comment("How often Coolant Reservoirs (a tank, channels and a valve) appear in the Scrap Caverns.")
+                .translation("crazyalloy_revival.configuration.coolantReservoirFrequency").worldRestart()
+                .defineEnum("coolantReservoirFrequency", StructureFrequency.NORMAL);
+        BURIED_SECTION_FREQUENCY = b
+                .comment("How often buried sections of the tech company appear in the Scrap Caverns.")
+                .translation("crazyalloy_revival.configuration.buriedSectionFrequency").worldRestart()
+                .defineEnum("buriedSectionFrequency", StructureFrequency.NORMAL);
+        ABANDONED_COMPANY_FREQUENCY = b
+                .comment("How often the Abandoned Tech Company (offices, labs, server rooms and the Gateway Computer) appears in Techville.")
+                .translation("crazyalloy_revival.configuration.abandonedCompanyFrequency").worldRestart()
+                .defineEnum("abandonedCompanyFrequency", StructureFrequency.NORMAL);
+        CABLE_WORM_DISCHARGE = b
+                .comment("Cable Worms sometimes build up an electric discharge (lights run along the body first) and are left stunned after it.")
+                .translation("crazyalloy_revival.configuration.cableWormDischarge")
+                .define("cableWormDischarge", true);
+        SCRAP_COMPACTOR_COLLECTS = b
+                .comment("Scrap Compactors take scrap heap blocks (only the mod's scrap heaps) and leave Compacted Scrap at their dump. If false they only inspect the heaps.")
+                .translation("crazyalloy_revival.configuration.scrapCompactorCollects")
+                .define("scrapCompactorCollects", true);
+        BATTERY_DISCHARGE_DAMAGE = b
+                .comment("Damage of an unstable Battery Module's discharge (2 = one heart).")
+                .translation("crazyalloy_revival.configuration.batteryDischargeDamage")
+                .defineInRange("batteryDischargeDamage", 4.0, 0.0, 40.0);
+        COOLANT_CHILL = b
+                .comment("Staying in coolant slows and chills (frost) the player.")
+                .translation("crazyalloy_revival.configuration.coolantChill")
+                .define("coolantChill", true);
+        COMPONENT_PROCESSOR_TICKS = b
+                .comment("Ticks the Component Processor needs per item (20 ticks = 1 second).")
+                .translation("crazyalloy_revival.configuration.componentProcessorTicks")
+                .defineInRange("componentProcessorTicks", 100, 10, 2400);
+        b.pop();
+
+        b.comment("1.0.0 additions to the earlier sagas: the Ogre House and Dwarven Base, the Miner's Hat, the Gingerbread Cannon",
+                        "and the Cotton Candy Hook.").translation("crazyalloy_revival.configuration.classics").push("classics");
+        OGRE_HOUSE_FREQUENCY = b
+                .comment("How often Ogre Houses (with their Ogre and donkey) appear in the Mystic Grove. DISABLED removes them from new chunks.")
+                .translation("crazyalloy_revival.configuration.ogreHouseFrequency")
+                .worldRestart()
+                .defineEnum("ogreHouseFrequency", StructureFrequency.NORMAL);
+        DWARVEN_BASE_FREQUENCY = b
+                .comment("How often Dwarven Bases (small settlements with the Miner's Hat) appear in the Mushroom Depths. DISABLED removes them from new chunks.")
+                .translation("crazyalloy_revival.configuration.dwarvenBaseFrequency")
+                .worldRestart()
+                .defineEnum("dwarvenBaseFrequency", StructureFrequency.NORMAL);
+        MINER_HAT_LIGHT = b
+                .comment("The Miner's Hat lights up the blocks around its wearer while worn (a moving light, no shaders needed).")
+                .translation("crazyalloy_revival.configuration.minerHatLight")
+                .define("minerHatLight", true);
+        MINER_HAT_LIGHT_LEVEL = b
+                .comment("Light level of the Miner's Hat lamp at the wearer's head (it fades with distance like any light).")
+                .translation("crazyalloy_revival.configuration.minerHatLightLevel")
+                .defineInRange("minerHatLightLevel", 12, 1, 15);
+        GINGERBREAD_CANNON_MINIONS = b
+                .comment("Gingerbread Minions called by one Gingerbread Cannon shot where it lands.")
+                .translation("crazyalloy_revival.configuration.gingerbreadCannonMinions")
+                .defineInRange("gingerbreadCannonMinions", 2, 1, 6);
+        GINGERBREAD_MINION_LIFETIME = b
+                .comment("Ticks a Gingerbread Minion fights before it crumbles (20 ticks = 1 second).")
+                .translation("crazyalloy_revival.configuration.gingerbreadMinionLifetime")
+                .defineInRange("gingerbreadMinionLifetime", 600, 100, 6000);
+        GINGERBREAD_MINION_MAX = b
+                .comment("Most Gingerbread Minions one player can have at once; the oldest crumbles when a new one would go over.")
+                .translation("crazyalloy_revival.configuration.gingerbreadMinionMax")
+                .defineInRange("gingerbreadMinionMax", 6, 1, 20);
+        GINGERBREAD_CANNON_COOLDOWN = b
+                .comment("Ticks between two Gingerbread Cannon shots.")
+                .translation("crazyalloy_revival.configuration.gingerbreadCannonCooldown")
+                .defineInRange("gingerbreadCannonCooldown", 40, 0, 1200);
+        COTTON_CANDY_HOOK_RANGE = b
+                .comment("How far (blocks) the Cotton Candy Hook's thread flies before it falls slack.")
+                .translation("crazyalloy_revival.configuration.cottonCandyHookRange")
+                .defineInRange("cottonCandyHookRange", 24, 6, 48);
+        b.pop();
+
+        b.comment("Alloy Armor (Alloy Table): each complete section of a worn piece gives 1 point of its material; points add up over",
+                        "the worn pieces and each material turns its points into an effect below. The numbers are revival proposals.")
+                .translation("crazyalloy_revival.configuration.alloyArmor").push("alloyArmor");
+        ALLOY_ARMOR_EFFECTS = b
+                .comment("Worn Alloy Armor gives its material effects. Off: points are still shown but give nothing.")
+                .translation("crazyalloy_revival.configuration.alloyArmorEffects")
+                .define("alloyArmorEffects", true);
+        alloyMaterial(b, "jade", "Jade", com.crazyalloy.revival.alloy.AlloyEffectType.MOVEMENT_SPEED, 1, 0.01, 0.15,
+                "Jade is the speed material: +1% walking speed per point, at most +15% (proposal).");
+        alloyMaterial(b, "tourmaline", "Tourmaline", com.crazyalloy.revival.alloy.AlloyEffectType.REGENERATION, 1, 0.5, 8.0,
+                "Tourmaline is the regeneration material: 0.5 health per minute per point, at most 8 (proposal).");
+        alloyMaterial(b, "nexite", "Nexite", com.crazyalloy.revival.alloy.AlloyEffectType.NONE, 1, 0.0, 0.0,
+                "Nexite has no effect defined yet: pick one here to try it.");
+        b.pop();
+
         b.comment("Creature spawning. Each value is the chance (0 to 1) that a natural spawn attempt is allowed.").translation("crazyalloy_revival.configuration.spawns").push("spawns");
         CANDY_TUBE_DOG_SPAWN_CHANCE = b
                 .translation("crazyalloy_revival.configuration.candyTubeDogSpawnChance")
@@ -434,6 +688,26 @@ public final class RevivalConfig {
         GIANT_SPAWN_CHANCE = b
                 .translation("crazyalloy_revival.configuration.giantSpawnChance")
                 .defineInRange("giantSpawnChance", 1.0, 0.0, 1.0);
+        MAINTENANCE_ROBOT_SPAWN_CHANCE = b
+                .comment("Chance that a natural Maintenance Robot spawn attempt in Techville is allowed.")
+                .translation("crazyalloy_revival.configuration.maintenanceRobotSpawnChance")
+                .defineInRange("maintenanceRobotSpawnChance", 1.0, 0.0, 1.0);
+        GARDENER_ROBOT_SPAWN_CHANCE = b
+                .comment("Chance that a natural Gardener Robot spawn attempt in Techville is allowed.")
+                .translation("crazyalloy_revival.configuration.gardenerRobotSpawnChance")
+                .defineInRange("gardenerRobotSpawnChance", 1.0, 0.0, 1.0);
+        SCRAP_CRAB_SPAWN_CHANCE = b
+                .comment("Chance that a natural Scrap Crab spawn attempt in Techville is allowed.")
+                .translation("crazyalloy_revival.configuration.scrapCrabSpawnChance")
+                .defineInRange("scrapCrabSpawnChance", 1.0, 0.0, 1.0);
+        CABLE_WORM_SPAWN_CHANCE = b
+                .comment("Chance that a natural Cable Worm spawn attempt in the Scrap Caverns is allowed.")
+                .translation("crazyalloy_revival.configuration.cableWormSpawnChance")
+                .defineInRange("cableWormSpawnChance", 1.0, 0.0, 1.0);
+        SCRAP_COMPACTOR_SPAWN_CHANCE = b
+                .comment("Chance that a natural Scrap Compactor spawn attempt in the Scrap Caverns is allowed.")
+                .translation("crazyalloy_revival.configuration.scrapCompactorSpawnChance")
+                .defineInRange("scrapCompactorSpawnChance", 1.0, 0.0, 1.0);
         CLOUD_FIGHTER_SPAWN_CHANCE = b
                 .translation("crazyalloy_revival.configuration.cloudFighterSpawnChance")
                 .defineInRange("cloudFighterSpawnChance", 1.0, 0.0, 1.0);

@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
-    "crazyalloy_revival:tourmaline_block"
+    "crazyalloy_revival:tourmaline_block",
+    "crazyalloy_revival:nexite_ore",
+    "crazyalloy_revival:deepslate_nexite_ore",
+    "crazyalloy_revival:nexite_block"
   ]
 }

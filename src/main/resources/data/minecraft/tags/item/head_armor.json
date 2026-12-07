@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
-    "crazyalloy_revival:tourmaline_helmet"
+    "crazyalloy_revival:tourmaline_helmet",
+    "crazyalloy_revival:jade_helmet",
+    "crazyalloy_revival:miner_hat",
+    "crazyalloy_revival:alloy_helmet"
   ]
 }

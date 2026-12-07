@@ -1,0 +1,10 @@
+{
+  "values": {
+    "crazyalloy_revival:onion": {
+      "chance": 0.65
+    },
+    "crazyalloy_revival:onion_seeds": {
+      "chance": 0.3
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "S": "crazyalloy_revival:scrap_metal",
+    "C": "crazyalloy_revival:recovered_cable",
+    "G": "minecraft:glowstone_dust",
+    "R": "minecraft:redstone"
+  },
+  "pattern": [
+    "SSS",
+    "CGC",
+    " R "
+  ],
+  "result": {
+    "id": "crazyalloy_revival:service_lamp",
+    "count": 2
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "C": "crazyalloy_revival:recovered_cable",
+    "S": "minecraft:iron_ingot",
+    "B": "crazyalloy_revival:circuit_board"
+  },
+  "pattern": [
+    "  C",
+    " S ",
+    "B  "
+  ],
+  "result": {
+    "id": "crazyalloy_revival:maintenance_tool",
+    "count": 1
+  }
+}
