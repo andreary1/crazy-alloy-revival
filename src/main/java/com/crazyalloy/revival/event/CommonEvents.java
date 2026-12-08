@@ -105,6 +105,10 @@ public final class CommonEvents {
         event.put(ModEntities.SCRAP_COMPACTOR.get(), com.crazyalloy.revival.entity.tech.ScrapCompactor.createAttributes().build());
         event.put(ModEntities.OGRE.get(), com.crazyalloy.revival.entity.classic.Ogre.createAttributes().build());
         event.put(ModEntities.GINGERBREAD_MINION.get(), com.crazyalloy.revival.entity.classic.GingerbreadMinion.createAttributes().build());
+        event.put(com.crazyalloy.revival.aero.AeroEntities.AERO_DOLPHIN.get(), com.crazyalloy.revival.aero.AeroDolphin.createAttributes().build());
+        event.put(com.crazyalloy.revival.aero.AeroEntities.AERO_FISH.get(), com.crazyalloy.revival.aero.AeroFish.createAttributes().build());
+        event.put(com.crazyalloy.revival.aero.AeroEntities.BUBBLE_GLIDER.get(), com.crazyalloy.revival.aero.BubbleGlider.createAttributes().build());
+        event.put(com.crazyalloy.revival.aero.AeroEntities.AERO_ASSISTANT.get(), com.crazyalloy.revival.aero.AeroAssistant.createAttributes().build());
     }
 
     @SubscribeEvent
@@ -154,6 +158,13 @@ public final class CommonEvents {
         ground(event, ModEntities.SCRAP_CRAB.get(), com.crazyalloy.revival.entity.tech.ScrapCrab::checkSpawnRules);
         ground(event, ModEntities.CABLE_WORM.get(), com.crazyalloy.revival.entity.tech.CableWorm::checkSpawnRules);
         ground(event, ModEntities.SCRAP_COMPACTOR.get(), com.crazyalloy.revival.entity.tech.ScrapCompactor::checkSpawnRules);
+        // Aero Gardens: the sky creatures appear at the surface (in the air or the water) and rise from there.
+        event.register(com.crazyalloy.revival.aero.AeroEntities.AERO_DOLPHIN.get(), SpawnPlacementTypes.NO_RESTRICTIONS, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                com.crazyalloy.revival.aero.AeroDolphin::checkSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+        event.register(com.crazyalloy.revival.aero.AeroEntities.AERO_FISH.get(), SpawnPlacementTypes.NO_RESTRICTIONS, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                com.crazyalloy.revival.aero.AeroFish::checkSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+        event.register(com.crazyalloy.revival.aero.AeroEntities.BUBBLE_GLIDER.get(), SpawnPlacementTypes.NO_RESTRICTIONS, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                com.crazyalloy.revival.aero.BubbleGlider::checkSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
         event.register(ModEntities.JELLY_SHARK.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 JellyShark::checkSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
     }

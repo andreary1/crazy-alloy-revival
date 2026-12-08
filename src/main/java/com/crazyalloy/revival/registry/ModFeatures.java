@@ -41,6 +41,10 @@ public final class ModFeatures {
     public static final DeferredHolder<Feature<?>, com.crazyalloy.revival.worldgen.TechDebrisFeature> TECH_DEBRIS = FEATURES.register("tech_debris",
             () -> new com.crazyalloy.revival.worldgen.TechDebrisFeature(NoneFeatureConfiguration.CODEC));
 
+    /** Suspended currents with their basin, shaft, channel, terrace and waterfall (1.0.0 Aero Gardens). */
+    public static final DeferredHolder<Feature<?>, com.crazyalloy.revival.aero.SuspendedWaterwayFeature> SUSPENDED_WATERWAY = FEATURES.register("suspended_waterway",
+            () -> new com.crazyalloy.revival.aero.SuspendedWaterwayFeature(NoneFeatureConfiguration.CODEC));
+
     // Scrap Caverns dressing (1.0.0 part 2).
     public static final DeferredHolder<Feature<?>, com.crazyalloy.revival.worldgen.ScrapCavernFeature> SCRAP_MOUND = FEATURES.register("scrap_mound",
             () -> new com.crazyalloy.revival.worldgen.ScrapCavernFeature(NoneFeatureConfiguration.CODEC, com.crazyalloy.revival.worldgen.ScrapCavernFeature.Kind.MOUND));

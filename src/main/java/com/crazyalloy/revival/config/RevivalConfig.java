@@ -123,6 +123,18 @@ public final class RevivalConfig {
     public static final ModConfigSpec.BooleanValue SCRAP_COMPACTOR_COLLECTS;
     public static final ModConfigSpec.DoubleValue BATTERY_DISCHARGE_DAMAGE;
     public static final ModConfigSpec.BooleanValue COOLANT_CHILL;
+    // 1.0.0 part 2: the Aero Gardens.
+    public static final ModConfigSpec.BooleanValue AERO_GARDENS_ENABLED;
+    public static final ModConfigSpec.BooleanValue AERO_WATERWAYS;
+    public static final ModConfigSpec.EnumValue<StructureFrequency> GLASS_GARDEN_FREQUENCY;
+    public static final ModConfigSpec.EnumValue<StructureFrequency> AQUARIUM_TOWER_FREQUENCY;
+    public static final ModConfigSpec.IntValue AERO_DOLPHIN_STAMINA;
+    public static final ModConfigSpec.IntValue AERO_DOLPHIN_BOND_TREATS;
+    public static final ModConfigSpec.IntValue AERO_SHOAL_CAP;
+    public static final ModConfigSpec.IntValue BUBBLE_GEL_COOLDOWN;
+    public static final ModConfigSpec.DoubleValue AERO_DOLPHIN_SPAWN_CHANCE;
+    public static final ModConfigSpec.DoubleValue AERO_FISH_SPAWN_CHANCE;
+    public static final ModConfigSpec.DoubleValue BUBBLE_GLIDER_SPAWN_CHANCE;
     public static final ModConfigSpec.IntValue COMPONENT_PROCESSOR_TICKS;
     public static final ModConfigSpec.DoubleValue CABLE_WORM_SPAWN_CHANCE;
     public static final ModConfigSpec.DoubleValue SCRAP_COMPACTOR_SPAWN_CHANCE;
@@ -594,6 +606,42 @@ public final class RevivalConfig {
                 .defineInRange("cottonCandyHookRange", 24, 6, 48);
         b.pop();
 
+        b.comment("The Aero Gardens (1.0.0 part 2): the digital dimension behind the restored Gateway Computer.")
+                .translation("crazyalloy_revival.configuration.aeroGardens").push("aeroGardens");
+        AERO_GARDENS_ENABLED = b
+                .comment("A linked Gateway Computer opens a Data Gateway to the Aero Gardens. If false the gateways do nothing (the dimension still exists).")
+                .translation("crazyalloy_revival.configuration.aeroGardensEnabled")
+                .define("aeroGardensEnabled", true);
+        AERO_WATERWAYS = b
+                .comment("Suspended Waterways (currents in the sky with a basin, a terrace and a waterfall) generate in the Aero Gardens.")
+                .translation("crazyalloy_revival.configuration.aeroWaterways").worldRestart()
+                .define("aeroWaterways", true);
+        GLASS_GARDEN_FREQUENCY = b
+                .comment("How often Glass Gardens (domes with plants, some with an irrigation unit to repair) appear in the Aero Gardens.")
+                .translation("crazyalloy_revival.configuration.glassGardenFrequency").worldRestart()
+                .defineEnum("glassGardenFrequency", StructureFrequency.NORMAL);
+        AQUARIUM_TOWER_FREQUENCY = b
+                .comment("How often Aquarium Towers appear in the Aero Gardens (one is always built in view of each Arrival Plaza).")
+                .translation("crazyalloy_revival.configuration.aquariumTowerFrequency").worldRestart()
+                .defineEnum("aquariumTowerFrequency", StructureFrequency.NORMAL);
+        AERO_DOLPHIN_STAMINA = b
+                .comment("Ticks an Aero Dolphin can fly with a rider before it is exhausted (20 ticks = 1 second). Water and currents refill it.")
+                .translation("crazyalloy_revival.configuration.aeroDolphinStamina")
+                .defineInRange("aeroDolphinStamina", 1200, 100, 72000);
+        AERO_DOLPHIN_BOND_TREATS = b
+                .comment("Treats (fish or Bubble Bloom) an Aero Dolphin needs before it bonds with a player and can be ridden.")
+                .translation("crazyalloy_revival.configuration.aeroDolphinBondTreats")
+                .defineInRange("aeroDolphinBondTreats", 3, 1, 64);
+        AERO_SHOAL_CAP = b
+                .comment("Natural Aero Fish spawns stop when this many are already within 48 blocks (performance).")
+                .translation("crazyalloy_revival.configuration.aeroShoalCap")
+                .defineInRange("aeroShoalCap", 24, 0, 256);
+        BUBBLE_GEL_COOLDOWN = b
+                .comment("Ticks a Bubble Glider needs to form its gel again after it was gathered.")
+                .translation("crazyalloy_revival.configuration.bubbleGelCooldown")
+                .defineInRange("bubbleGelCooldown", 6000, 20, 240000);
+        b.pop();
+
         b.comment("Alloy Armor (Alloy Table): each complete section of a worn piece gives 1 point of its material; points add up over",
                         "the worn pieces and each material turns its points into an effect below. The numbers are revival proposals.")
                 .translation("crazyalloy_revival.configuration.alloyArmor").push("alloyArmor");
@@ -714,6 +762,18 @@ public final class RevivalConfig {
         CLOUD_DOG_SPAWN_CHANCE = b
                 .translation("crazyalloy_revival.configuration.cloudDogSpawnChance")
                 .defineInRange("cloudDogSpawnChance", 1.0, 0.0, 1.0);
+        AERO_DOLPHIN_SPAWN_CHANCE = b
+                .comment("Chance that a natural Aero Dolphin spawn attempt in the Aero Gardens is allowed.")
+                .translation("crazyalloy_revival.configuration.aeroDolphinSpawnChance")
+                .defineInRange("aeroDolphinSpawnChance", 1.0, 0.0, 1.0);
+        AERO_FISH_SPAWN_CHANCE = b
+                .comment("Chance that a natural Aero Fish (shoal) spawn attempt in the Aero Gardens is allowed.")
+                .translation("crazyalloy_revival.configuration.aeroFishSpawnChance")
+                .defineInRange("aeroFishSpawnChance", 1.0, 0.0, 1.0);
+        BUBBLE_GLIDER_SPAWN_CHANCE = b
+                .comment("Chance that a natural Bubble Glider spawn attempt in the Aero Gardens is allowed.")
+                .translation("crazyalloy_revival.configuration.bubbleGliderSpawnChance")
+                .defineInRange("bubbleGliderSpawnChance", 1.0, 0.0, 1.0);
         b.pop();
 
         b.comment("Difficulty of Crazy Alloy creatures, applied when they spawn.").translation("crazyalloy_revival.configuration.difficulty").push("difficulty");

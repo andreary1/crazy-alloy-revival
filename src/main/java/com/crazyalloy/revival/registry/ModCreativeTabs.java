@@ -42,7 +42,11 @@ public final class ModCreativeTabs {
             .title(Component.translatable("itemGroup.crazyalloy_revival.tech"))
             .icon(() -> new ItemStack(ModItems.MAINTENANCE_TOOL.get()))
             .withTabsBefore(CrazyAlloyRevival.id("enchanted"))
-            .displayItems((params, output) -> ModItems.TECH_TAB_ORDER.forEach(item -> output.accept(item.get())))
+            .displayItems((params, output) -> {
+                ModItems.TECH_TAB_ORDER.forEach(item -> output.accept(item.get()));
+                // 1.0.0 part 2: the Aero Gardens.
+                com.crazyalloy.revival.aero.AeroItems.TAB_ORDER.forEach(item -> output.accept(item.get()));
+            })
             .build());
 
     private ModCreativeTabs() {}

@@ -11,6 +11,8 @@ public final class ModTags {
         public static final TagKey<Item> BROWN_SUGAR_REPAIR = TagKey.create(Registries.ITEM, CrazyAlloyRevival.id("brown_sugar_repair_materials"));
         /** Heals and breeds Jelly Bunnies. */
         public static final TagKey<Item> JELLY_BUNNY_FOOD = TagKey.create(Registries.ITEM, CrazyAlloyRevival.id("jelly_bunny_food"));
+        /** 1.0.0 Aero Gardens: treats that win an Aero Dolphin's trust (fish and Bubble Bloom). */
+        public static final TagKey<Item> AERO_DOLPHIN_FOOD = TagKey.create(Registries.ITEM, CrazyAlloyRevival.id("aero_dolphin_food"));
         public static final TagKey<Item> MUSHROOM_REPAIR = TagKey.create(Registries.ITEM, CrazyAlloyRevival.id("mushroom_repair_materials"));
         public static final TagKey<Item> TOURMALINE_REPAIR = TagKey.create(Registries.ITEM, CrazyAlloyRevival.id("tourmaline_repair_materials"));
         public static final TagKey<Item> CLOUD_FIBER_REPAIR = TagKey.create(Registries.ITEM, CrazyAlloyRevival.id("cloud_fiber_repair_materials"));

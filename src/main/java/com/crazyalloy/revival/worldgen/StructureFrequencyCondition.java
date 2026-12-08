@@ -41,6 +41,8 @@ public record StructureFrequencyCondition(RevivalConfig.StructureFrequency frequ
             case "coolant_reservoir" -> RevivalConfig.COOLANT_RESERVOIR_FREQUENCY;
             case "buried_section" -> RevivalConfig.BURIED_SECTION_FREQUENCY;
             case "abandoned_company" -> RevivalConfig.ABANDONED_COMPANY_FREQUENCY;
+            case "glass_garden" -> RevivalConfig.GLASS_GARDEN_FREQUENCY;
+            case "aquarium_tower" -> RevivalConfig.AQUARIUM_TOWER_FREQUENCY;
             case "ogre_house" -> RevivalConfig.OGRE_HOUSE_FREQUENCY;
             case "dwarven_base" -> RevivalConfig.DWARVEN_BASE_FREQUENCY;
             default -> RevivalConfig.COOKIE_HUT_FREQUENCY;

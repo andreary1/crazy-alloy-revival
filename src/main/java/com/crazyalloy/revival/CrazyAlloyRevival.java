@@ -34,6 +34,11 @@ public final class CrazyAlloyRevival {
     public CrazyAlloyRevival(IEventBus modBus, ModContainer container) {
         container.registerConfig(ModConfig.Type.COMMON, RevivalConfig.SPEC);
 
+        // 1.0.0 part 2: the Aero Gardens add their entries to the shared registers.
+        com.crazyalloy.revival.aero.AeroSounds.init();
+        com.crazyalloy.revival.aero.AeroBlocks.init();
+        com.crazyalloy.revival.aero.AeroItems.init();
+        com.crazyalloy.revival.aero.AeroEntities.init();
         ModSounds.SOUNDS.register(modBus);
         ModFluids.FLUID_TYPES.register(modBus);
         ModFluids.FLUIDS.register(modBus);

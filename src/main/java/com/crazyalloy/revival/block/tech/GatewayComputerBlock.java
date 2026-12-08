@@ -38,9 +38,9 @@ import net.minecraft.world.phys.BlockHitResult;
  *   <li>Starting the connection: {@code linked}. The picture fills the screens and gains depth, a shimmer surrounds
  *   the terminal.</li>
  * </ol>
- * It stays restored for good. The digital world itself (Aero Gardens) is the next stage of the expansion and is not in
- * this version: once linked, the terminal holds the connection open and reports that the other side does not answer
- * yet.
+ * It stays restored for good. Once linked, a Data Gateway field opens in front of the terminal (two blocks high);
+ * walking into it crosses to the Aero Gardens (1.0.0 part 2, see {@link com.crazyalloy.revival.aero.AeroGardens}).
+ * Pressing a linked terminal re-opens the field if something took its place.
  */
 public class GatewayComputerBlock extends TechFacingBlock {
     public static final MapCodec<GatewayComputerBlock> CODEC = simpleCodec(GatewayComputerBlock::new);
@@ -141,11 +141,13 @@ public class GatewayComputerBlock extends TechFacingBlock {
                 DisplayScreenBlock.setAll(level, pos, SCREEN_H, SCREEN_V, DisplayScreenBlock.Mode.LINK);
                 level.playSound(null, pos, SoundEvents.PORTAL_TRIGGER, SoundSource.BLOCKS, 0.6F, 1.4F);
                 linkEffect(level, pos, state.getValue(FACING));
+                com.crazyalloy.revival.aero.AeroGardens.openField(level, pos, state.getValue(FACING));
                 player.sendSystemMessage(Component.translatable("message.crazyalloy_revival.gateway.linked"));
             }
             case LINKED -> {
                 linkEffect(level, pos, state.getValue(FACING));
-                player.sendSystemMessage(Component.translatable("message.crazyalloy_revival.gateway.waiting"));
+                boolean open = com.crazyalloy.revival.aero.AeroGardens.openField(level, pos, state.getValue(FACING));
+                player.sendSystemMessage(Component.translatable(open ? "message.crazyalloy_revival.gateway.open" : "message.crazyalloy_revival.gateway.blocked"));
             }
         }
         return stage;
