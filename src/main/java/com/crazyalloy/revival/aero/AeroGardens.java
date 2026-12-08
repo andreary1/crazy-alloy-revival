@@ -145,6 +145,7 @@ public final class AeroGardens {
         if (found.isPresent()) {
             return exitSpot(target, found.get());
         }
+        target.getChunk(approx.getX() >> 4, approx.getZ() >> 4);
         int y = target.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, approx.getX(), approx.getZ());
         return new Vec3(approx.getX() + 0.5, Math.max(y, target.getMinY() + 1), approx.getZ() + 0.5);
     }
@@ -207,18 +208,21 @@ public final class AeroGardens {
         return new Vec3(stand.getX() + 0.5, stand.getY(), stand.getZ() + 0.5);
     }
 
-    /** The north-west corner (template origin) of a plaza near {@code near}: the flattest dry spot in a 64-block square. */
+    /** The north-west corner (template origin) of a plaza near {@code near}: the flattest dry spot within 32 blocks. */
     public static BlockPos plazaOrigin(ServerLevel level, BlockPos near) {
         BlockPos best = null;
         int bestScore = Integer.MAX_VALUE;
-        for (int dx = -64; dx <= 64; dx += 16) {
-            for (int dz = -64; dz <= 64; dz += 16) {
+        // Heightmaps of chunks that are not loaded read as the bottom of the world, so every chunk looked at is loaded
+        // (generated if needed) first; the search stays within 32 blocks to keep that short.
+        for (int dx = -32; dx <= 32; dx += 16) {
+            for (int dz = -32; dz <= 32; dz += 16) {
                 int x0 = near.getX() + dx - PLAZA_W / 2, z0 = near.getZ() + dz - PLAZA_D / 2;
                 int[] h = new int[5];
                 int dry = 0;
                 int[][] pts = {{0, 0}, {PLAZA_W - 1, 0}, {0, PLAZA_D - 1}, {PLAZA_W - 1, PLAZA_D - 1}, {PLAZA_W / 2, PLAZA_D / 2}};
                 for (int i = 0; i < 5; i++) {
                     int x = x0 + pts[i][0], z = z0 + pts[i][1];
+                    level.getChunk(x >> 4, z >> 4);
                     h[i] = level.getHeight(Heightmap.Types.OCEAN_FLOOR, x, z);
                     if (level.getHeight(Heightmap.Types.WORLD_SURFACE, x, z) == h[i]) {
                         dry++;
@@ -248,9 +252,11 @@ public final class AeroGardens {
         // The landmarks in view: an Aquarium Tower to the north and a suspended current to its west.
         BlockPos towerNear = centre.north(LANDMARK_DISTANCE);
         int tx = towerNear.getX() - 9, tz = towerNear.getZ() - 9;
+        level.getChunk(towerNear.getX() >> 4, towerNear.getZ() >> 4);
         int ty = level.getHeight(Heightmap.Types.OCEAN_FLOOR, towerNear.getX(), towerNear.getZ());
         placeTemplate(level, CrazyAlloyRevival.id("aquarium_tower_restorable"), new BlockPos(tx, ty - 1, tz), 19, 19, 40);
         BlockPos wayStart = centre.offset(-16, 0, -6);
+        level.getChunk(wayStart.getX() >> 4, wayStart.getZ() >> 4);
         int wy = level.getHeight(Heightmap.Types.OCEAN_FLOOR, wayStart.getX(), wayStart.getZ());
         SuspendedWaterwayFeature.build(level, new BlockPos(wayStart.getX(), wy, wayStart.getZ()), Direction.NORTH, 22, 12, random);
         // The digital assistant waits by the terminal; two dolphins play in the pond.
