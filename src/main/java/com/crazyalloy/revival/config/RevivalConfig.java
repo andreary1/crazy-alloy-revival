@@ -123,6 +123,27 @@ public final class RevivalConfig {
     public static final ModConfigSpec.BooleanValue SCRAP_COMPACTOR_COLLECTS;
     public static final ModConfigSpec.DoubleValue BATTERY_DISCHARGE_DAMAGE;
     public static final ModConfigSpec.BooleanValue COOLANT_CHILL;
+    // 1.0.0 part 6: the Corrupted Sector.
+    public static final ModConfigSpec.BooleanValue CORRUPTED_DISTANT_FLASHES;
+    public static final ModConfigSpec.BooleanValue CORRUPTED_FEATURES;
+    public static final ModConfigSpec.EnumValue<StructureFrequency> FRAGMENTED_ARCHIVE_FREQUENCY;
+    public static final ModConfigSpec.EnumValue<StructureFrequency> QUARANTINE_SPIRE_FREQUENCY;
+    public static final ModConfigSpec.EnumValue<StructureFrequency> CORRUPTED_RUIN_FREQUENCY;
+    public static final ModConfigSpec.IntValue FAULT_CYCLE_TICKS;
+    public static final ModConfigSpec.IntValue VIRUS_MAX_INFECTIONS;
+    public static final ModConfigSpec.IntValue GLITCH_BLINK_COOLDOWN;
+    public static final ModConfigSpec.IntValue GLITCH_BLINK_RANGE;
+    public static final ModConfigSpec.IntValue DUPLICATOR_MAX_COPIES;
+    public static final ModConfigSpec.DoubleValue HUNGRY_ARCHIVE_BOLT_DAMAGE;
+    public static final ModConfigSpec.IntValue HUNGRY_ARCHIVE_MAX_BOLTS;
+    public static final ModConfigSpec.BooleanValue QUARANTINE_SENTINELS;
+    public static final ModConfigSpec.DoubleValue SENTINEL_BOLT_DAMAGE;
+    public static final ModConfigSpec.IntValue SENTINEL_BARRIER_TICKS;
+    public static final ModConfigSpec.DoubleValue ADMINISTRATOR_HEALTH;
+    public static final ModConfigSpec.DoubleValue ADMINISTRATOR_SWEEP_DAMAGE;
+    public static final ModConfigSpec.IntValue ADMINISTRATOR_MAX_SENTINELS;
+    public static final ModConfigSpec.DoubleValue PARASITIC_VIRUS_SPAWN_CHANCE;
+    public static final ModConfigSpec.DoubleValue GLITCH_SPAWN_CHANCE;
     // 1.0.0 part 2: the Aero Gardens.
     public static final ModConfigSpec.BooleanValue AERO_GARDENS_ENABLED;
     public static final ModConfigSpec.BooleanValue AERO_WATERWAYS;
@@ -642,6 +663,82 @@ public final class RevivalConfig {
                 .defineInRange("bubbleGelCooldown", 6000, 20, 240000);
         b.pop();
 
+        b.comment("The Corrupted Sector (1.0.0 part 6): the damaged second biome of the digital dimension.")
+                .translation("crazyalloy_revival.configuration.corruptedSector").push("corruptedSector");
+        CORRUPTED_DISTANT_FLASHES = b
+                .comment("Distant flashes (harmless, visual-only lightning far from players) light up the Corrupted Sector now and then.")
+                .translation("crazyalloy_revival.configuration.corruptedDistantFlashes")
+                .define("corruptedDistantFlashes", true);
+        CORRUPTED_FEATURES = b
+                .comment("Corruption features (floating fragments, repeated trees, grid patches, broken currents) generate in the Corrupted Sector.")
+                .translation("crazyalloy_revival.configuration.corruptedFeatures").worldRestart()
+                .define("corruptedFeatures", true);
+        FRAGMENTED_ARCHIVE_FREQUENCY = b
+                .comment("How often Fragmented Archives (a record to restore, Duplicators and Hungry Archives) appear in the Corrupted Sector.")
+                .translation("crazyalloy_revival.configuration.fragmentedArchiveFrequency").worldRestart()
+                .defineEnum("fragmentedArchiveFrequency", StructureFrequency.NORMAL);
+        QUARANTINE_SPIRE_FREQUENCY = b
+                .comment("How often Quarantine Spires (three stations, the tower and the Administrator) appear in the Corrupted Sector.")
+                .translation("crazyalloy_revival.configuration.quarantineSpireFrequency").worldRestart()
+                .defineEnum("quarantineSpireFrequency", StructureFrequency.NORMAL);
+        CORRUPTED_RUIN_FREQUENCY = b
+                .comment("How often damaged Aero buildings (corrupted towers and gardens with a Restoration Station) appear in the Corrupted Sector.")
+                .translation("crazyalloy_revival.configuration.corruptedRuinFrequency").worldRestart()
+                .defineEnum("corruptedRuinFrequency", StructureFrequency.NORMAL);
+        FAULT_CYCLE_TICKS = b
+                .comment("Length in ticks of a Fault Platform cycle: solid 60 %, fading (still solid) 20 %, off 20 %.")
+                .translation("crazyalloy_revival.configuration.faultCycleTicks")
+                .defineInRange("faultCycleTicks", 120, 40, 1200);
+        VIRUS_MAX_INFECTIONS = b
+                .comment("Most creatures a Parasitic Virus may have infected at the same time within 48 blocks.")
+                .translation("crazyalloy_revival.configuration.virusMaxInfections")
+                .defineInRange("virusMaxInfections", 2, 0, 16);
+        GLITCH_BLINK_COOLDOWN = b
+                .comment("Ticks between two Glitch shifts (halved while it carries a virus).")
+                .translation("crazyalloy_revival.configuration.glitchBlinkCooldown")
+                .defineInRange("glitchBlinkCooldown", 120, 40, 1200);
+        GLITCH_BLINK_RANGE = b
+                .comment("Farthest a Glitch shifts in one go, in blocks.")
+                .translation("crazyalloy_revival.configuration.glitchBlinkRange")
+                .defineInRange("glitchBlinkRange", 6, 2, 12);
+        DUPLICATOR_MAX_COPIES = b
+                .comment("Most copies a Duplicator keeps at once (copies never copy themselves).")
+                .translation("crazyalloy_revival.configuration.duplicatorMaxCopies")
+                .defineInRange("duplicatorMaxCopies", 3, 0, 8);
+        HUNGRY_ARCHIVE_BOLT_DAMAGE = b
+                .comment("Damage of each bolt a Hungry Archive sends back (fixed, whatever was absorbed).")
+                .translation("crazyalloy_revival.configuration.hungryArchiveBoltDamage")
+                .defineInRange("hungryArchiveBoltDamage", 4.0, 0.0, 40.0);
+        HUNGRY_ARCHIVE_MAX_BOLTS = b
+                .comment("Most bolts a Hungry Archive sends back in one discharge.")
+                .translation("crazyalloy_revival.configuration.hungryArchiveMaxBolts")
+                .defineInRange("hungryArchiveMaxBolts", 4, 1, 12);
+        QUARANTINE_SENTINELS = b
+                .comment("Corrupted Restoration Stations call a Quarantine Sentinel to guard them. If false, only sentinels placed by structures exist.")
+                .translation("crazyalloy_revival.configuration.quarantineSentinels")
+                .define("quarantineSentinels", true);
+        SENTINEL_BOLT_DAMAGE = b
+                .comment("Damage of a Quarantine Sentinel's shot.")
+                .translation("crazyalloy_revival.configuration.sentinelBoltDamage")
+                .defineInRange("sentinelBoltDamage", 5.0, 0.0, 40.0);
+        SENTINEL_BARRIER_TICKS = b
+                .comment("How long a Quarantine Sentinel's barrier lasts, in ticks.")
+                .translation("crazyalloy_revival.configuration.sentinelBarrierTicks")
+                .defineInRange("sentinelBarrierTicks", 100, 20, 600);
+        ADMINISTRATOR_HEALTH = b
+                .comment("Health of the Administrator.")
+                .translation("crazyalloy_revival.configuration.administratorHealth")
+                .defineInRange("administratorHealth", 300.0, 20.0, 2048.0);
+        ADMINISTRATOR_SWEEP_DAMAGE = b
+                .comment("Damage of the Administrator's line sweep.")
+                .translation("crazyalloy_revival.configuration.administratorSweepDamage")
+                .defineInRange("administratorSweepDamage", 10.0, 0.0, 60.0);
+        ADMINISTRATOR_MAX_SENTINELS = b
+                .comment("Most sentinels the Administrator keeps summoned at once.")
+                .translation("crazyalloy_revival.configuration.administratorMaxSentinels")
+                .defineInRange("administratorMaxSentinels", 3, 0, 8);
+        b.pop();
+
         b.comment("Alloy Armor (Alloy Table): each complete section of a worn piece gives 1 point of its material; points add up over",
                         "the worn pieces and each material turns its points into an effect below. The numbers are revival proposals.")
                 .translation("crazyalloy_revival.configuration.alloyArmor").push("alloyArmor");
@@ -774,6 +871,14 @@ public final class RevivalConfig {
                 .comment("Chance that a natural Bubble Glider spawn attempt in the Aero Gardens is allowed.")
                 .translation("crazyalloy_revival.configuration.bubbleGliderSpawnChance")
                 .defineInRange("bubbleGliderSpawnChance", 1.0, 0.0, 1.0);
+        PARASITIC_VIRUS_SPAWN_CHANCE = b
+                .comment("Chance that a natural Parasitic Virus spawn attempt in the Corrupted Sector is allowed.")
+                .translation("crazyalloy_revival.configuration.parasiticVirusSpawnChance")
+                .defineInRange("parasiticVirusSpawnChance", 1.0, 0.0, 1.0);
+        GLITCH_SPAWN_CHANCE = b
+                .comment("Chance that a natural Glitch spawn attempt in the Corrupted Sector is allowed.")
+                .translation("crazyalloy_revival.configuration.glitchSpawnChance")
+                .defineInRange("glitchSpawnChance", 1.0, 0.0, 1.0);
         b.pop();
 
         b.comment("Difficulty of Crazy Alloy creatures, applied when they spawn.").translation("crazyalloy_revival.configuration.difficulty").push("difficulty");

@@ -46,6 +46,8 @@ public final class ModCreativeTabs {
                 ModItems.TECH_TAB_ORDER.forEach(item -> output.accept(item.get()));
                 // 1.0.0 part 2: the Aero Gardens.
                 com.crazyalloy.revival.aero.AeroItems.TAB_ORDER.forEach(item -> output.accept(item.get()));
+                // 1.0.0 part 6: the Corrupted Sector.
+                com.crazyalloy.revival.corrupt.CorruptItems.TAB_ORDER.forEach(item -> output.accept(item.get()));
             })
             .build());
 

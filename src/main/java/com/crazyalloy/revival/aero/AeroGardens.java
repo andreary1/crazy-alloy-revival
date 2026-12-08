@@ -201,7 +201,8 @@ public final class AeroGardens {
     // ============================================================ the Arrival Plaza
     /** Finds open dry ground near {@code near}, builds the Arrival Plaza and its landmarks there; returns the arrival spot. */
     public static Vec3 buildArrival(ServerLevel level, BlockPos near) {
-        BlockPos origin = plazaOrigin(level, near);
+        // The plaza is always a calm, readable place: it moves out of the Corrupted Sector if needed.
+        BlockPos origin = plazaOrigin(level, com.crazyalloy.revival.corrupt.CorruptedSector.nearestCalm(level, near));
         placePlaza(level, origin);
         BlockPos stand = origin.offset(PLAZA_ARRIVAL);
         CrazyAlloyRevival.LOGGER.debug("Arrival Plaza built at {}", origin);

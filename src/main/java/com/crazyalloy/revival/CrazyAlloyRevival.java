@@ -39,6 +39,13 @@ public final class CrazyAlloyRevival {
         com.crazyalloy.revival.aero.AeroBlocks.init();
         com.crazyalloy.revival.aero.AeroItems.init();
         com.crazyalloy.revival.aero.AeroEntities.init();
+        // 1.0.0 part 6: the Corrupted Sector.
+        com.crazyalloy.revival.corrupt.CorruptSounds.init();
+        com.crazyalloy.revival.corrupt.CorruptBlocks.init();
+        com.crazyalloy.revival.corrupt.CorruptBlockEntities.init();
+        com.crazyalloy.revival.corrupt.CorruptItems.init();
+        com.crazyalloy.revival.corrupt.CorruptEntities.init();
+        com.crazyalloy.revival.corrupt.CorruptFeatures.init();
         ModSounds.SOUNDS.register(modBus);
         ModFluids.FLUID_TYPES.register(modBus);
         ModFluids.FLUIDS.register(modBus);

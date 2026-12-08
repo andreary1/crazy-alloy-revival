@@ -119,6 +119,12 @@ public final class CrazyAlloyRevivalClient {
         event.registerLayerDefinition(ModModelLayers.AERO_FISH, com.crazyalloy.revival.aero.client.AeroFishModel::createBodyLayer);
         event.registerLayerDefinition(ModModelLayers.BUBBLE_GLIDER, com.crazyalloy.revival.aero.client.BubbleGliderModel::createBodyLayer);
         event.registerLayerDefinition(ModModelLayers.AERO_ASSISTANT, com.crazyalloy.revival.aero.client.AeroAssistantModel::createBodyLayer);
+        event.registerLayerDefinition(ModModelLayers.PARASITIC_VIRUS, com.crazyalloy.revival.corrupt.client.ParasiticVirusModel::createBodyLayer);
+        event.registerLayerDefinition(ModModelLayers.GLITCH, com.crazyalloy.revival.corrupt.client.GlitchModel::createBodyLayer);
+        event.registerLayerDefinition(ModModelLayers.DUPLICATOR, com.crazyalloy.revival.corrupt.client.DuplicatorModel::createBodyLayer);
+        event.registerLayerDefinition(ModModelLayers.HUNGRY_ARCHIVE, com.crazyalloy.revival.corrupt.client.HungryArchiveModel::createBodyLayer);
+        event.registerLayerDefinition(ModModelLayers.QUARANTINE_SENTINEL, com.crazyalloy.revival.corrupt.client.QuarantineSentinelModel::createBodyLayer);
+        event.registerLayerDefinition(ModModelLayers.ADMINISTRATOR, com.crazyalloy.revival.corrupt.client.AdministratorModel::createBodyLayer);
     }
 
     @SubscribeEvent
@@ -288,6 +294,51 @@ public final class CrazyAlloyRevivalClient {
         event.registerEntityRenderer(ModEntities.GINGERBREAD_SHELL.get(), ThrownItemRenderer::new);
         event.registerEntityRenderer(ModEntities.COTTON_CANDY_HOOK.get(), ThrownItemRenderer::new);
         registerAero(event);
+        registerCorrupted(event);
+    }
+
+    /** 1.0.0 part 6 Corrupted Sector creatures, the boss and the bolts. */
+    private static void registerCorrupted(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerEntityRenderer(com.crazyalloy.revival.corrupt.CorruptEntities.PARASITIC_VIRUS.get(), c -> {
+            var renderer = new RevivalMobRenderer<>(c,
+                    new com.crazyalloy.revival.corrupt.client.ParasiticVirusModel(c.bakeLayer(ModModelLayers.PARASITIC_VIRUS)), 0.25F, "parasitic_virus", 1.0F);
+            renderer.addLayer(new com.crazyalloy.revival.client.renderer.PhaseLightsLayer<>(renderer, "parasitic_virus", 1, "on", "stunned"));
+            return renderer;
+        });
+        event.registerEntityRenderer(com.crazyalloy.revival.corrupt.CorruptEntities.GLITCH.get(), c -> {
+            var renderer = new com.crazyalloy.revival.corrupt.client.SteadyMobRenderer<>(c,
+                    new com.crazyalloy.revival.corrupt.client.GlitchModel(c.bakeLayer(ModModelLayers.GLITCH)), 0.35F, "glitch", 1.1F);
+            renderer.addLayer(new com.crazyalloy.revival.client.renderer.PhaseLightsLayer<>(renderer, "glitch", 1, "normal", "charge", "strike", "stable"));
+            return renderer;
+        });
+        event.registerEntityRenderer(com.crazyalloy.revival.corrupt.CorruptEntities.GLITCH_ECHO.get(), com.crazyalloy.revival.corrupt.client.GlitchEchoRenderer::new);
+        event.registerEntityRenderer(com.crazyalloy.revival.corrupt.CorruptEntities.DUPLICATOR.get(), c -> {
+            var renderer = new RevivalMobRenderer<>(c,
+                    new com.crazyalloy.revival.corrupt.client.DuplicatorModel(c.bakeLayer(ModModelLayers.DUPLICATOR)), 0.45F,
+                    new String[] {"duplicator", "duplicator_copy"}, 1.0F);
+            renderer.addLayer(new com.crazyalloy.revival.client.renderer.PhaseLightsLayer<>(renderer, "duplicator", -1, "original", "copy"));
+            return renderer;
+        });
+        event.registerEntityRenderer(com.crazyalloy.revival.corrupt.CorruptEntities.HUNGRY_ARCHIVE.get(), c -> {
+            var renderer = new RevivalMobRenderer<>(c,
+                    new com.crazyalloy.revival.corrupt.client.HungryArchiveModel(c.bakeLayer(ModModelLayers.HUNGRY_ARCHIVE)), 0.6F, "hungry_archive", 1.4F);
+            renderer.addLayer(new com.crazyalloy.revival.client.renderer.PhaseLightsLayer<>(renderer, "hungry_archive", 2, "idle", "open", "charge", "exposed"));
+            return renderer;
+        });
+        event.registerEntityRenderer(com.crazyalloy.revival.corrupt.CorruptEntities.QUARANTINE_SENTINEL.get(), c -> {
+            var renderer = new RevivalMobRenderer<>(c,
+                    new com.crazyalloy.revival.corrupt.client.QuarantineSentinelModel(c.bakeLayer(ModModelLayers.QUARANTINE_SENTINEL)), 0.6F, "quarantine_sentinel", 1.25F);
+            renderer.addLayer(new com.crazyalloy.revival.client.renderer.PhaseLightsLayer<>(renderer, "quarantine_sentinel", 1, "amber", "amber", "red", "cyan"));
+            return renderer;
+        });
+        event.registerEntityRenderer(com.crazyalloy.revival.corrupt.CorruptEntities.ADMINISTRATOR.get(), c -> {
+            var renderer = new com.crazyalloy.revival.corrupt.client.SteadyMobRenderer<>(c,
+                    new com.crazyalloy.revival.corrupt.client.AdministratorModel(c.bakeLayer(ModModelLayers.ADMINISTRATOR)), 1.2F, "administrator", 2.0F);
+            renderer.addLayer(new com.crazyalloy.revival.client.renderer.PhaseLightsLayer<>(renderer, "administrator", 4,
+                    "idle", "sweep", "reorganize", "summon", "combo", "off"));
+            return renderer;
+        });
+        event.registerEntityRenderer(com.crazyalloy.revival.corrupt.CorruptEntities.DATA_BOLT.get(), c -> new ThrownItemRenderer<>(c, 1.0F, true));
     }
 
     /** 1.0.0 Aero Gardens creatures and the transit bubble. */

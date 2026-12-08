@@ -109,6 +109,12 @@ public final class CommonEvents {
         event.put(com.crazyalloy.revival.aero.AeroEntities.AERO_FISH.get(), com.crazyalloy.revival.aero.AeroFish.createAttributes().build());
         event.put(com.crazyalloy.revival.aero.AeroEntities.BUBBLE_GLIDER.get(), com.crazyalloy.revival.aero.BubbleGlider.createAttributes().build());
         event.put(com.crazyalloy.revival.aero.AeroEntities.AERO_ASSISTANT.get(), com.crazyalloy.revival.aero.AeroAssistant.createAttributes().build());
+        event.put(com.crazyalloy.revival.corrupt.CorruptEntities.PARASITIC_VIRUS.get(), com.crazyalloy.revival.corrupt.ParasiticVirus.createAttributes().build());
+        event.put(com.crazyalloy.revival.corrupt.CorruptEntities.GLITCH.get(), com.crazyalloy.revival.corrupt.Glitch.createAttributes().build());
+        event.put(com.crazyalloy.revival.corrupt.CorruptEntities.DUPLICATOR.get(), com.crazyalloy.revival.corrupt.Duplicator.createAttributes().build());
+        event.put(com.crazyalloy.revival.corrupt.CorruptEntities.HUNGRY_ARCHIVE.get(), com.crazyalloy.revival.corrupt.HungryArchive.createAttributes().build());
+        event.put(com.crazyalloy.revival.corrupt.CorruptEntities.QUARANTINE_SENTINEL.get(), com.crazyalloy.revival.corrupt.QuarantineSentinel.createAttributes().build());
+        event.put(com.crazyalloy.revival.corrupt.CorruptEntities.ADMINISTRATOR.get(), com.crazyalloy.revival.corrupt.Administrator.createAttributes().build());
     }
 
     @SubscribeEvent
@@ -165,6 +171,12 @@ public final class CommonEvents {
                 com.crazyalloy.revival.aero.AeroFish::checkSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
         event.register(com.crazyalloy.revival.aero.AeroEntities.BUBBLE_GLIDER.get(), SpawnPlacementTypes.NO_RESTRICTIONS, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 com.crazyalloy.revival.aero.BubbleGlider::checkSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+        // Corrupted Sector (1.0.0 part 6).
+        ground(event, com.crazyalloy.revival.corrupt.CorruptEntities.PARASITIC_VIRUS.get(), com.crazyalloy.revival.corrupt.ParasiticVirus::checkSpawnRules);
+        ground(event, com.crazyalloy.revival.corrupt.CorruptEntities.GLITCH.get(), com.crazyalloy.revival.corrupt.Glitch::checkSpawnRules);
+        ground(event, com.crazyalloy.revival.corrupt.CorruptEntities.DUPLICATOR.get(), com.crazyalloy.revival.corrupt.Duplicator::checkSpawnRules);
+        ground(event, com.crazyalloy.revival.corrupt.CorruptEntities.HUNGRY_ARCHIVE.get(), com.crazyalloy.revival.corrupt.HungryArchive::checkSpawnRules);
+        ground(event, com.crazyalloy.revival.corrupt.CorruptEntities.QUARANTINE_SENTINEL.get(), com.crazyalloy.revival.corrupt.QuarantineSentinel::checkSpawnRules);
         event.register(ModEntities.JELLY_SHARK.get(), SpawnPlacementTypes.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 JellyShark::checkSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
     }
@@ -242,6 +254,9 @@ public final class CommonEvents {
 
     @SubscribeEvent
     static void onPlayerTick(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post event) {
+        if (event.getEntity() instanceof net.minecraft.server.level.ServerPlayer sp && sp.tickCount % 20 == 0) {
+            com.crazyalloy.revival.corrupt.CorruptedSector.tickPlayer(sp);
+        }
         if (event.getEntity() instanceof net.minecraft.server.level.ServerPlayer player
                 && player.level().dimension() == com.crazyalloy.revival.worldgen.ModWorldgen.CLOUD_DIMENSION
                 && player.getY() < player.level().getMinY() - 16 && RevivalConfig.CLOUD_FALL_RETURN.get() && !player.isSpectator()) {

@@ -58,6 +58,12 @@ public final class ModModelLayers {
     public static final ModelLayerLocation AERO_FISH = layer("aero_fish");
     public static final ModelLayerLocation BUBBLE_GLIDER = layer("bubble_glider");
     public static final ModelLayerLocation AERO_ASSISTANT = layer("aero_assistant");
+    public static final ModelLayerLocation PARASITIC_VIRUS = layer("parasitic_virus");
+    public static final ModelLayerLocation GLITCH = layer("glitch");
+    public static final ModelLayerLocation DUPLICATOR = layer("duplicator");
+    public static final ModelLayerLocation HUNGRY_ARCHIVE = layer("hungry_archive");
+    public static final ModelLayerLocation QUARANTINE_SENTINEL = layer("quarantine_sentinel");
+    public static final ModelLayerLocation ADMINISTRATOR = layer("administrator");
 
     private static ModelLayerLocation layer(String name) {
         return new ModelLayerLocation(CrazyAlloyRevival.id(name), "main");
