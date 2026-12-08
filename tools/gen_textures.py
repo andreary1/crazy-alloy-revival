@@ -495,4 +495,6 @@ if __name__ == "__main__":
     gen_textures_v12.main()
     import gen_textures_alloy_armor  # tools/gen_textures_alloy_armor.py: 1.0.0 Alloy Armor section masks and worn index maps
     gen_textures_alloy_armor.generate()
+    import gen_textures_aero  # tools/gen_textures_aero.py: 1.0.0 Aero Gardens (tiles, glass, plants, currents, pads, creatures)
+    gen_textures_aero.main()
     print("textures generated")

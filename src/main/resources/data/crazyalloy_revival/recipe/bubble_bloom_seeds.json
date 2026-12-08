@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "crazyalloy_revival:bubble_bloom"
+  ],
+  "result": {
+    "id": "crazyalloy_revival:bubble_bloom_seeds",
+    "count": 1
+  }
+}

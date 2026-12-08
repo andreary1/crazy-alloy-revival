@@ -1,0 +1,123 @@
+{
+  "attributes": {
+    "minecraft:visual/sky_color": "#2f86f2",
+    "minecraft:visual/fog_color": "#bfeaff",
+    "minecraft:visual/water_fog_color": "#4fd2f0",
+    "minecraft:visual/cloud_color": "#ffffffff",
+    "minecraft:audio/background_music": {
+      "default": {
+        "max_delay": 24000,
+        "min_delay": 12000,
+        "sound": "minecraft:music.overworld.lush_caves"
+      }
+    },
+    "minecraft:visual/ambient_particles": [
+      {
+        "particle": {
+          "type": "minecraft:dust",
+          "color": 13170431,
+          "scale": 0.7
+        },
+        "probability": 0.0025
+      },
+      {
+        "particle": {
+          "type": "minecraft:bubble_pop"
+        },
+        "probability": 0.0006
+      }
+    ],
+    "minecraft:audio/ambient_sounds": {
+      "additions": {
+        "sound": "crazyalloy_revival:ambient.aero_gardens.additions",
+        "tick_chance": 0.006
+      }
+    }
+  },
+  "carvers": [],
+  "downfall": 0.6,
+  "effects": {
+    "foliage_color": "#3fd67a",
+    "grass_color": "#5ee868",
+    "water_color": "#33d6ff",
+    "dry_foliage_color": "#a8d870"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [
+      "crazyalloy_revival:suspended_waterways"
+    ],
+    [],
+    [
+      "minecraft:ore_dirt",
+      "minecraft:ore_gravel",
+      "minecraft:ore_granite_upper",
+      "minecraft:ore_granite_lower",
+      "minecraft:ore_diorite_upper",
+      "minecraft:ore_diorite_lower",
+      "minecraft:ore_andesite_upper",
+      "minecraft:ore_andesite_lower",
+      "minecraft:ore_tuff",
+      "minecraft:ore_coal_upper",
+      "minecraft:ore_coal_lower",
+      "minecraft:ore_iron_upper",
+      "minecraft:ore_iron_middle",
+      "minecraft:ore_iron_small",
+      "minecraft:ore_gold",
+      "minecraft:ore_gold_lower",
+      "minecraft:ore_redstone",
+      "minecraft:ore_redstone_lower",
+      "minecraft:ore_lapis",
+      "minecraft:ore_lapis_buried",
+      "minecraft:ore_copper",
+      "minecraft:disk_sand",
+      "minecraft:disk_clay",
+      "minecraft:disk_gravel"
+    ],
+    [],
+    [],
+    [
+      "crazyalloy_revival:aero_trees",
+      "crazyalloy_revival:aero_flowers",
+      "crazyalloy_revival:aero_grass",
+      "crazyalloy_revival:broadleaf"
+    ],
+    []
+  ],
+  "has_precipitation": false,
+  "creature_spawn_probability": 0.12,
+  "spawn_costs": {},
+  "spawners": {
+    "ambient": [],
+    "axolotls": [],
+    "misc": [],
+    "monster": [],
+    "underground_water_creature": [],
+    "water_ambient": [],
+    "water_creature": [],
+    "creature": [
+      {
+        "type": "crazyalloy_revival:aero_fish",
+        "weight": 12,
+        "minCount": 4,
+        "maxCount": 7
+      },
+      {
+        "type": "crazyalloy_revival:bubble_glider",
+        "weight": 6,
+        "minCount": 1,
+        "maxCount": 2
+      },
+      {
+        "type": "crazyalloy_revival:aero_dolphin",
+        "weight": 4,
+        "minCount": 1,
+        "maxCount": 2
+      }
+    ]
+  },
+  "temperature": 0.8
+}

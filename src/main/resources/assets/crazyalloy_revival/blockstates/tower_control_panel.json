@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,online=true": {
+      "model": "crazyalloy_revival:block/tower_control_panel_online"
+    },
+    "facing=east,online=true": {
+      "model": "crazyalloy_revival:block/tower_control_panel_online",
+      "y": 90
+    },
+    "facing=south,online=true": {
+      "model": "crazyalloy_revival:block/tower_control_panel_online",
+      "y": 180
+    },
+    "facing=west,online=true": {
+      "model": "crazyalloy_revival:block/tower_control_panel_online",
+      "y": 270
+    },
+    "facing=north,online=false": {
+      "model": "crazyalloy_revival:block/tower_control_panel_offline"
+    },
+    "facing=east,online=false": {
+      "model": "crazyalloy_revival:block/tower_control_panel_offline",
+      "y": 90
+    },
+    "facing=south,online=false": {
+      "model": "crazyalloy_revival:block/tower_control_panel_offline",
+      "y": 180
+    },
+    "facing=west,online=false": {
+      "model": "crazyalloy_revival:block/tower_control_panel_offline",
+      "y": 270
+    }
+  }
+}

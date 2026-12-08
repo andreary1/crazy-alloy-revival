@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "crazyalloy_revival:structure_frequency",
+      "frequency": "normal",
+      "structure": "glass_garden"
+    }
+  ],
+  "structures": [
+    {
+      "structure": "crazyalloy_revival:glass_garden",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 12,
+    "separation": 5,
+    "salt": 381724550
+  }
+}

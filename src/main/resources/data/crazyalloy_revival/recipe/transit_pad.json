@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": "crazyalloy_revival:bubble_gel",
+    "T": "crazyalloy_revival:aero_tile",
+    "P": "minecraft:ender_pearl"
+  },
+  "pattern": [
+    "BBB",
+    "TPT"
+  ],
+  "result": {
+    "id": "crazyalloy_revival:transit_pad",
+    "count": 2
+  }
+}

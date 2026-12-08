@@ -1,0 +1,24 @@
+{
+  "display": {
+    "icon": {
+      "id": "crazyalloy_revival:suspended_current",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancements.crazyalloy_revival.ride_the_current.title"
+    },
+    "description": {
+      "translate": "advancements.crazyalloy_revival.ride_the_current.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "crazyalloy_revival:aero_dolphin_bond"
+}

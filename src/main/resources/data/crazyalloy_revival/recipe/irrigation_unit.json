@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "M": "crazyalloy_revival:aero_metal",
+    "G": "crazyalloy_revival:aero_glass",
+    "C": "crazyalloy_revival:circuit_board"
+  },
+  "pattern": [
+    "MGM",
+    "MCM",
+    "MMM"
+  ],
+  "result": {
+    "id": "crazyalloy_revival:irrigation_unit",
+    "count": 1
+  }
+}

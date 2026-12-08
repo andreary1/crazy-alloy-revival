@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "crazyalloy_revival:onion_crop"
+    "crazyalloy_revival:onion_crop",
+    "crazyalloy_revival:bubble_bloom_crop"
   ]
 }

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "mode=up": {
+      "model": "crazyalloy_revival:block/transit_pad_up"
+    },
+    "mode=down": {
+      "model": "crazyalloy_revival:block/transit_pad_down"
+    }
+  }
+}

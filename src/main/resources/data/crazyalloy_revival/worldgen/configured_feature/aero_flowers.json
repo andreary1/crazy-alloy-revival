@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:simple_block",
+  "config": {
+    "to_place": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "crazyalloy_revival:pale_bloom"
+          },
+          "weight": 4
+        },
+        {
+          "data": {
+            "Name": "minecraft:azure_bluet"
+          },
+          "weight": 1
+        },
+        {
+          "data": {
+            "Name": "minecraft:cornflower"
+          },
+          "weight": 1
+        }
+      ]
+    }
+  }
+}

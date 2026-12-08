@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "G": "crazyalloy_revival:aero_glass",
+    "B": "crazyalloy_revival:bubble_gel"
+  },
+  "pattern": [
+    " G ",
+    "GBG",
+    " G "
+  ],
+  "result": {
+    "id": "crazyalloy_revival:bubble_lamp",
+    "count": 2
+  }
+}

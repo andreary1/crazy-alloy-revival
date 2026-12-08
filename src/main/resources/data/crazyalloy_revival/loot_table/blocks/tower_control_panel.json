@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "crazyalloy_revival:blocks/tower_control_panel",
+  "pools": [
+    {
+      "rolls": 1.0,
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "crazyalloy_revival:tower_control_panel"
+        }
+      ]
+    }
+  ]
+}

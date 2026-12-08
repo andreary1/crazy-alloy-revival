@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "open=false": {
+      "model": "crazyalloy_revival:block/aero_barrier_closed"
+    },
+    "open=true": {
+      "model": "crazyalloy_revival:block/aero_barrier_open"
+    }
+  }
+}

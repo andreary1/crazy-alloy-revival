@@ -396,7 +396,7 @@ public final class ClassicsGameTests {
         BlockPos[] spots = new BlockPos[names.length];
         AABB[] boxes = new AABB[names.length];
         for (int i = 0; i < names.length; i++) {
-            spots[i] = helper.absolutePos(new BlockPos(i * 48, 160, -260));
+            spots[i] = helper.absolutePos(new BlockPos(i * 48, 240, -260));
             RevivalGameTests.placeTemplate(helper, names[i], spots[i]);
         }
         helper.runAfterDelay(40, () -> {

@@ -18,6 +18,8 @@
     "crazyalloy_revival:compacted_scrap",
     "crazyalloy_revival:battery_module",
     "crazyalloy_revival:component_processor",
-    "crazyalloy_revival:power_junction"
+    "crazyalloy_revival:power_junction",
+    "crazyalloy_revival:aero_metal",
+    "crazyalloy_revival:tower_control_panel"
   ]
 }

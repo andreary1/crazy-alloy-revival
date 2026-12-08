@@ -60,6 +60,13 @@
     "crazyalloy_revival:gateway_computer",
     "crazyalloy_revival:service_exit",
     "crazyalloy_revival:company_logo",
-    "crazyalloy_revival:gnome_statue"
+    "crazyalloy_revival:gnome_statue",
+    "crazyalloy_revival:aero_tile",
+    "crazyalloy_revival:aero_tile_inlay",
+    "crazyalloy_revival:aero_metal",
+    "crazyalloy_revival:aero_lamp",
+    "crazyalloy_revival:transit_pad",
+    "crazyalloy_revival:irrigation_unit",
+    "crazyalloy_revival:tower_control_panel"
   ]
 }

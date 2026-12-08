@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "T": "crazyalloy_revival:aero_tile",
+    "I": "minecraft:iron_ingot"
+  },
+  "pattern": [
+    " T ",
+    "TIT",
+    " T "
+  ],
+  "result": {
+    "id": "crazyalloy_revival:aero_metal",
+    "count": 4
+  }
+}

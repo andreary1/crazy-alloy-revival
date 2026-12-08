@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable_with_bottom",
+  "textures": {
+    "front": "crazyalloy_revival:block/tower_control_panel_offline",
+    "side": "crazyalloy_revival:block/aero_metal",
+    "top": "crazyalloy_revival:block/aero_tile",
+    "bottom": "crazyalloy_revival:block/aero_tile"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "display": {
+    "icon": {
+      "id": "crazyalloy_revival:aero_tile_inlay",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancements.crazyalloy_revival.enter_aero_gardens.title"
+    },
+    "description": {
+      "translate": "advancements.crazyalloy_revival.enter_aero_gardens.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "enter": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "crazyalloy_revival:aero_gardens"
+      }
+    }
+  },
+  "parent": "crazyalloy_revival:gateway_restored"
+}

@@ -1,0 +1,11 @@
+{
+  "type": "crazyalloy_revival:aero_gardens",
+  "generator": {
+    "type": "minecraft:noise",
+    "settings": "crazyalloy_revival:aero_gardens",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "crazyalloy_revival:aero_gardens"
+    }
+  }
+}

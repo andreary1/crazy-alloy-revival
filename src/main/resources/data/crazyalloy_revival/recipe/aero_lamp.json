@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "T": "crazyalloy_revival:aero_tile",
+    "G": "minecraft:glowstone"
+  },
+  "pattern": [
+    " T ",
+    "TGT",
+    " T "
+  ],
+  "result": {
+    "id": "crazyalloy_revival:aero_lamp",
+    "count": 2
+  }
+}

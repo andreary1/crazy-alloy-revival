@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "crazyalloy_revival:aero_log"
+  ],
+  "result": {
+    "id": "minecraft:birch_planks",
+    "count": 4
+  }
+}

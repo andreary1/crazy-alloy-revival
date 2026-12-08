@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable_with_bottom",
+  "textures": {
+    "front": "crazyalloy_revival:block/return_terminal",
+    "side": "crazyalloy_revival:block/return_terminal_side",
+    "top": "crazyalloy_revival:block/aero_tile",
+    "bottom": "crazyalloy_revival:block/aero_tile"
+  }
+}

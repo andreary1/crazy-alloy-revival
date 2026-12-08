@@ -1,0 +1,27 @@
+{
+  "display": {
+    "icon": {
+      "id": "crazyalloy_revival:tower_control_panel",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancements.crazyalloy_revival.tower_restored.title"
+    },
+    "description": {
+      "translate": "advancements.crazyalloy_revival.tower_restored.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "crazyalloy_revival:enter_aero_gardens",
+  "rewards": {
+    "experience": 80
+  }
+}

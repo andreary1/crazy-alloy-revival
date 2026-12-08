@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "condition=working": {
+      "model": "crazyalloy_revival:block/irrigation_unit_working"
+    },
+    "condition=dry": {
+      "model": "crazyalloy_revival:block/irrigation_unit_dry"
+    },
+    "condition=missing_part": {
+      "model": "crazyalloy_revival:block/irrigation_unit_missing_part"
+    }
+  }
+}

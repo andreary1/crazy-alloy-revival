@@ -3323,5 +3323,222 @@
         "volume": 1.0
       }
     ]
+  },
+  "entity.aero_dolphin.ambient": {
+    "subtitle": "subtitles.crazyalloy_revival.aero_dolphin.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity.dolphin.ambient",
+        "type": "event",
+        "pitch": 1.15,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:entity.dolphin.ambient_water",
+        "type": "event",
+        "pitch": 1.15,
+        "volume": 1.0
+      }
+    ]
+  },
+  "entity.aero_dolphin.hurt": {
+    "subtitle": "subtitles.crazyalloy_revival.aero_dolphin.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.dolphin.hurt",
+        "type": "event",
+        "pitch": 1.1,
+        "volume": 1.0
+      }
+    ]
+  },
+  "entity.aero_dolphin.death": {
+    "subtitle": "subtitles.crazyalloy_revival.aero_dolphin.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.dolphin.death",
+        "type": "event",
+        "pitch": 1.1,
+        "volume": 1.0
+      }
+    ]
+  },
+  "entity.aero_dolphin.play": {
+    "subtitle": "subtitles.crazyalloy_revival.aero_dolphin.play",
+    "sounds": [
+      {
+        "name": "minecraft:entity.dolphin.play",
+        "type": "event",
+        "pitch": 1.2,
+        "volume": 1.0
+      }
+    ]
+  },
+  "entity.aero_dolphin.tired": {
+    "subtitle": "subtitles.crazyalloy_revival.aero_dolphin.tired",
+    "sounds": [
+      {
+        "name": "minecraft:entity.dolphin.splash",
+        "type": "event",
+        "pitch": 0.8,
+        "volume": 0.6
+      }
+    ]
+  },
+  "entity.aero_fish.ambient": {
+    "subtitle": "subtitles.crazyalloy_revival.aero_fish.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity.tropical_fish.flop",
+        "type": "event",
+        "pitch": 1.6,
+        "volume": 0.25
+      }
+    ]
+  },
+  "entity.aero_fish.hurt": {
+    "subtitle": "subtitles.crazyalloy_revival.aero_fish.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.tropical_fish.hurt",
+        "type": "event",
+        "pitch": 1.3,
+        "volume": 1.0
+      }
+    ]
+  },
+  "entity.aero_fish.death": {
+    "subtitle": "subtitles.crazyalloy_revival.aero_fish.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.tropical_fish.death",
+        "type": "event",
+        "pitch": 1.3,
+        "volume": 1.0
+      }
+    ]
+  },
+  "entity.bubble_glider.ambient": {
+    "subtitle": "subtitles.crazyalloy_revival.bubble_glider.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:block.bubble_column.upwards_ambient",
+        "type": "event",
+        "pitch": 1.3,
+        "volume": 0.4
+      }
+    ]
+  },
+  "entity.bubble_glider.hurt": {
+    "subtitle": "subtitles.crazyalloy_revival.bubble_glider.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.squid.hurt",
+        "type": "event",
+        "pitch": 1.5,
+        "volume": 1.0
+      }
+    ]
+  },
+  "entity.bubble_glider.death": {
+    "subtitle": "subtitles.crazyalloy_revival.bubble_glider.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.squid.death",
+        "type": "event",
+        "pitch": 1.5,
+        "volume": 1.0
+      }
+    ]
+  },
+  "entity.bubble_glider.gel": {
+    "subtitle": "subtitles.crazyalloy_revival.bubble_glider.gel",
+    "sounds": [
+      {
+        "name": "minecraft:item.bottle.fill",
+        "type": "event",
+        "pitch": 1.3,
+        "volume": 1.0
+      }
+    ]
+  },
+  "entity.aero_assistant.ambient": {
+    "subtitle": "subtitles.crazyalloy_revival.aero_assistant.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:block.note_block.chime",
+        "type": "event",
+        "pitch": 1.4,
+        "volume": 0.5
+      }
+    ]
+  },
+  "entity.aero_assistant.hurt": {
+    "subtitle": "subtitles.crazyalloy_revival.aero_assistant.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:block.note_block.bit",
+        "type": "event",
+        "pitch": 0.8,
+        "volume": 1.0
+      }
+    ]
+  },
+  "entity.aero_assistant.death": {
+    "subtitle": "subtitles.crazyalloy_revival.aero_assistant.death",
+    "sounds": [
+      {
+        "name": "minecraft:block.beacon.deactivate",
+        "type": "event",
+        "pitch": 1.5,
+        "volume": 1.0
+      }
+    ]
+  },
+  "entity.transit_bubble.pop": {
+    "subtitle": "subtitles.crazyalloy_revival.transit_bubble.pop",
+    "sounds": [
+      {
+        "name": "minecraft:block.bubble_column.bubble_pop",
+        "type": "event",
+        "pitch": 0.8,
+        "volume": 1.0
+      }
+    ]
+  },
+  "ambient.aero_gardens.additions": {
+    "subtitle": "subtitles.crazyalloy_revival.aero_gardens.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:block.amethyst_block.chime",
+        "type": "event",
+        "pitch": 1.1,
+        "volume": 0.35
+      },
+      {
+        "name": "minecraft:block.note_block.chime",
+        "type": "event",
+        "pitch": 1.1,
+        "volume": 0.35
+      },
+      {
+        "name": "minecraft:block.bubble_column.upwards_ambient",
+        "type": "event",
+        "pitch": 1.1,
+        "volume": 0.35
+      },
+      {
+        "name": "minecraft:entity.dolphin.ambient",
+        "type": "event",
+        "pitch": 1.1,
+        "volume": 0.35
+      },
+      {
+        "name": "minecraft:block.water.ambient",
+        "type": "event",
+        "pitch": 1.1,
+        "volume": 0.35
+      }
+    ]
   }
 }

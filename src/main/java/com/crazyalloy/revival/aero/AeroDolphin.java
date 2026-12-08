@@ -106,6 +106,7 @@ public class AeroDolphin extends PathfinderMob implements AnimatedMob {
                 .add(Attributes.MAX_HEALTH, 20.0)
                 .add(Attributes.MOVEMENT_SPEED, 1.0)
                 .add(Attributes.FLYING_SPEED, 0.5)
+                .add(Attributes.TEMPT_RANGE, 10.0)
                 .add(Attributes.FOLLOW_RANGE, 24.0);
     }
 

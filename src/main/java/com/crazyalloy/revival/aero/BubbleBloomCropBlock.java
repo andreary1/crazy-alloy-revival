@@ -47,6 +47,13 @@ public class BubbleBloomCropBlock extends CropBlock {
         return 3;
     }
 
+    /** Only needs its farmland: the glass gardens' irrigation, not the light level, decides whether it grows. */
+    @Override
+    protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
+        BlockPos below = pos.below();
+        return this.mayPlaceOn(level.getBlockState(below), level, below);
+    }
+
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(AGE);

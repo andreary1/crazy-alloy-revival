@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "crazyalloy_revival:block/return_terminal"
+    },
+    "facing=east": {
+      "model": "crazyalloy_revival:block/return_terminal",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "crazyalloy_revival:block/return_terminal",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "crazyalloy_revival:block/return_terminal",
+      "y": 270
+    }
+  }
+}

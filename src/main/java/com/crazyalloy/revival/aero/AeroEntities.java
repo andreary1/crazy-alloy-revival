@@ -21,5 +21,5 @@ public final class AeroEntities {
     public static final DeferredHolder<EntityType<?>, EntityType<AeroAssistant>> AERO_ASSISTANT = ModEntities.ENTITIES.registerEntityType(
             "aero_assistant", AeroAssistant::new, MobCategory.MISC, b -> b.sized(0.6F, 0.8F).eyeHeight(0.5F).clientTrackingRange(8));
     public static final DeferredHolder<EntityType<?>, EntityType<TransitBubble>> TRANSIT_BUBBLE = ModEntities.ENTITIES.registerEntityType(
-            "transit_bubble", TransitBubble::new, MobCategory.MISC, b -> b.sized(1.4F, 2.2F).noSave().clientTrackingRange(8).updateInterval(1));
+            "transit_bubble", TransitBubble::new, MobCategory.MISC, b -> b.sized(1.4F, 2.2F).clientTrackingRange(8).updateInterval(1));
 }

@@ -607,6 +607,9 @@ def gen_lang():
     import lang_alloy_armor  # tools/lang_alloy_armor.py: 1.0.0 Alloy Armor (pieces, materials, sections, effects, table guide)
     EN = EN | lang_alloy_armor.EN
     PT = PT | lang_alloy_armor.PT
+    import lang_aero  # tools/lang_aero.py: 1.0.0 Aero Gardens (dimension, creatures, systems, structures)
+    EN = EN | lang_aero.EN
+    PT = PT | lang_aero.PT
     for code, data in [("en_us", EN), ("pt_br", PT)]:
         missing = set(EN) - set(data)
         if missing:
@@ -653,5 +656,7 @@ if __name__ == "__main__":
     gen_stage12.generate()
     import gen_alloy_armor  # tools/gen_alloy_armor.py: 1.0.0 Alloy Armor (sectioned Alloy Table recipes, composite item models)
     gen_alloy_armor.generate()
+    import gen_aero  # tools/gen_aero.py: 1.0.0 Aero Gardens (digital dimension, creatures, currents, transit pads, glass gardens, towers)
+    gen_aero.generate()
     gen_lang()
     print("resources generated")

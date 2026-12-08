@@ -42,6 +42,9 @@ public class TransitPadBlock extends Block {
     /** Ticks after an arrival during which pads ignore the traveller (so they can step off). */
     public static final int COOLDOWN = 60;
     public static final String COOLDOWN_KEY = CrazyAlloyRevival.MOD_ID + ":transit_cooldown";
+    /** The pad a traveller just landed on: it does not launch them again until they have stepped off it. */
+    public static final String LANDED_KEY = CrazyAlloyRevival.MOD_ID + ":transit_landed";
+    public static final String LANDED_SEEN_KEY = CrazyAlloyRevival.MOD_ID + ":transit_landed_seen";
     private static final VoxelShape SHAPE = Block.box(0.0, 0.0, 0.0, 16.0, 4.0, 16.0);
 
     public enum Mode implements StringRepresentable {
@@ -110,7 +113,16 @@ public class TransitPadBlock extends Block {
                 || entity.isShiftKeyDown() || living.isSleeping() || entity.getBbWidth() > 1.5F) {
             return null;
         }
-        long until = entity.getPersistentData().getLongOr(COOLDOWN_KEY, 0L);
+        var data = entity.getPersistentData();
+        if (data.getLongOr(LANDED_KEY, Long.MIN_VALUE) == pos.asLong()) {
+            long seen = data.getLongOr(LANDED_SEEN_KEY, 0L);
+            data.putLong(LANDED_SEEN_KEY, level.getGameTime());
+            if (level.getGameTime() - seen <= 5) {
+                return null; // still standing on the pad it arrived on
+            }
+            data.remove(LANDED_KEY);
+        }
+        long until = data.getLongOr(COOLDOWN_KEY, 0L);
         if (level.getGameTime() < until) {
             return null;
         }

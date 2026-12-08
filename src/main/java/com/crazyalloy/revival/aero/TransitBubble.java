@@ -119,6 +119,10 @@ public class TransitBubble extends Entity {
         rider.setDeltaMovement(Vec3.ZERO);
         rider.resetFallDistance();
         rider.getPersistentData().putLong(TransitPadBlock.COOLDOWN_KEY, level.getGameTime() + TransitPadBlock.COOLDOWN);
+        if (this.targetPad != null) {
+            rider.getPersistentData().putLong(TransitPadBlock.LANDED_KEY, this.targetPad.asLong());
+            rider.getPersistentData().putLong(TransitPadBlock.LANDED_SEEN_KEY, level.getGameTime());
+        }
         this.pop(level);
     }
 

@@ -115,6 +115,10 @@ public final class CrazyAlloyRevivalClient {
         event.registerLayerDefinition(ModModelLayers.SCRAP_COMPACTOR, com.crazyalloy.revival.client.model.ScrapCompactorModel::createBodyLayer);
         event.registerLayerDefinition(ModModelLayers.OGRE, com.crazyalloy.revival.client.model.OgreModel::createBodyLayer);
         event.registerLayerDefinition(ModModelLayers.GINGERBREAD_MINION, GingerbreadModel::createWarriorLayer);
+        event.registerLayerDefinition(ModModelLayers.AERO_DOLPHIN, com.crazyalloy.revival.aero.client.AeroDolphinModel::createBodyLayer);
+        event.registerLayerDefinition(ModModelLayers.AERO_FISH, com.crazyalloy.revival.aero.client.AeroFishModel::createBodyLayer);
+        event.registerLayerDefinition(ModModelLayers.BUBBLE_GLIDER, com.crazyalloy.revival.aero.client.BubbleGliderModel::createBodyLayer);
+        event.registerLayerDefinition(ModModelLayers.AERO_ASSISTANT, com.crazyalloy.revival.aero.client.AeroAssistantModel::createBodyLayer);
     }
 
     @SubscribeEvent
@@ -283,6 +287,25 @@ public final class CrazyAlloyRevivalClient {
                 new GingerbreadModel(c.bakeLayer(ModModelLayers.GINGERBREAD_MINION), GingerbreadModel.Kind.WARRIOR), 0.3F, "gingerbread_minion", 0.7F));
         event.registerEntityRenderer(ModEntities.GINGERBREAD_SHELL.get(), ThrownItemRenderer::new);
         event.registerEntityRenderer(ModEntities.COTTON_CANDY_HOOK.get(), ThrownItemRenderer::new);
+        registerAero(event);
+    }
+
+    /** 1.0.0 Aero Gardens creatures and the transit bubble. */
+    private static void registerAero(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerEntityRenderer(com.crazyalloy.revival.aero.AeroEntities.AERO_DOLPHIN.get(), c -> new RevivalMobRenderer<>(c,
+                new com.crazyalloy.revival.aero.client.AeroDolphinModel(c.bakeLayer(ModModelLayers.AERO_DOLPHIN)), 0.6F, "aero_dolphin", 1.0F));
+        event.registerEntityRenderer(com.crazyalloy.revival.aero.AeroEntities.AERO_FISH.get(), c -> new RevivalMobRenderer<>(c,
+                new com.crazyalloy.revival.aero.client.AeroFishModel(c.bakeLayer(ModModelLayers.AERO_FISH)), 0.15F,
+                new String[] {"aero_fish_yellow", "aero_fish_blue", "aero_fish_orange", "aero_fish_white"}, 1.0F));
+        event.registerEntityRenderer(com.crazyalloy.revival.aero.AeroEntities.BUBBLE_GLIDER.get(), c -> {
+            var renderer = new RevivalMobRenderer<>(c,
+                    new com.crazyalloy.revival.aero.client.BubbleGliderModel(c.bakeLayer(ModModelLayers.BUBBLE_GLIDER)), 0.3F, "bubble_glider", 1.0F);
+            renderer.addLayer(new com.crazyalloy.revival.client.renderer.LightsLayer<>(renderer, "bubble_glider"));
+            return renderer;
+        });
+        event.registerEntityRenderer(com.crazyalloy.revival.aero.AeroEntities.AERO_ASSISTANT.get(), c -> RevivalMobRenderer.withGlowingEyes(new RevivalMobRenderer<>(c,
+                new com.crazyalloy.revival.aero.client.AeroAssistantModel(c.bakeLayer(ModModelLayers.AERO_ASSISTANT)), 0.3F, "aero_assistant", 1.0F), "aero_assistant"));
+        event.registerEntityRenderer(com.crazyalloy.revival.aero.AeroEntities.TRANSIT_BUBBLE.get(), com.crazyalloy.revival.aero.client.TransitBubbleRenderer::new);
     }
 
     @SubscribeEvent

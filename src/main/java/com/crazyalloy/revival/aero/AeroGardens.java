@@ -55,11 +55,11 @@ public final class AeroGardens {
     public static final int SEARCH_RADIUS = 96;
     private static final String RETURN_KEY = CrazyAlloyRevival.MOD_ID + ":aero_return";
 
-    /** Template of the Arrival Plaza (see tools/gen_aero_structures.py): 25 x 10 x 33, front (the open field) to the north. */
+    /** Template of the Arrival Plaza (see tools/gen_aero_structures.py): 25 x 13 x 33, front (the open field) to the north. */
     public static final net.minecraft.resources.Identifier PLAZA = CrazyAlloyRevival.id("arrival_plaza");
     public static final int PLAZA_W = 25, PLAZA_D = 33;
-    /** Where the traveller stands on arrival, in template coordinates (template y 1 is the ground level). */
-    public static final BlockPos PLAZA_ARRIVAL = new BlockPos(12, 2, 27);
+    /** Where the traveller stands on arrival, in template coordinates (template y 2 is the ground level). */
+    public static final BlockPos PLAZA_ARRIVAL = new BlockPos(12, 3, 27);
     /** The landmark tower stands this far north of the plaza's middle. */
     public static final int LANDMARK_DISTANCE = 46;
 
@@ -236,8 +236,9 @@ public final class AeroGardens {
                 }
             }
         }
-        // Template y 1 is the ground level: the origin is one block below the ground in the middle.
-        return best.below(1);
+        // Template y 2 is the ground level (the plaza floor replaces the top of the ground; the pond is two deep below
+        // it): the origin is three blocks below the first free block in the middle.
+        return best.below(3);
     }
 
     public static void placePlaza(ServerLevel level, BlockPos origin) {
@@ -253,9 +254,9 @@ public final class AeroGardens {
         int wy = level.getHeight(Heightmap.Types.OCEAN_FLOOR, wayStart.getX(), wayStart.getZ());
         SuspendedWaterwayFeature.build(level, new BlockPos(wayStart.getX(), wy, wayStart.getZ()), Direction.NORTH, 22, 12, random);
         // The digital assistant waits by the terminal; two dolphins play in the pond.
-        spawn(level, AeroEntities.AERO_ASSISTANT.get(), origin.offset(14, 3, 24));
+        spawn(level, AeroEntities.AERO_ASSISTANT.get(), origin.offset(14, 4, 27));
         for (int i = 0; i < 2; i++) {
-            spawn(level, AeroEntities.AERO_DOLPHIN.get(), origin.offset(6 + i * 3, 4, 4));
+            spawn(level, AeroEntities.AERO_DOLPHIN.get(), origin.offset(6 + i * 3, 2, 5));
         }
     }
 
