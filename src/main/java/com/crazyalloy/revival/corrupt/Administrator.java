@@ -288,6 +288,16 @@ public class Administrator extends Monster implements AnimatedMob {
         }
     }
 
+    /** Warns a sweep strip through {@code target} (along x if {@code alongX}); {@link #fireSweep} then hits it. */
+    public void warnSweep(Entity target, boolean alongX) {
+        this.strips.add(stripThrough(target, alongX ? 0 : 1));
+    }
+
+    /** Strips warned for the sweep in progress. */
+    public int warnedStrips() {
+        return this.strips.size();
+    }
+
     /** A strip along the x axis (0) or the z axis (1) through the target's position. */
     private double[] stripThrough(Entity target, int axis) {
         return new double[] {axis, axis == 0 ? target.getZ() : target.getX()};
@@ -372,7 +382,8 @@ public class Administrator extends Monster implements AnimatedMob {
         return out;
     }
 
-    private void beginReorganize(ServerLevel level) {
+    /** Shows where the arena platforms go: the solid ones fade, the missing ones glow as outlines. */
+    public void beginReorganize(ServerLevel level) {
         this.reorganizing = true;
         for (BlockPos p : arenaPlatforms(level)) {
             BlockState s = level.getBlockState(p);

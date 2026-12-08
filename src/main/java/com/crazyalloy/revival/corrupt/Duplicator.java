@@ -221,6 +221,10 @@ public class Duplicator extends Monster implements AnimatedMob, VariantMob {
 
     /** Projects one copy beside itself; returns it (null if there was no room). */
     public @Nullable Duplicator project(ServerLevel level) {
+        // Copies never copy, and an original never exceeds its limit.
+        if (this.isCopy() || this.copies(level).size() >= RevivalConfig.DUPLICATOR_MAX_COPIES.get()) {
+            return null;
+        }
         Duplicator copy = CorruptEntities.DUPLICATOR.get().create(level, EntitySpawnReason.MOB_SUMMONED);
         if (copy == null) {
             return null;
