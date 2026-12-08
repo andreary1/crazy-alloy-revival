@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "state=solid": {
+      "model": "crazyalloy_revival:block/fault_platform_solid"
+    },
+    "state=fading": {
+      "model": "crazyalloy_revival:block/fault_platform_fading"
+    },
+    "state=off": {
+      "model": "crazyalloy_revival:block/fault_platform_off"
+    },
+    "state=incoming": {
+      "model": "crazyalloy_revival:block/fault_platform_incoming"
+    }
+  }
+}

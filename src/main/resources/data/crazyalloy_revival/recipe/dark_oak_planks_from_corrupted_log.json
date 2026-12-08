@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "crazyalloy_revival:corrupted_log"
+  ],
+  "result": {
+    "id": "minecraft:dark_oak_planks",
+    "count": 4
+  }
+}

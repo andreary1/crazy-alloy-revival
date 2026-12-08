@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "hue=0": {
+      "model": "crazyalloy_revival:block/flicker_bloom_0"
+    },
+    "hue=1": {
+      "model": "crazyalloy_revival:block/flicker_bloom_1"
+    },
+    "hue=2": {
+      "model": "crazyalloy_revival:block/flicker_bloom_2"
+    }
+  }
+}

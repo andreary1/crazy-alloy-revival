@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "T": "crazyalloy_revival:corrupted_tile",
+    "D": "minecraft:black_dye"
+  },
+  "pattern": [
+    "TTT",
+    "TDT",
+    "TTT"
+  ],
+  "result": {
+    "id": "crazyalloy_revival:null_block",
+    "count": 8
+  }
+}

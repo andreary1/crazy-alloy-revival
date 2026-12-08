@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "G": "crazyalloy_revival:aero_glass",
+    "R": "crazyalloy_revival:viral_residue"
+  },
+  "pattern": [
+    "GGG",
+    "GRG",
+    "GGG"
+  ],
+  "result": {
+    "id": "crazyalloy_revival:corrupted_glass",
+    "count": 8
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "M": "crazyalloy_revival:aero_metal",
+    "N": "crazyalloy_revival:nexite_crystal",
+    "C": "crazyalloy_revival:circuit_board"
+  },
+  "pattern": [
+    "MNM",
+    "MCM",
+    "MMM"
+  ],
+  "result": {
+    "id": "crazyalloy_revival:interface_alloy_casing",
+    "count": 1
+  }
+}

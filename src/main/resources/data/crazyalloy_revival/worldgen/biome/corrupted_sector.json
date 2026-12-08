@@ -1,0 +1,140 @@
+{
+  "attributes": {
+    "minecraft:visual/sky_color": "#3a2a6e",
+    "minecraft:visual/fog_color": "#5b3f7a",
+    "minecraft:visual/water_fog_color": "#4a2a6a",
+    "minecraft:visual/cloud_color": "#8a78a8ff",
+    "minecraft:audio/background_music": {
+      "default": {
+        "max_delay": 24000,
+        "min_delay": 12000,
+        "sound": "minecraft:music.overworld.deep_dark"
+      }
+    },
+    "minecraft:visual/ambient_particles": [
+      {
+        "particle": {
+          "type": "minecraft:dust",
+          "color": 14696703,
+          "scale": 0.8
+        },
+        "probability": 0.003
+      },
+      {
+        "particle": {
+          "type": "minecraft:dust",
+          "color": 4251903,
+          "scale": 0.6
+        },
+        "probability": 0.001
+      }
+    ],
+    "minecraft:audio/ambient_sounds": {
+      "additions": {
+        "sound": "crazyalloy_revival:ambient.corrupted_sector.additions",
+        "tick_chance": 0.008
+      }
+    }
+  },
+  "carvers": [],
+  "downfall": 0.4,
+  "effects": {
+    "foliage_color": "#7a2fd6",
+    "grass_color": "#3dff6a",
+    "water_color": "#6a3ad6",
+    "dry_foliage_color": "#5a3a8a"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [
+      "crazyalloy_revival:broken_waterway",
+      "crazyalloy_revival:floating_fragments"
+    ],
+    [],
+    [
+      "minecraft:ore_dirt",
+      "minecraft:ore_gravel",
+      "minecraft:ore_granite_upper",
+      "minecraft:ore_granite_lower",
+      "minecraft:ore_diorite_upper",
+      "minecraft:ore_diorite_lower",
+      "minecraft:ore_andesite_upper",
+      "minecraft:ore_andesite_lower",
+      "minecraft:ore_tuff",
+      "minecraft:ore_coal_upper",
+      "minecraft:ore_coal_lower",
+      "minecraft:ore_iron_upper",
+      "minecraft:ore_iron_middle",
+      "minecraft:ore_iron_small",
+      "minecraft:ore_gold",
+      "minecraft:ore_gold_lower",
+      "minecraft:ore_redstone",
+      "minecraft:ore_redstone_lower",
+      "minecraft:ore_lapis",
+      "minecraft:ore_lapis_buried",
+      "minecraft:ore_copper",
+      "minecraft:disk_sand",
+      "minecraft:disk_clay",
+      "minecraft:disk_gravel"
+    ],
+    [],
+    [],
+    [
+      "crazyalloy_revival:grid_patch",
+      "crazyalloy_revival:echo_trees",
+      "crazyalloy_revival:corrupted_trees",
+      "crazyalloy_revival:flicker_blooms",
+      "crazyalloy_revival:static_grass"
+    ],
+    []
+  ],
+  "has_precipitation": false,
+  "creature_spawn_probability": 0.02,
+  "spawn_costs": {},
+  "spawners": {
+    "ambient": [],
+    "axolotls": [],
+    "misc": [],
+    "underground_water_creature": [],
+    "water_ambient": [],
+    "water_creature": [],
+    "creature": [
+      {
+        "type": "crazyalloy_revival:aero_fish",
+        "weight": 3,
+        "minCount": 2,
+        "maxCount": 3
+      }
+    ],
+    "monster": [
+      {
+        "type": "crazyalloy_revival:parasitic_virus",
+        "weight": 40,
+        "minCount": 1,
+        "maxCount": 2
+      },
+      {
+        "type": "crazyalloy_revival:glitch",
+        "weight": 30,
+        "minCount": 1,
+        "maxCount": 1
+      },
+      {
+        "type": "crazyalloy_revival:duplicator",
+        "weight": 12,
+        "minCount": 1,
+        "maxCount": 1
+      },
+      {
+        "type": "crazyalloy_revival:hungry_archive",
+        "weight": 8,
+        "minCount": 1,
+        "maxCount": 1
+      }
+    ]
+  },
+  "temperature": 0.8
+}

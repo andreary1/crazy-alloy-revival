@@ -67,6 +67,16 @@
     "crazyalloy_revival:aero_lamp",
     "crazyalloy_revival:transit_pad",
     "crazyalloy_revival:irrigation_unit",
-    "crazyalloy_revival:tower_control_panel"
+    "crazyalloy_revival:tower_control_panel",
+    "crazyalloy_revival:fault_grid",
+    "crazyalloy_revival:null_block",
+    "crazyalloy_revival:corrupted_tile",
+    "crazyalloy_revival:corrupted_inlay",
+    "crazyalloy_revival:fault_stabilizer",
+    "crazyalloy_revival:restoration_station",
+    "crazyalloy_revival:quarantine_gate",
+    "crazyalloy_revival:archive_panel",
+    "crazyalloy_revival:spire_relay",
+    "crazyalloy_revival:admin_console"
   ]
 }

@@ -1,0 +1,49 @@
+{
+  "variants": {
+    "facing=north,status=ready": {
+      "model": "crazyalloy_revival:block/admin_console_ready"
+    },
+    "facing=east,status=ready": {
+      "model": "crazyalloy_revival:block/admin_console_ready",
+      "y": 90
+    },
+    "facing=south,status=ready": {
+      "model": "crazyalloy_revival:block/admin_console_ready",
+      "y": 180
+    },
+    "facing=west,status=ready": {
+      "model": "crazyalloy_revival:block/admin_console_ready",
+      "y": 270
+    },
+    "facing=north,status=active": {
+      "model": "crazyalloy_revival:block/admin_console_active"
+    },
+    "facing=east,status=active": {
+      "model": "crazyalloy_revival:block/admin_console_active",
+      "y": 90
+    },
+    "facing=south,status=active": {
+      "model": "crazyalloy_revival:block/admin_console_active",
+      "y": 180
+    },
+    "facing=west,status=active": {
+      "model": "crazyalloy_revival:block/admin_console_active",
+      "y": 270
+    },
+    "facing=north,status=maintenance": {
+      "model": "crazyalloy_revival:block/admin_console_maintenance"
+    },
+    "facing=east,status=maintenance": {
+      "model": "crazyalloy_revival:block/admin_console_maintenance",
+      "y": 90
+    },
+    "facing=south,status=maintenance": {
+      "model": "crazyalloy_revival:block/admin_console_maintenance",
+      "y": 180
+    },
+    "facing=west,status=maintenance": {
+      "model": "crazyalloy_revival:block/admin_console_maintenance",
+      "y": 270
+    }
+  }
+}

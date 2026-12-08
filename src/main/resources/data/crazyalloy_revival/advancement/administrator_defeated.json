@@ -1,0 +1,27 @@
+{
+  "display": {
+    "icon": {
+      "id": "crazyalloy_revival:administration_module",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancements.crazyalloy_revival.administrator_defeated.title"
+    },
+    "description": {
+      "translate": "advancements.crazyalloy_revival.administrator_defeated.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "crazyalloy_revival:spire_opened",
+  "rewards": {
+    "experience": 250
+  }
+}

@@ -497,4 +497,6 @@ if __name__ == "__main__":
     gen_textures_alloy_armor.generate()
     import gen_textures_aero  # tools/gen_textures_aero.py: 1.0.0 Aero Gardens (tiles, glass, plants, currents, pads, creatures)
     gen_textures_aero.main()
+    import gen_textures_corrupted  # tools/gen_textures_corrupted.py: 1.0.0 Corrupted Sector (ground, systems, enemies, the Administrator)
+    gen_textures_corrupted.main()
     print("textures generated")

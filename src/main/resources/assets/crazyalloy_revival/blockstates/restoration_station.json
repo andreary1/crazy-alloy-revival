@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,restored=false": {
+      "model": "crazyalloy_revival:block/restoration_station_corrupted"
+    },
+    "facing=east,restored=false": {
+      "model": "crazyalloy_revival:block/restoration_station_corrupted",
+      "y": 90
+    },
+    "facing=south,restored=false": {
+      "model": "crazyalloy_revival:block/restoration_station_corrupted",
+      "y": 180
+    },
+    "facing=west,restored=false": {
+      "model": "crazyalloy_revival:block/restoration_station_corrupted",
+      "y": 270
+    },
+    "facing=north,restored=true": {
+      "model": "crazyalloy_revival:block/restoration_station_restored"
+    },
+    "facing=east,restored=true": {
+      "model": "crazyalloy_revival:block/restoration_station_restored",
+      "y": 90
+    },
+    "facing=south,restored=true": {
+      "model": "crazyalloy_revival:block/restoration_station_restored",
+      "y": 180
+    },
+    "facing=west,restored=true": {
+      "model": "crazyalloy_revival:block/restoration_station_restored",
+      "y": 270
+    }
+  }
+}

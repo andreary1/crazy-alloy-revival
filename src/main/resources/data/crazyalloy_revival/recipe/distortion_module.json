@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "crazyalloy_revival:distortion_fragment",
+    "crazyalloy_revival:distortion_fragment",
+    "crazyalloy_revival:stable_core",
+    "crazyalloy_revival:interface_alloy_casing"
+  ],
+  "result": {
+    "id": "crazyalloy_revival:distortion_module",
+    "count": 1
+  }
+}

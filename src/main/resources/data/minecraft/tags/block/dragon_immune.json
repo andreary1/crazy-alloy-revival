@@ -7,6 +7,9 @@
     "crazyalloy_revival:suspended_current",
     "crazyalloy_revival:aero_barrier",
     "crazyalloy_revival:return_terminal",
-    "crazyalloy_revival:data_gateway"
+    "crazyalloy_revival:data_gateway",
+    "crazyalloy_revival:fault_platform",
+    "crazyalloy_revival:quarantine_barrier",
+    "crazyalloy_revival:quarantine_field"
   ]
 }

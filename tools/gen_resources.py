@@ -610,6 +610,9 @@ def gen_lang():
     import lang_aero  # tools/lang_aero.py: 1.0.0 Aero Gardens (dimension, creatures, systems, structures)
     EN = EN | lang_aero.EN
     PT = PT | lang_aero.PT
+    import lang_corrupted  # tools/lang_corrupted.py: 1.0.0 Corrupted Sector (biome, enemies, Administrator, structures)
+    EN = EN | lang_corrupted.EN
+    PT = PT | lang_corrupted.PT
     for code, data in [("en_us", EN), ("pt_br", PT)]:
         missing = set(EN) - set(data)
         if missing:
@@ -658,5 +661,7 @@ if __name__ == "__main__":
     gen_alloy_armor.generate()
     import gen_aero  # tools/gen_aero.py: 1.0.0 Aero Gardens (digital dimension, creatures, currents, transit pads, glass gardens, towers)
     gen_aero.generate()
+    import gen_corrupted  # tools/gen_corrupted.py: 1.0.0 Corrupted Sector (second biome of the digital dimension)
+    gen_corrupted.generate()
     gen_lang()
     print("resources generated")

@@ -22,6 +22,8 @@
     "crazyalloy_revival:scrap_pile",
     "crazyalloy_revival:planter_box",
     "crazyalloy_revival:circuit_scrap",
-    "crazyalloy_revival:cable_scrap"
+    "crazyalloy_revival:cable_scrap",
+    "crazyalloy_revival:corrupted_turf",
+    "crazyalloy_revival:oversaturated_grass"
   ]
 }

@@ -297,7 +297,11 @@ def gen_worldgen():
     high = {"type": "minecraft:y_above", "anchor": {"absolute": SEA_LEVEL + 1}, "surface_depth_multiplier": 0, "add_stone_depth": False}
     bedrock = {"type": "minecraft:vertical_gradient", "random_name": "minecraft:bedrock_floor",
                "true_at_and_below": {"above_bottom": 0}, "false_at_and_above": {"above_bottom": 5}}
+    # The Corrupted Sector (part 6) has its own ground: dark turf with patches of oversaturated grass and grey shores.
+    import gen_corrupted
+    corrupted = {"type": "minecraft:biome", "biome_is": [f"{NS}:{gen_corrupted.BIOME}"]}
     rule = seq(cond(bedrock, block("minecraft:bedrock")),
+               cond(corrupted, gen_corrupted.surface_rule(floor, under, dry, high)),
                cond(floor, seq(cond(dry, seq(cond(high, block("minecraft:grass_block")), block("minecraft:sand"))), block("minecraft:sand"))),
                cond(under, seq(cond(high, block("minecraft:dirt")), block("minecraft:sand"))))
     write(f"{W}/noise_settings/{DIM}.json", {
@@ -309,7 +313,7 @@ def gen_worldgen():
         "noise": {"height": 256, "min_y": 0, "size_horizontal": 1, "size_vertical": 2},
         "noise_router": {"barrier": zero, "continents": zero, "depth": zero, "erosion": zero, "final_density": final,
                          "fluid_level_floodedness": zero, "fluid_level_spread": zero, "lava": zero, "preliminary_surface_level": top,
-                         "ridges": zero, "temperature": zero, "vegetation": zero, "vein_gap": zero, "vein_ridged": zero, "vein_toggle": zero},
+                         "ridges": zero, "temperature": gen_corrupted.corruption_density(), "vegetation": zero, "vein_gap": zero, "vein_ridged": zero, "vein_toggle": zero},
         "ore_veins_enabled": False,
         "sea_level": SEA_LEVEL,
         "spawn_target": [],
@@ -338,7 +342,7 @@ def gen_worldgen():
             # Big clouds, high up.
             "minecraft:visual/cloud_height": 160.0})})
     write(f"{D}/dimension/{DIM}.json", {"type": f"{NS}:{DIM}", "generator": {"type": "minecraft:noise", "settings": f"{NS}:{DIM}",
-        "biome_source": {"type": "minecraft:fixed", "biome": f"{NS}:{DIM}"}}})
+        "biome_source": gen_corrupted.biome_source(DIM)}})
 
     # --- Trees and plants ------------------------------------------------------------------------------------------
     aero_tree = tree({"type": "minecraft:simple_state_provider", "state": state("aero_log", axis="y")}, ns("aero_leaves"), 5, 2, [])

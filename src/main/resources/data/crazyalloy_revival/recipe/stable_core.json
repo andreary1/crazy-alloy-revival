@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": "crazyalloy_revival:bubble_gel",
+    "N": "crazyalloy_revival:nexite_crystal"
+  },
+  "pattern": [
+    " G ",
+    "GNG",
+    " G "
+  ],
+  "result": {
+    "id": "crazyalloy_revival:stable_core",
+    "count": 1
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "variants": {
+    "facing=north,open=true": {
+      "model": "crazyalloy_revival:block/quarantine_gate_open"
+    },
+    "facing=east,open=true": {
+      "model": "crazyalloy_revival:block/quarantine_gate_open",
+      "y": 90
+    },
+    "facing=south,open=true": {
+      "model": "crazyalloy_revival:block/quarantine_gate_open",
+      "y": 180
+    },
+    "facing=west,open=true": {
+      "model": "crazyalloy_revival:block/quarantine_gate_open",
+      "y": 270
+    },
+    "facing=north,open=false,restored=0": {
+      "model": "crazyalloy_revival:block/quarantine_gate_0"
+    },
+    "facing=east,open=false,restored=0": {
+      "model": "crazyalloy_revival:block/quarantine_gate_0",
+      "y": 90
+    },
+    "facing=south,open=false,restored=0": {
+      "model": "crazyalloy_revival:block/quarantine_gate_0",
+      "y": 180
+    },
+    "facing=west,open=false,restored=0": {
+      "model": "crazyalloy_revival:block/quarantine_gate_0",
+      "y": 270
+    },
+    "facing=north,open=false,restored=1": {
+      "model": "crazyalloy_revival:block/quarantine_gate_1"
+    },
+    "facing=east,open=false,restored=1": {
+      "model": "crazyalloy_revival:block/quarantine_gate_1",
+      "y": 90
+    },
+    "facing=south,open=false,restored=1": {
+      "model": "crazyalloy_revival:block/quarantine_gate_1",
+      "y": 180
+    },
+    "facing=west,open=false,restored=1": {
+      "model": "crazyalloy_revival:block/quarantine_gate_1",
+      "y": 270
+    },
+    "facing=north,open=false,restored=2": {
+      "model": "crazyalloy_revival:block/quarantine_gate_2"
+    },
+    "facing=east,open=false,restored=2": {
+      "model": "crazyalloy_revival:block/quarantine_gate_2",
+      "y": 90
+    },
+    "facing=south,open=false,restored=2": {
+      "model": "crazyalloy_revival:block/quarantine_gate_2",
+      "y": 180
+    },
+    "facing=west,open=false,restored=2": {
+      "model": "crazyalloy_revival:block/quarantine_gate_2",
+      "y": 270
+    },
+    "facing=north,open=false,restored=3": {
+      "model": "crazyalloy_revival:block/quarantine_gate_3"
+    },
+    "facing=east,open=false,restored=3": {
+      "model": "crazyalloy_revival:block/quarantine_gate_3",
+      "y": 90
+    },
+    "facing=south,open=false,restored=3": {
+      "model": "crazyalloy_revival:block/quarantine_gate_3",
+      "y": 180
+    },
+    "facing=west,open=false,restored=3": {
+      "model": "crazyalloy_revival:block/quarantine_gate_3",
+      "y": 270
+    }
+  }
+}

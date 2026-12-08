@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "crazyalloy_revival:structure_frequency",
+      "frequency": "rare",
+      "structure": "quarantine_spire"
+    }
+  ],
+  "structures": [
+    {
+      "structure": "crazyalloy_revival:quarantine_spire",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 56,
+    "separation": 22,
+    "salt": 774102863
+  }
+}

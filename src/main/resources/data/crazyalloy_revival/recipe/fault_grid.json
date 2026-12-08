@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "T": "crazyalloy_revival:corrupted_tile"
+  },
+  "pattern": [
+    "TT",
+    "TT"
+  ],
+  "result": {
+    "id": "crazyalloy_revival:fault_grid",
+    "count": 4
+  }
+}

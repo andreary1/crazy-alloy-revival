@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable_with_bottom",
+  "textures": {
+    "front": "crazyalloy_revival:block/admin_console_active",
+    "side": "crazyalloy_revival:block/corrupted_machine_side",
+    "top": "crazyalloy_revival:block/corrupted_tile",
+    "bottom": "crazyalloy_revival:block/corrupted_tile"
+  }
+}

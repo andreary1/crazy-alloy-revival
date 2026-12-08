@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "hue=0": {
+      "model": "crazyalloy_revival:block/corrupted_inlay_0"
+    },
+    "hue=1": {
+      "model": "crazyalloy_revival:block/corrupted_inlay_1"
+    },
+    "hue=2": {
+      "model": "crazyalloy_revival:block/corrupted_inlay_2"
+    }
+  }
+}

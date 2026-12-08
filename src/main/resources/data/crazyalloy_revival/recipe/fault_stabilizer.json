@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "M": "crazyalloy_revival:aero_metal",
+    "R": "crazyalloy_revival:viral_residue",
+    "D": "crazyalloy_revival:distortion_module"
+  },
+  "pattern": [
+    "MRM",
+    "MDM",
+    "MMM"
+  ],
+  "result": {
+    "id": "crazyalloy_revival:fault_stabilizer",
+    "count": 1
+  }
+}

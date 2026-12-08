@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:simple_block",
+  "config": {
+    "to_place": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "crazyalloy_revival:flicker_bloom",
+            "Properties": {
+              "hue": "0"
+            }
+          },
+          "weight": 1
+        },
+        {
+          "data": {
+            "Name": "crazyalloy_revival:flicker_bloom",
+            "Properties": {
+              "hue": "1"
+            }
+          },
+          "weight": 1
+        },
+        {
+          "data": {
+            "Name": "crazyalloy_revival:flicker_bloom",
+            "Properties": {
+              "hue": "2"
+            }
+          },
+          "weight": 1
+        }
+      ]
+    }
+  }
+}
