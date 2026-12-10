@@ -125,6 +125,8 @@ public final class CrazyAlloyRevivalClient {
         event.registerLayerDefinition(ModModelLayers.HUNGRY_ARCHIVE, com.crazyalloy.revival.corrupt.client.HungryArchiveModel::createBodyLayer);
         event.registerLayerDefinition(ModModelLayers.QUARANTINE_SENTINEL, com.crazyalloy.revival.corrupt.client.QuarantineSentinelModel::createBodyLayer);
         event.registerLayerDefinition(ModModelLayers.ADMINISTRATOR, com.crazyalloy.revival.corrupt.client.AdministratorModel::createBodyLayer);
+        event.registerLayerDefinition(ModModelLayers.CLOUD_KING, com.crazyalloy.revival.client.model.CloudKingModel::createBodyLayer);
+        event.registerLayerDefinition(ModModelLayers.ROYAL_GIANT, com.crazyalloy.revival.client.model.RoyalGiantModel::createBodyLayer);
     }
 
     @SubscribeEvent
@@ -339,6 +341,16 @@ public final class CrazyAlloyRevivalClient {
             return renderer;
         });
         event.registerEntityRenderer(com.crazyalloy.revival.corrupt.CorruptEntities.DATA_BOLT.get(), c -> new ThrownItemRenderer<>(c, 1.0F, true));
+        registerRoyal(event);
+    }
+
+    /** 1.0.0 part 7: the Cloud King (worn cape in the final phase), the Royal Giant and the King's cloud mass. */
+    private static void registerRoyal(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerEntityRenderer(com.crazyalloy.revival.royal.RoyalEntities.CLOUD_KING.get(), c -> new com.crazyalloy.revival.royal.client.CloudKingRenderer(c,
+                new com.crazyalloy.revival.client.model.CloudKingModel(c.bakeLayer(ModModelLayers.CLOUD_KING))));
+        event.registerEntityRenderer(com.crazyalloy.revival.royal.RoyalEntities.ROYAL_GIANT.get(), c -> new RevivalMobRenderer<>(c,
+                new com.crazyalloy.revival.client.model.RoyalGiantModel(c.bakeLayer(ModModelLayers.ROYAL_GIANT)), 0.6F, "royal_giant", 2.4F));
+        event.registerEntityRenderer(com.crazyalloy.revival.royal.RoyalEntities.CLOUD_MASS.get(), c -> new ThrownItemRenderer<>(c, 3.0F, true));
     }
 
     /** 1.0.0 Aero Gardens creatures and the transit bubble. */

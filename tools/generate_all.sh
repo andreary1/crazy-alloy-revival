@@ -15,5 +15,7 @@ python3 tools/gen_stage10_structures.py
 python3 tools/gen_stage10c_structures.py
 python3 tools/gen_stage11_structures.py
 python3 tools/gen_stage11b_structures.py
+python3 tools/gen_stage12_structures.py
 python3 tools/gen_aero_structures.py
 python3 tools/gen_corrupted_structures.py
+python3 tools/gen_royal_structures.py

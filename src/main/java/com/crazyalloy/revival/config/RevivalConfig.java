@@ -90,6 +90,17 @@ public final class RevivalConfig {
     public static final ModConfigSpec.BooleanValue CLOUD_FIGHTER_GALE_PUNCH;
     public static final ModConfigSpec.EnumValue<StructureFrequency> CLOUD_ARENA_FREQUENCY;
     public static final ModConfigSpec.EnumValue<StructureFrequency> CHAMPION_ARENA_FREQUENCY;
+    // 1.0.0 part 7: the Cloud King, his castle, the Royal Giants and the Royal Cloud Scepter.
+    public static final ModConfigSpec.EnumValue<StructureFrequency> CLOUD_KING_CASTLE_FREQUENCY;
+    public static final ModConfigSpec.DoubleValue CLOUD_KING_HEALTH;
+    public static final ModConfigSpec.DoubleValue CLOUD_KING_DAMAGE_MULTIPLIER;
+    public static final ModConfigSpec.IntValue CLOUD_KING_WAKE_RADIUS;
+    public static final ModConfigSpec.IntValue CLOUD_KING_MAX_GUARDS;
+    public static final ModConfigSpec.BooleanValue CLOUD_KING_SUMMONS;
+    public static final ModConfigSpec.DoubleValue ROYAL_GIANT_HEALTH;
+    public static final ModConfigSpec.DoubleValue ROYAL_GIANT_DAMAGE;
+    public static final ModConfigSpec.DoubleValue SCEPTER_WAVE_DAMAGE;
+    public static final ModConfigSpec.IntValue SCEPTER_WAVE_COOLDOWN;
     // 0.9.0: the Casino (Overworld tab)
     public static final ModConfigSpec.EnumValue<StructureFrequency> CASINO_FREQUENCY;
     public static final ModConfigSpec.BooleanValue CASINO_MOBS;
@@ -446,6 +457,51 @@ public final class RevivalConfig {
                 .translation("crazyalloy_revival.configuration.championArenaFrequency")
                 .worldRestart()
                 .defineEnum("championArenaFrequency", StructureFrequency.NORMAL);
+
+        b.comment("The Cloud King (1.0.0): his castle, the boss fight, the Royal Giants and the Royal Cloud Scepter. Numbers are revival proposals.")
+                .translation("crazyalloy_revival.configuration.cloudKing").push("cloudKing");
+        CLOUD_KING_CASTLE_FREQUENCY = b
+                .comment("How often the Cloud King's Castle (the main dungeon of the Cloud Dimension) appears. DISABLED removes it from new chunks.")
+                .translation("crazyalloy_revival.configuration.cloudKingCastleFrequency")
+                .worldRestart()
+                .defineEnum("cloudKingCastleFrequency", StructureFrequency.NORMAL);
+        CLOUD_KING_HEALTH = b
+                .comment("Health of the Cloud King.")
+                .translation("crazyalloy_revival.configuration.cloudKingHealth")
+                .defineInRange("cloudKingHealth", 400.0, 20.0, 2048.0);
+        CLOUD_KING_DAMAGE_MULTIPLIER = b
+                .comment("Multiplies the damage of every Cloud King attack (scepter slam 12, stomp 8, cloud mass 6, sweep 10 at 1.0).")
+                .translation("crazyalloy_revival.configuration.cloudKingDamageMultiplier")
+                .defineInRange("cloudKingDamageMultiplier", 1.0, 0.0, 10.0);
+        CLOUD_KING_WAKE_RADIUS = b
+                .comment("How close (in blocks) a player must come in front of the throne before the Cloud King rises.")
+                .translation("crazyalloy_revival.configuration.cloudKingWakeRadius")
+                .defineInRange("cloudKingWakeRadius", 12, 3, 32);
+        CLOUD_KING_SUMMONS = b
+                .comment("Below 60 % health the Cloud King calls Cloud Fighters through the side passages. If false he never calls guards.")
+                .translation("crazyalloy_revival.configuration.cloudKingSummons")
+                .define("cloudKingSummons", true);
+        CLOUD_KING_MAX_GUARDS = b
+                .comment("Most guards called by the Cloud King that may be alive at the same time.")
+                .translation("crazyalloy_revival.configuration.cloudKingMaxGuards")
+                .defineInRange("cloudKingMaxGuards", 2, 0, 6);
+        ROYAL_GIANT_HEALTH = b
+                .comment("Health of a Royal Giant (castle giants).")
+                .translation("crazyalloy_revival.configuration.royalGiantHealth")
+                .defineInRange("royalGiantHealth", 90.0, 10.0, 1024.0);
+        ROYAL_GIANT_DAMAGE = b
+                .comment("Damage of a Royal Giant's spoon blow.")
+                .translation("crazyalloy_revival.configuration.royalGiantDamage")
+                .defineInRange("royalGiantDamage", 11.0, 0.0, 60.0);
+        SCEPTER_WAVE_DAMAGE = b
+                .comment("Damage of the Royal Cloud Scepter's pressure wave.")
+                .translation("crazyalloy_revival.configuration.scepterWaveDamage")
+                .defineInRange("scepterWaveDamage", 6.0, 0.0, 40.0);
+        SCEPTER_WAVE_COOLDOWN = b
+                .comment("Ticks before the Royal Cloud Scepter's pressure wave can be used again (20 ticks = 1 second).")
+                .translation("crazyalloy_revival.configuration.scepterWaveCooldown")
+                .defineInRange("scepterWaveCooldown", 100, 10, 2400);
+        b.pop();
         b.pop();
 
         b.comment("The Casino, a dungeon in deserts and badlands, and its creatures.")

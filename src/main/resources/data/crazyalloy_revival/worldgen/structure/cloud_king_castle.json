@@ -1,0 +1,11 @@
+{
+  "type": "crazyalloy_revival:cloud_arena",
+  "biomes": "#crazyalloy_revival:has_structure/cloud_king_castle",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none",
+  "template": "crazyalloy_revival:cloud_king_castle",
+  "min_y": 100,
+  "max_y": 170,
+  "floor": 10
+}

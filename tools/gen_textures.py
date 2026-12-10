@@ -499,4 +499,6 @@ if __name__ == "__main__":
     gen_textures_aero.main()
     import gen_textures_corrupted  # tools/gen_textures_corrupted.py: 1.0.0 Corrupted Sector (ground, systems, enemies, the Administrator)
     gen_textures_corrupted.main()
+    import gen_textures_royal  # tools/gen_textures_royal.py: 1.0.0 the Cloud King, Royal Giant, scepter, crown and cloud mass
+    gen_textures_royal.main()
     print("textures generated")

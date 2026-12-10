@@ -33,6 +33,7 @@ public record StructureFrequencyCondition(RevivalConfig.StructureFrequency frequ
             case "mushroom_base" -> RevivalConfig.MUSHROOM_BASE_FREQUENCY;
             case "cloud_arena" -> RevivalConfig.CLOUD_ARENA_FREQUENCY;
             case "champion_arena" -> RevivalConfig.CHAMPION_ARENA_FREQUENCY;
+            case "cloud_king_castle" -> RevivalConfig.CLOUD_KING_CASTLE_FREQUENCY;
             case "casino" -> RevivalConfig.CASINO_FREQUENCY;
             case "service_outpost" -> RevivalConfig.SERVICE_OUTPOST_FREQUENCY;
             case "signal_tower" -> RevivalConfig.SIGNAL_TOWER_FREQUENCY;

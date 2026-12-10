@@ -64,6 +64,9 @@ public final class ModModelLayers {
     public static final ModelLayerLocation HUNGRY_ARCHIVE = layer("hungry_archive");
     public static final ModelLayerLocation QUARANTINE_SENTINEL = layer("quarantine_sentinel");
     public static final ModelLayerLocation ADMINISTRATOR = layer("administrator");
+    // 1.0.0 part 7: the Cloud King's court.
+    public static final ModelLayerLocation CLOUD_KING = layer("cloud_king");
+    public static final ModelLayerLocation ROYAL_GIANT = layer("royal_giant");
 
     private static ModelLayerLocation layer(String name) {
         return new ModelLayerLocation(CrazyAlloyRevival.id(name), "main");

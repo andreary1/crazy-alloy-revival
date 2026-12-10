@@ -46,6 +46,10 @@ public final class CrazyAlloyRevival {
         com.crazyalloy.revival.corrupt.CorruptItems.init();
         com.crazyalloy.revival.corrupt.CorruptEntities.init();
         com.crazyalloy.revival.corrupt.CorruptFeatures.init();
+        // 1.0.0 part 7: the Cloud King's court (Cloud Dimension, Enchanted tab).
+        com.crazyalloy.revival.royal.RoyalSounds.init();
+        com.crazyalloy.revival.royal.RoyalItems.init();
+        com.crazyalloy.revival.royal.RoyalEntities.init();
         ModSounds.SOUNDS.register(modBus);
         ModFluids.FLUID_TYPES.register(modBus);
         ModFluids.FLUIDS.register(modBus);

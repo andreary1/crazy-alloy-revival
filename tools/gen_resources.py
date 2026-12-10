@@ -613,6 +613,9 @@ def gen_lang():
     import lang_corrupted  # tools/lang_corrupted.py: 1.0.0 Corrupted Sector (biome, enemies, Administrator, structures)
     EN = EN | lang_corrupted.EN
     PT = PT | lang_corrupted.PT
+    import lang_royal  # tools/lang_royal.py: 1.0.0 the Cloud King's court (King, castle, Royal Giant, scepter)
+    EN = EN | lang_royal.EN
+    PT = PT | lang_royal.PT
     for code, data in [("en_us", EN), ("pt_br", PT)]:
         missing = set(EN) - set(data)
         if missing:
@@ -663,5 +666,7 @@ if __name__ == "__main__":
     gen_aero.generate()
     import gen_corrupted  # tools/gen_corrupted.py: 1.0.0 Corrupted Sector (second biome of the digital dimension)
     gen_corrupted.generate()
+    import gen_royal  # tools/gen_royal.py: 1.0.0 the Cloud King, his castle, the Royal Giant and the Royal Cloud Scepter
+    gen_royal.generate()
     gen_lang()
     print("resources generated")

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "F": "crazyalloy_revival:cloud_fiber",
+    "C": "crazyalloy_revival:condensed_cloud_stone",
+    "G": "minecraft:gold_ingot"
+  },
+  "pattern": [
+    "FCF",
+    " G ",
+    " G "
+  ],
+  "result": {
+    "id": "crazyalloy_revival:royal_cloud_scepter",
+    "count": 1
+  }
+}

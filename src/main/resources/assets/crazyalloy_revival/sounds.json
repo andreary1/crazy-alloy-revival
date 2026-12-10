@@ -3947,5 +3947,239 @@
         "volume": 0.35
       }
     ]
+  },
+  "entity.cloud_king.ambient": {
+    "subtitle": "subtitles.crazyalloy_revival.cloud_king.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity.ravager.ambient",
+        "type": "event",
+        "pitch": 0.5,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:entity.polar_bear.ambient",
+        "type": "event",
+        "pitch": 0.5,
+        "volume": 1.0
+      }
+    ]
+  },
+  "entity.cloud_king.hurt": {
+    "subtitle": "subtitles.crazyalloy_revival.cloud_king.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.ravager.hurt",
+        "type": "event",
+        "pitch": 0.55,
+        "volume": 1.0
+      }
+    ]
+  },
+  "entity.cloud_king.death": {
+    "subtitle": "subtitles.crazyalloy_revival.cloud_king.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.ravager.death",
+        "type": "event",
+        "pitch": 0.5,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:entity.elder_guardian.death",
+        "type": "event",
+        "pitch": 0.5,
+        "volume": 1.0
+      }
+    ]
+  },
+  "entity.cloud_king.rise": {
+    "subtitle": "subtitles.crazyalloy_revival.cloud_king.rise",
+    "sounds": [
+      {
+        "name": "minecraft:entity.ravager.roar",
+        "type": "event",
+        "pitch": 0.45,
+        "volume": 1.4
+      }
+    ]
+  },
+  "entity.cloud_king.windup": {
+    "subtitle": "subtitles.crazyalloy_revival.cloud_king.windup",
+    "sounds": [
+      {
+        "name": "minecraft:entity.warden.attack_impact",
+        "type": "event",
+        "pitch": 0.5,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:item.armor.equip_chain",
+        "type": "event",
+        "pitch": 0.5,
+        "volume": 1.0
+      }
+    ]
+  },
+  "entity.cloud_king.slam": {
+    "subtitle": "subtitles.crazyalloy_revival.cloud_king.slam",
+    "sounds": [
+      {
+        "name": "minecraft:item.mace.smash_ground_heavy",
+        "type": "event",
+        "pitch": 0.6,
+        "volume": 1.4
+      }
+    ]
+  },
+  "entity.cloud_king.stomp": {
+    "subtitle": "subtitles.crazyalloy_revival.cloud_king.stomp",
+    "sounds": [
+      {
+        "name": "minecraft:entity.warden.sonic_charge",
+        "type": "event",
+        "pitch": 0.5,
+        "volume": 1.3
+      },
+      {
+        "name": "minecraft:item.mace.smash_ground",
+        "type": "event",
+        "pitch": 0.5,
+        "volume": 1.3
+      }
+    ]
+  },
+  "entity.cloud_king.throw": {
+    "subtitle": "subtitles.crazyalloy_revival.cloud_king.throw",
+    "sounds": [
+      {
+        "name": "minecraft:entity.breeze.shoot",
+        "type": "event",
+        "pitch": 0.6,
+        "volume": 1.0
+      }
+    ]
+  },
+  "entity.cloud_king.sweep": {
+    "subtitle": "subtitles.crazyalloy_revival.cloud_king.sweep",
+    "sounds": [
+      {
+        "name": "minecraft:entity.player.attack.sweep",
+        "type": "event",
+        "pitch": 0.45,
+        "volume": 1.5
+      }
+    ]
+  },
+  "entity.cloud_king.summon": {
+    "subtitle": "subtitles.crazyalloy_revival.cloud_king.summon",
+    "sounds": [
+      {
+        "name": "minecraft:event.raid.horn",
+        "type": "event",
+        "pitch": 1.2,
+        "volume": 0.8
+      }
+    ]
+  },
+  "entity.cloud_king.pant": {
+    "subtitle": "subtitles.crazyalloy_revival.cloud_king.pant",
+    "sounds": [
+      {
+        "name": "minecraft:entity.ravager.stunned",
+        "type": "event",
+        "pitch": 0.5,
+        "volume": 1.0
+      }
+    ]
+  },
+  "entity.royal_giant.ambient": {
+    "subtitle": "subtitles.crazyalloy_revival.royal_giant.ambient",
+    "sounds": [
+      {
+        "name": "minecraft:entity.ravager.ambient",
+        "type": "event",
+        "pitch": 0.75,
+        "volume": 0.8
+      }
+    ]
+  },
+  "entity.royal_giant.hurt": {
+    "subtitle": "subtitles.crazyalloy_revival.royal_giant.hurt",
+    "sounds": [
+      {
+        "name": "minecraft:entity.ravager.hurt",
+        "type": "event",
+        "pitch": 0.8,
+        "volume": 1.0
+      }
+    ]
+  },
+  "entity.royal_giant.death": {
+    "subtitle": "subtitles.crazyalloy_revival.royal_giant.death",
+    "sounds": [
+      {
+        "name": "minecraft:entity.ravager.death",
+        "type": "event",
+        "pitch": 0.8,
+        "volume": 1.0
+      }
+    ]
+  },
+  "entity.royal_giant.swing": {
+    "subtitle": "subtitles.crazyalloy_revival.royal_giant.swing",
+    "sounds": [
+      {
+        "name": "minecraft:entity.player.attack.sweep",
+        "type": "event",
+        "pitch": 0.5,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:item.trident.throw",
+        "type": "event",
+        "pitch": 0.5,
+        "volume": 1.0
+      }
+    ]
+  },
+  "entity.cloud_mass.burst": {
+    "subtitle": "subtitles.crazyalloy_revival.cloud_mass.burst",
+    "sounds": [
+      {
+        "name": "minecraft:entity.wind_charge.wind_burst",
+        "type": "event",
+        "pitch": 0.7,
+        "volume": 1.0
+      }
+    ]
+  },
+  "item.royal_cloud_scepter.charge": {
+    "subtitle": "subtitles.crazyalloy_revival.royal_cloud_scepter.charge",
+    "sounds": [
+      {
+        "name": "minecraft:block.beacon.power_select",
+        "type": "event",
+        "pitch": 1.6,
+        "volume": 0.6
+      }
+    ]
+  },
+  "item.royal_cloud_scepter.wave": {
+    "subtitle": "subtitles.crazyalloy_revival.royal_cloud_scepter.wave",
+    "sounds": [
+      {
+        "name": "minecraft:entity.wind_charge.wind_burst",
+        "type": "event",
+        "pitch": 0.9,
+        "volume": 1.0
+      },
+      {
+        "name": "minecraft:item.mace.smash_air",
+        "type": "event",
+        "pitch": 0.9,
+        "volume": 1.0
+      }
+    ]
   }
 }

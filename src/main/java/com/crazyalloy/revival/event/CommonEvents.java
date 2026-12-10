@@ -115,6 +115,8 @@ public final class CommonEvents {
         event.put(com.crazyalloy.revival.corrupt.CorruptEntities.HUNGRY_ARCHIVE.get(), com.crazyalloy.revival.corrupt.HungryArchive.createAttributes().build());
         event.put(com.crazyalloy.revival.corrupt.CorruptEntities.QUARANTINE_SENTINEL.get(), com.crazyalloy.revival.corrupt.QuarantineSentinel.createAttributes().build());
         event.put(com.crazyalloy.revival.corrupt.CorruptEntities.ADMINISTRATOR.get(), com.crazyalloy.revival.corrupt.Administrator.createAttributes().build());
+        event.put(com.crazyalloy.revival.royal.RoyalEntities.CLOUD_KING.get(), com.crazyalloy.revival.royal.CloudKing.createAttributes().build());
+        event.put(com.crazyalloy.revival.royal.RoyalEntities.ROYAL_GIANT.get(), com.crazyalloy.revival.royal.RoyalGiant.createAttributes().build());
     }
 
     @SubscribeEvent

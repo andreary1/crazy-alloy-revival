@@ -1,0 +1,24 @@
+{
+  "display": {
+    "icon": {
+      "id": "crazyalloy_revival:cloud_king_crown",
+      "count": 1
+    },
+    "title": {
+      "translate": "advancements.crazyalloy_revival.audience_with_the_king.title"
+    },
+    "description": {
+      "translate": "advancements.crazyalloy_revival.audience_with_the_king.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "crazyalloy_revival:above_the_clouds"
+}
