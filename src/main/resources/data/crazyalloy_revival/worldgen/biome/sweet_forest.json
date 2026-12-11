@@ -120,13 +120,13 @@
     "monster": [
       {
         "type": "crazyalloy_revival:cotton_candy_tornado",
-        "weight": 20,
+        "weight": 70,
         "minCount": 1,
         "maxCount": 1
       },
       {
         "type": "crazyalloy_revival:bubblegum",
-        "weight": 20,
+        "weight": 70,
         "minCount": 1,
         "maxCount": 1
       },

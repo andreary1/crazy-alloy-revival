@@ -144,13 +144,13 @@
       },
       {
         "type": "crazyalloy_revival:shadow_eye",
-        "weight": 25,
+        "weight": 70,
         "minCount": 1,
         "maxCount": 1
       },
       {
         "type": "crazyalloy_revival:shadow_wanderer",
-        "weight": 20,
+        "weight": 60,
         "minCount": 1,
         "maxCount": 1
       },
