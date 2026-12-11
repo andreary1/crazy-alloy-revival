@@ -310,7 +310,18 @@ public class AeroDolphin extends PathfinderMob implements AnimatedMob {
     // ============================================================ riding
     @Override
     public @Nullable LivingEntity getControllingPassenger() {
-        return this.getFirstPassenger() instanceof Player player && this.isOwner(player) ? player : super.getControllingPassenger();
+        return this.getFirstPassenger() instanceof Player player && steerable(this.level().isClientSide(), this.bonded(), this.isOwner(player))
+                ? player : super.getControllingPassenger();
+    }
+
+    /**
+     * Whether a player riding the dolphin steers it. Ridden movement is simulated by the rider's own client, but the
+     * owner's UUID is kept only on the server: checking it on the client made the dolphin refuse its rider there, so
+     * the client never moved it and the server (which waits for the rider's client) kept it still. The client trusts
+     * the synced bond instead; only the owner can mount it in the first place, and the server still checks the owner.
+     */
+    public static boolean steerable(boolean clientSide, boolean bonded, boolean riderIsOwner) {
+        return clientSide ? bonded : riderIsOwner;
     }
 
     @Override

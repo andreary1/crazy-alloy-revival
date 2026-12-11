@@ -99,8 +99,10 @@ def ogre_house():
         for z in (4, 5):
             for y in (1, 2, 3):
                 t.put(x, y, z, AIR)
-    door(t, 9, 1, 5, "south", "left", open_=True)
-    door(t, 10, 1, 5, "south", "right", open_=True)
+    # Facing south, the placer's left is east: the west door hinges right and the east door left, so the pair meets
+    # in the middle as one double door (the hinges were the other way round, which left two loose doors).
+    door(t, 9, 1, 5, "south", "right", open_=True)
+    door(t, 10, 1, 5, "south", "left", open_=True)
     t.fill(9, 10, 4, 4, 4, 5, DLOG, axis="x")                     # lintel
     for x in (8, 11):
         for y in (1, 2, 3, 4):

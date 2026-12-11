@@ -294,6 +294,10 @@ public final class AeroGameTests {
         interact(p, dolphin, ItemStack.EMPTY);
         helper.assertTrue(p.getVehicle() == dolphin, "the owner rides it with an empty hand (in water outside the gardens)");
         helper.assertTrue(dolphin.getControllingPassenger() == p, "the rider steers");
+        // The rider's client moves the dolphin, and the client never knows the owner's UUID: it must trust the bond.
+        helper.assertTrue(AeroDolphin.steerable(true, true, false), "on the rider's client a bonded dolphin is steered by its rider");
+        helper.assertFalse(AeroDolphin.steerable(false, true, false), "on the server only the owner steers");
+        helper.assertFalse(AeroDolphin.steerable(true, false, false), "an unbonded dolphin is never steered");
         p.stopRiding();
         ServerPlayer other = player(helper, 4.5, 3, 5.5);
         interact(other, dolphin, ItemStack.EMPTY);

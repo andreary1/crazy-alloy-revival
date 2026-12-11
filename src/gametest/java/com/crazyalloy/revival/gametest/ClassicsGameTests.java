@@ -422,6 +422,27 @@ public final class ClassicsGameTests {
                             n.merge(e.getKey(), 1, Integer::sum);
                         }
                     }
+                    if (s.getBlock() instanceof net.minecraft.world.level.block.DoorBlock && s.getValue(net.minecraft.world.level.block.DoorBlock.HALF)
+                            == net.minecraft.world.level.block.state.properties.DoubleBlockHalf.LOWER) {
+                        // A door with a matching door on its placer's left must hinge right, and one with a door on its
+                        // right must hinge left, or the pair is two loose doors instead of one double door.
+                        Direction facing = s.getValue(net.minecraft.world.level.block.DoorBlock.FACING);
+                        var hinge = s.getValue(net.minecraft.world.level.block.DoorBlock.HINGE);
+                        BlockState above = level.getBlockState(p.above());
+                        helper.assertTrue(above.is(s.getBlock()) && above.getValue(net.minecraft.world.level.block.DoorBlock.HALF)
+                                == net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER && above.getValue(net.minecraft.world.level.block.DoorBlock.HINGE) == hinge
+                                && above.getValue(net.minecraft.world.level.block.DoorBlock.FACING) == facing, name + ": door at " + p + " has a mismatched upper half");
+                        for (boolean left : new boolean[] {true, false}) {
+                            BlockState side = level.getBlockState(p.relative(left ? facing.getCounterClockWise() : facing.getClockWise()));
+                            if (side.getBlock() instanceof net.minecraft.world.level.block.DoorBlock && side.getValue(net.minecraft.world.level.block.DoorBlock.FACING) == facing
+                                    && side.getValue(net.minecraft.world.level.block.DoorBlock.HALF) == net.minecraft.world.level.block.state.properties.DoubleBlockHalf.LOWER) {
+                                n.merge("double_door_halves", 1, Integer::sum);
+                                helper.assertTrue(hinge == (left ? net.minecraft.world.level.block.state.properties.DoorHingeSide.RIGHT
+                                        : net.minecraft.world.level.block.state.properties.DoorHingeSide.LEFT), name + ": door at " + p + " facing " + facing
+                                        + " hinges " + hinge + ", so it does not join its neighbour as a double door");
+                            }
+                        }
+                    }
                     if (s.is(Blocks.CAMPFIRE)) {
                         helper.assertTrue(s.getValue(net.minecraft.world.level.block.CampfireBlock.LIT), name + ": the campfire is lit (smoke)");
                     }
@@ -430,6 +451,7 @@ public final class ClassicsGameTests {
                 if (name.equals("ogre_house")) {
                     helper.assertTrue(n.getOrDefault("loot:chests/ogre_house", 0) == 2, seen);
                     helper.assertTrue(n.getOrDefault("campfire", 0) == 1 && n.getOrDefault("door", 0) == 4 && n.getOrDefault("bed", 0) == 2, seen);
+                    helper.assertTrue(n.getOrDefault("double_door_halves", 0) == 2, "Ogre House: the front doors form one double door " + seen);
                     helper.assertTrue(n.getOrDefault("furnace", 0) == 1 && n.getOrDefault("crafting", 0) == 1 && n.getOrDefault("lantern", 0) == 1, seen);
                     helper.assertTrue(n.getOrDefault("torch", 0) >= 4 && n.getOrDefault("moss", 0) >= 50 && n.getOrDefault("leaves", 0) >= 30, seen);
                 } else {

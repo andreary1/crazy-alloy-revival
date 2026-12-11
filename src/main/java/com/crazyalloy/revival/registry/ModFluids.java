@@ -21,23 +21,23 @@ public final class ModFluids {
     public static final DeferredRegister<FluidType> FLUID_TYPES = DeferredRegister.create(NeoForgeRegistries.Keys.FLUID_TYPES, CrazyAlloyRevival.MOD_ID);
     public static final DeferredRegister<Fluid> FLUIDS = DeferredRegister.create(Registries.FLUID, CrazyAlloyRevival.MOD_ID);
 
-    public static final DeferredHolder<FluidType, FluidType> MELTED_CHOCOLATE_TYPE = FLUID_TYPES.register("melted_chocolate", () -> new FluidType(
+    public static final DeferredHolder<FluidType, FluidType> MELTED_CHOCOLATE_TYPE = FLUID_TYPES.register("melted_chocolate", () -> new ThickFluidType(
             FluidType.Properties.create().descriptionId("block.crazyalloy_revival.melted_chocolate")
                     .density(1800).viscosity(4000).temperature(310).motionScale(0.0045).canSwim(true).canDrown(true)
                     .pathType(PathType.WATER).adjacentPathType(null)
-                    .sound(SoundActions.BUCKET_FILL, SoundEvents.BUCKET_FILL).sound(SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY)));
-    public static final DeferredHolder<FluidType, FluidType> BUBBALOO_TYPE = FLUID_TYPES.register("bubbaloo", () -> new FluidType(
+                    .sound(SoundActions.BUCKET_FILL, SoundEvents.BUCKET_FILL).sound(SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY), 0.02F, 0.5));
+    public static final DeferredHolder<FluidType, FluidType> BUBBALOO_TYPE = FLUID_TYPES.register("bubbaloo", () -> new ThickFluidType(
             FluidType.Properties.create().descriptionId("block.crazyalloy_revival.bubbaloo")
                     .density(2000).viscosity(5000).lightLevel(8).motionScale(0.003).canSwim(false).canDrown(true)
                     .pathType(PathType.DAMAGING).adjacentPathType(PathType.DAMAGING_IN_NEIGHBOR)
-                    .sound(SoundActions.BUCKET_FILL, SoundEvents.BUCKET_FILL).sound(SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY)));
+                    .sound(SoundActions.BUCKET_FILL, SoundEvents.BUCKET_FILL).sound(SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY), 0.016F, 0.45));
 
     /** Coolant (1.0.0): light, glowing, flows a little further than chocolate; no infinite sources. */
-    public static final DeferredHolder<FluidType, FluidType> COOLANT_TYPE = FLUID_TYPES.register("coolant", () -> new FluidType(
+    public static final DeferredHolder<FluidType, FluidType> COOLANT_TYPE = FLUID_TYPES.register("coolant", () -> new ThickFluidType(
             FluidType.Properties.create().descriptionId("block.crazyalloy_revival.coolant")
                     .density(1100).viscosity(1400).temperature(250).lightLevel(6).motionScale(0.010).canSwim(true).canDrown(true)
                     .pathType(PathType.WATER).adjacentPathType(null)
-                    .sound(SoundActions.BUCKET_FILL, SoundEvents.BUCKET_FILL).sound(SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY)));
+                    .sound(SoundActions.BUCKET_FILL, SoundEvents.BUCKET_FILL).sound(SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY), 0.02F, 0.7));
     public static final DeferredHolder<Fluid, FlowingFluid> COOLANT = FLUIDS.register("coolant", () -> new BaseFlowingFluid.Source(coolant()));
     public static final DeferredHolder<Fluid, FlowingFluid> FLOWING_COOLANT = FLUIDS.register("flowing_coolant", () -> new BaseFlowingFluid.Flowing(coolant()));
 
